@@ -186,6 +186,70 @@
     }
     //end AI made
 
+    //AI made : bouton "Switch" (style de .flashcardSwitch, _scolar-popup.scss) dans le coin haut gauche,
+    // il apparaît au survol comme les commandes, en glissant depuis la gauche.
+    // ".flashcardSwitch" ajouté au sélecteur : _scolar-popup.scss est compilé après ce fichier
+    // et écraserait sinon le fond et la transition (même spécificité)
+    &__switch.flashcardSwitch {
+        position: absolute;
+        top: var(--space-2);
+        left: var(--space-2);
+        z-index: 1; // au-dessus des faces 3D
+        // même apparence que la barre .flashcard__commands : sans bordure, mêmes fond, ombre et arrondi,
+        // carré de la même hauteur (bouton de 30px + 2 × 4px de padding)
+        width: 38px;
+        height: 38px;
+        padding: 0;
+        border: none;
+        border-radius: var(--radius-md);
+        background: var(--surface);
+        box-shadow: var(--shadow-sm);
+        color: var(--ink-soft);
+
+        // survol comme les boutons edit/copy
+        &:hover, &:focus-visible {
+            background-color: var(--bg-soft);
+            color: var(--accent);
+        }
+
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(-8px);
+        transition:
+            color var(--dur-fast) var(--ease),
+            background-color var(--dur-fast) var(--ease),
+            opacity 150ms ease-in-out,
+            transform 150ms ease-in-out,
+            visibility 150ms ease-in-out;
+    }
+
+    &:hover &__switch,
+    &__switch:focus-visible {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+    }
+
+    // sur le verso, même violet que le Switch de l'éditeur (aria-pressed="true")
+    &--flipped &__switch {
+        color: var(--accent-violet);
+    }
+
+    // caché pendant le retournement, comme les commandes
+    &--flipping &__switch,
+    &--flipping:hover &__switch {
+        opacity: 0;
+        visibility: hidden;
+        transition: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        &__switch.flashcardSwitch {
+            transition: none;
+        }
+    }
+    //end AI made
+
     &__commands {
         position: absolute;
         top: var(--space-2);

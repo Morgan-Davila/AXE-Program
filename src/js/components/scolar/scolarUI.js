@@ -239,8 +239,21 @@ export function renderFlashcard (packet) {
         command.appendChild(del);
         command.appendChild(copy);
 
+        //AI made : bouton "Switch" en haut à gauche, même bouton que dans l'éditeur (.flashcardSwitch)
+        const flip = document.createElement("button");
+        flip.type = "button";
+        flip.classList.add("flashcardSwitch");
+        flip.classList.add("flashcard__switch");
+        flip.setAttribute("aria-label", "Retourner la carte");
+        flip.dataset.tooltip = "Switch";
+        flip.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 3 4 7l4 4"/><path d="M4 7h16"/><path d="m16 21 4-4-4-4"/><path d="M20 17H4"/></svg>';
+        //end AI made
+
         flashcard.appendChild(flashcardInner);
         flashcard.appendChild(command);
+        //AI made
+        flashcard.appendChild(flip);
+        //end AI made
 
         flashcards.push(flashcard);
     }

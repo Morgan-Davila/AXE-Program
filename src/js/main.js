@@ -126,9 +126,15 @@ import {
     setupNavChevrons,
     setupFolderCreation,
     setupFolderSaving,
-    setupFolderEdit
+    setupFolderEdit,
+    //AI made
+    setupFlashcardSwitchButton
+    //end AI made
 } from "./components/scolar/scolarEvents.js";
 setupFlashcardEvents();
+//AI made
+setupFlashcardSwitchButton();
+//end AI made
 setupFlashcardPopup();
 setupFlashcardSaving();
 setupFlashcardSwitch();

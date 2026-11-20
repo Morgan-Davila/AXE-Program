@@ -2434,6 +2434,48 @@ td:last-child {
   visibility: hidden;
   transition: none;
 }
+.flashcard__switch.flashcardSwitch {
+  position: absolute;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-sm);
+  color: var(--ink-soft);
+}
+.flashcard__switch.flashcardSwitch:hover, .flashcard__switch.flashcardSwitch:focus-visible {
+  background-color: var(--bg-soft);
+  color: var(--accent);
+}
+.flashcard__switch.flashcardSwitch {
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(-8px);
+  transition: color var(--dur-fast) var(--ease), background-color var(--dur-fast) var(--ease), opacity 150ms ease-in-out, transform 150ms ease-in-out, visibility 150ms ease-in-out;
+}
+.flashcard:hover .flashcard__switch, .flashcard__switch:focus-visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0);
+}
+.flashcard--flipped .flashcard__switch {
+  color: var(--accent-violet);
+}
+.flashcard--flipping .flashcard__switch, .flashcard--flipping:hover .flashcard__switch {
+  opacity: 0;
+  visibility: hidden;
+  transition: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .flashcard__switch.flashcardSwitch {
+    transition: none;
+  }
+}
 .flashcard__commands {
   position: absolute;
   top: var(--space-2);

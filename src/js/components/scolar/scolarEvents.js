@@ -109,6 +109,9 @@ export function setupFlashcardEvents() {
 
     flashcardBox.addEventListener("click", (e) => {
         if (e.target.closest(".flashcard__commands")) return;
+        //AI made : un clic sur le bouton Switch retourne la carte (setupFlashcardSwitchButton), il ne la sélectionne pas
+        if (e.target.closest(".flashcard__switch")) return;
+        //end AI made
 
         const card = e.target.closest(".flashcard");
         if(!card) return;
@@ -130,6 +133,9 @@ export function setupFlashcardEvents() {
 
     flashcardBox.addEventListener("dblclick", (e) => {
         if (e.target.closest(".flashcard__commands")) return;
+        //AI made : un double-clic sur le Switch a déjà retourné la carte deux fois via "click" : on ne la retourne pas une 3e fois
+        if (e.target.closest(".flashcard__switch")) return;
+        //end AI made
 
         const card = e.target.closest(".flashcard");
         if(!card) return;
@@ -261,7 +267,22 @@ export function setupFlashcardsCommandsButton () {
         }
     })
 }
+export function setupFlashcardSwitchButton () {
+    if (!flashcardBox) return;
 
+    flashcardBox.addEventListener("click", (e) => {
+        //AI made : "." ajouté, sans lui closest() cherche une balise <flashcard__switch> et ne trouve jamais rien
+        const switchButton = e.target.closest(".flashcard__switch")
+        //end AI made
+        if (!switchButton) return;
+
+        const card = e.target.closest(".flashcard");
+        if(!card) return;
+
+        flipFlashcard(card);
+        hideCommandsDuringFlip(card);
+    })
+}
 //AI made : copie la face visible de la carte dans le presse-papier, avec sa mise en forme quand c'est possible
 async function copyFlashcardFace(card) {
     const { side, element } = getVisibleFlashcardFace(card);
