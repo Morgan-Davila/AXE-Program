@@ -37,7 +37,7 @@ import {
     replaceChampofAFolder,
     knowEditableFolderType,
     isDuplicate,
-    selectFolder,
+    selectElement,
     clearSelection,
     toggleSelection
 } from "./scolarUI.js";
@@ -104,15 +104,35 @@ export function setupFlashcardSwitch() {
     });
 }
 
-export function setupFlashcardFlip() {
-
+export function setupFlashcardEvents() {
     if (!flashcardBox) return;
+
     flashcardBox.addEventListener("click", (e) => {
         if (e.target.closest(".flashcard__commands")) return;
 
         const card = e.target.closest(".flashcard");
         if(!card) return;
 
+        if (e.ctrlKey || e.metaKey) {
+            toggleSelection("flashcard", card);
+
+            return;
+        }
+        if (e.shiftKey) { 
+            selectElement("flashcard",card)
+
+            return
+        }
+
+        clearSelection();
+        selectElement("flashcard", card)
+    })
+
+    flashcardBox.addEventListener("dblclick", (e) => {
+        if (e.target.closest(".flashcard__commands")) return;
+
+        const card = e.target.closest(".flashcard");
+        if(!card) return;
 
         flipFlashcard(card);
         hideCommandsDuringFlip(card);
@@ -299,15 +319,14 @@ export function setupFolderEvents () {
         const folder = e.target.closest(".folder");
         if (!folder) return;
         
-
         if (e.ctrlKey || e.metaKey) {
-            toggleSelection(folder);
+            toggleSelection("folder",folder);
 
             return;
         }
 
         if (e.shiftKey) { 
-            selectFolder(folder)
+            selectElement("folder",folder)
 
             return
         } else { 
@@ -328,7 +347,7 @@ export function setupFolderEvents () {
                 return
             }
             clearSelection();
-            selectFolder(folder);
+            selectElement("folder", folder);
         }
     })
 

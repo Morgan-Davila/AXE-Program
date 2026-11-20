@@ -127,6 +127,32 @@
 }
 //end AI made
 
+//AI made : flashcard sélectionnée. Le style est posé sur les faces (et non sur l'<article>, sans arrondi
+// et caché derrière les faces 3D) : il suit l'arrondi de 12px et reste visible une fois la carte retournée.
+// ".flashcard.flashcard--selected" est plus spécifique que ".flashcard:hover .flashcard__face", sinon le survol l'écraserait
+.flashcard.flashcard--selected {
+    --flashcard-selection-ring: color-mix(in srgb, var(--accent) 35%, transparent);
+
+    .flashcard__face {
+        background-color: color-mix(in srgb, var(--accent) 7%, var(--surface));
+        border-color: var(--accent);
+        box-shadow:
+            0 0 0 3px var(--flashcard-selection-ring),
+            var(--shadow-md);
+    }
+
+    // le verso garde sa bordure violette épaisse, seul l'anneau extérieur indique la sélection
+    .flashcard__face--back {
+        border-color: var(--brand-violet);
+    }
+
+    // comme pour les dossiers, la sélection se renforce un peu au survol
+    &:hover {
+        --flashcard-selection-ring: color-mix(in srgb, var(--accent) 50%, transparent);
+    }
+}
+//end AI made
+
 //AI made : boutons d'action de la flashcard, même style que .habitCell__commands, dans le coin haut droit
 .flashcard {
     position: relative;
@@ -401,3 +427,4 @@
     }
 }
 //end AI made
+

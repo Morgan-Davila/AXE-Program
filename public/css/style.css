@@ -2395,6 +2395,21 @@ td:last-child {
   padding: 5px;
 }
 
+.flashcard.flashcard--selected {
+  --flashcard-selection-ring: color-mix(in srgb, var(--accent) 35%, transparent);
+}
+.flashcard.flashcard--selected .flashcard__face {
+  background-color: color-mix(in srgb, var(--accent) 7%, var(--surface));
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px var(--flashcard-selection-ring), var(--shadow-md);
+}
+.flashcard.flashcard--selected .flashcard__face--back {
+  border-color: var(--brand-violet);
+}
+.flashcard.flashcard--selected:hover {
+  --flashcard-selection-ring: color-mix(in srgb, var(--accent) 50%, transparent);
+}
+
 .flashcard {
   position: relative;
   transition: opacity var(--dur-base) var(--ease), transform var(--dur-base) var(--ease);

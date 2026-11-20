@@ -122,13 +122,13 @@ import {
     setupTestFlashcardGeneration,
     setupFolderEvents,
     setupBreadCrumbButtonEvents,
-    setupFlashcardFlip,
+    setupFlashcardEvents,
     setupNavChevrons,
     setupFolderCreation,
     setupFolderSaving,
     setupFolderEdit
 } from "./components/scolar/scolarEvents.js";
-setupFlashcardFlip();
+setupFlashcardEvents();
 setupFlashcardPopup();
 setupFlashcardSaving();
 setupFlashcardSwitch();

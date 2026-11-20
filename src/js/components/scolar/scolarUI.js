@@ -488,10 +488,18 @@ export function knowEditableFolderType () {
 }
 
 let lastSelectedElement = [];
-export function selectFolder (folder) {
-    lastSelectedElement.push(folder);
+export function selectElement (type, element) {
+    lastSelectedElement.push(element);
     
-    folder.classList.add("folder--selected");
+    switch (type) {
+        case "folder" : {
+            element.classList.toggle("folder--selected");
+            break
+        }
+        case "flashcard" : {
+            element.classList.toggle("flashcard--selected");
+        }
+    }
 }
 //futur selectFlashcard()
 
@@ -500,10 +508,30 @@ export function clearSelection () {
     
     for (let last of lastSelectedElement) {
         last.classList.remove("folder--selected")
+        last.classList.remove("flashcard--selected")
     }
 }
 
-export function toggleSelection (folder) {
-    folder.classList.toggle("folder--selected");
+export function toggleSelection (type, element) {
+    switch (type) {
+        case "folder" : {
+            element.classList.toggle("folder--selected");
+            break
+        }
+        case "flashcard" : {
+            element.classList.toggle("flashcard--selected");
+        }
+    }
 }
 
+export function getSelectedElements () {
+    const selectedFolders = flashcardBox.querySelectorAll(".folder--selected");
+    const selectedFlashcards = flashcardBox.querySelectorAll(".flashcard--selected")
+
+
+    const selectedElements = {
+        folders : selectedFolders,
+        flashcards : selectedFlashcards
+    }
+    return selectedElements;
+}
