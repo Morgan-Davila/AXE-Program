@@ -187,6 +187,7 @@ export function renderFlashcard (packet) {
 
         const flashcard = document.createElement("article");
         flashcard.classList.add("flashcard");
+        flashcard.classList.add("no-select")
         flashcard.dataset.flashcardId = flashcardId
 
         const flashcardInner = document.createElement("div");
@@ -230,9 +231,7 @@ export function renderFlashcard (packet) {
         copy.classList.add("flashcard__commands__button");
         copy.classList.add("flashcard__commands__button--copy");
         copy.dataset.flashcardCommandAction = "copy";
-        //AI made
-        copy.title = "Dupliquer";
-        //end AI made
+        copy.title = "Copier";
         copy.innerHTML = '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-copy preview-icon"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>';
 
         command.appendChild(edit);
