@@ -188,7 +188,9 @@ export function renderFlashcard (packet) {
         const flashcard = document.createElement("article");
         flashcard.classList.add("flashcard");
         flashcard.classList.add("no-select")
+        flashcard.classList.add("explorer--element");
         flashcard.dataset.flashcardId = flashcardId
+        flashcard.dataset.explorerElementType = "flashcard";
 
         const flashcardInner = document.createElement("div");
         flashcardInner.classList.add("flashcard__inner");
@@ -293,9 +295,11 @@ export function renderFolder(packet) {
         const button = document.createElement("button");
         button.type = "button";
         button.classList.add("folder");
+        button.classList.add("explorer--element");
         button.dataset.folderId = folder.id;
         button.dataset.isEditable = false;
         button.dataset.isEditing = false;
+        button.dataset.explorerElementType = "folder";
         button.innerHTML = folderSvg(`folder-reflet-${folder.id}`);
 
         const title = document.createElement("span");

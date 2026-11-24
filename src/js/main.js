@@ -128,8 +128,10 @@ import {
     setupFolderSaving,
     setupFolderEdit,
     //AI made
-    setupFlashcardSwitchButton
+    setupFlashcardSwitchButton,
+    
     //end AI made
+    setupElementsEvents
 } from "./components/scolar/scolarEvents.js";
 setupFlashcardEvents();
 //AI made
@@ -147,7 +149,7 @@ setupNavChevrons();
 setupFolderCreation();
 setupFolderSaving();
 setupFolderEdit();
-
+setupElementsEvents();
 import { setupEditor } from "./components/scolar/flashcardsEditor.js";
 setupEditor();
 

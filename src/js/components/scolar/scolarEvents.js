@@ -107,30 +107,6 @@ export function setupFlashcardSwitch() {
 export function setupFlashcardEvents() {
     if (!flashcardBox) return;
 
-    flashcardBox.addEventListener("click", (e) => {
-        if (e.target.closest(".flashcard__commands")) return;
-        //AI made : un clic sur le bouton Switch retourne la carte (setupFlashcardSwitchButton), il ne la sélectionne pas
-        if (e.target.closest(".flashcard__switch")) return;
-        //end AI made
-
-        const card = e.target.closest(".flashcard");
-        if(!card) return;
-
-        if (e.ctrlKey || e.metaKey) {
-            toggleSelection("flashcard", card);
-
-            return;
-        }
-        if (e.shiftKey) { 
-            selectElement("flashcard",card)
-
-            return
-        }
-
-        clearSelection();
-        selectElement("flashcard", card)
-    })
-
     flashcardBox.addEventListener("dblclick", (e) => {
         if (e.target.closest(".flashcard__commands")) return;
         //AI made : un double-clic sur le Switch a déjà retourné la carte deux fois via "click" : on ne la retourne pas une 3e fois
@@ -339,37 +315,22 @@ export function setupFolderEvents () {
     flashcardBox.addEventListener("click", (e) => {
         const folder = e.target.closest(".folder");
         if (!folder) return;
-        
-        if (e.ctrlKey || e.metaKey) {
-            toggleSelection("folder",folder);
+
+        if (e.target.closest('.folder__commands__button--edit')) {
+            replaceChampofAFolder(folder);
+            folder.dataset.isEditable = true;
+            folder.dataset.isEditing = true;
+            setFocusOnInputs(folder);
 
             return;
-        }
-
-        if (e.shiftKey) { 
-            selectElement("folder",folder)
-
+        } else if (e.target.closest('.folder__commands__button--del')){
+            const folderId = folder.dataset.folderId;
+            deleteFolder(folderId);
+            removeFolderElement(folder);
             return
-        } else { 
-
-            if (e.target.closest('.folder__commands__button--edit')) {
-                replaceChampofAFolder(folder);
-                folder.dataset.isEditable = true;
-                folder.dataset.isEditing = true;
-                setFocusOnInputs(folder);
-                return;
-
-            } else if (e.target.closest('.folder__commands__button--del')){
-                const folderId = folder.dataset.folderId;
-                deleteFolder(folderId);
-                //AI made : suppression animée, comme pour les flashcards (pas besoin de re-rendre toute la boîte)
-                removeFolderElement(folder);
-                //end AI made
-                return
-            }
-            clearSelection();
-            selectElement("folder", folder);
         }
+        
+        return;
     })
 
     flashcardBox.addEventListener("dblclick", (e) => {
@@ -386,7 +347,30 @@ export function setupFolderEvents () {
         actualizeHistoricAndCursor(folderId); // trouver un moyen de distinguer les diplsayFolder de deplacement dans l'historic et ceux de nouvelles entrées
     })
 }
+export function setupElementsEvents () {
+    if (!exists(flashcardBox)) return;
+    
+    flashcardBox.addEventListener("click", (e) => {
+        const element = e.target.closest(".explorer--element");
+        if (!element) return;
+        const type = element.dataset.explorerElementType;
 
+        
+        if (e.ctrlKey || e.metaKey) {
+            toggleSelection(type, element);
+
+            return;
+        }
+        if (e.shiftKey) { 
+            selectElement(type,element)
+
+            return
+        }
+
+        clearSelection();
+        selectElement(type, element);
+    })
+}
 
 export function setupBreadCrumbButtonEvents () {
     if (!exists(scolarToolbar)) return ;
