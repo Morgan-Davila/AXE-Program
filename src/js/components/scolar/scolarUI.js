@@ -503,10 +503,7 @@ export function knowEditableFolderType () {
     }
 }
 
-let lastSelectedElement = [];
 export function selectElement (type, element) {
-    lastSelectedElement.push(element);
-    
     switch (type) {
         case "folder" : {
             element.classList.toggle("folder--selected");
@@ -517,15 +514,17 @@ export function selectElement (type, element) {
         }
     }
 }
-//futur selectFlashcard()
 
 export function clearSelection () {
-    if (lastSelectedElement == null) return; //compare si =null ou =undefined, comparaison pas strict
-    
-    for (let last of lastSelectedElement) {
-        last.classList.remove("folder--selected")
-        last.classList.remove("flashcard--selected")
-    }
+    const selectedFolders = safeQueryAll(".folder--selected");
+    const selectedFlashcards = safeQueryAll(".flashcard--selected");
+
+    selectedFolders.forEach((folder) => {
+        folder.classList.remove("folder--selected");
+    })
+    selectedFlashcards.forEach((flashcard) => {
+        flashcard.classList.remove("flashcard--selected");
+    })
 }
 
 export function toggleSelection (type, element) {

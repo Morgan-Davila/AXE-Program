@@ -352,7 +352,10 @@ export function setupElementsEvents () {
     
     flashcardBox.addEventListener("click", (e) => {
         const element = e.target.closest(".explorer--element");
-        if (!element) return;
+        if (!element) {
+            clearSelection();
+            return
+        };
         const type = element.dataset.explorerElementType;
 
         
@@ -370,6 +373,8 @@ export function setupElementsEvents () {
         clearSelection();
         selectElement(type, element);
     })
+
+    
 }
 
 export function setupBreadCrumbButtonEvents () {
