@@ -373,8 +373,6 @@ export function setupElementsEvents () {
         clearSelection();
         selectElement(type, element);
     })
-
-    
 }
 
 export function setupBreadCrumbButtonEvents () {

@@ -506,11 +506,11 @@ export function knowEditableFolderType () {
 export function selectElement (type, element) {
     switch (type) {
         case "folder" : {
-            element.classList.toggle("folder--selected");
+            element.classList.add("folder--selected");
             break
         }
         case "flashcard" : {
-            element.classList.toggle("flashcard--selected");
+            element.classList.add("flashcard--selected");
         }
     }
 }
