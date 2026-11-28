@@ -582,3 +582,28 @@ export function isLastSelected (element) {
         return false
     }
 }
+
+export function browseNodes (departur, arrival, pos) {
+    let actualElement = departur;
+    let actualElementType = actualElement.dataset.explorerElementType;
+
+    selectElement(actualElementType, actualElement, true);
+
+    let nextElement
+    switch (pos) {
+        case 2 : 
+            nextElement = actualElement.previousElementSibling
+        break
+        case 4 :
+            nextElement = actualElement.nextElementSibling;
+        break
+    }
+
+    if (nextElement === arrival) {
+        const nextElementType = nextElement.dataset.explorerElementType;
+        selectElement(nextElementType, nextElement, true);
+
+        return
+    }
+    browseNodes(nextElement, arrival, pos);
+}

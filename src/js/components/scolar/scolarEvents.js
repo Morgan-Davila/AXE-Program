@@ -42,7 +42,8 @@ import {
     toggleSelection,
     isLastSelected,
     compareElementPosition,
-    lastSelectedElement
+    lastSelectedElement,
+    browseNodes
 } from "./scolarUI.js";
 
 import { 
