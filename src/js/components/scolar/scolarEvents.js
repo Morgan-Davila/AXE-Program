@@ -369,7 +369,14 @@ export function setupElementsEvents () {
             return;
         }
         if (e.shiftKey) { 
-            selectElement(type,element)
+            if (isLastSelected(element)) {
+                selectElement(type,element);
+            } else {
+                clearSelection();
+                const pos = compareElementPosition(lastSelectedElement.element, element)
+                browseNodes(lastSelectedElement.element, element, pos)
+            };
+            
 
             return
         }
