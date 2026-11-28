@@ -559,3 +559,18 @@ export function getSelectedElements () {
     }
     return selectedElements;
 }
+
+
+
+export function compareElementPosition (A, B) {
+    debug("A :")
+    debug(A);
+    debug("B :")
+    debug(B);
+    
+    const pos = A.compareDocumentPosition(B);
+    
+    
+    debug(pos)
+    return pos;
+}

@@ -40,6 +40,7 @@ import {
     selectElement,
     clearSelection,
     toggleSelection,
+    compareElementPosition,
     lastSelectedElement
 } from "./scolarUI.js";
 
