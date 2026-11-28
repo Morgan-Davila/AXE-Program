@@ -574,3 +574,11 @@ export function compareElementPosition (A, B) {
     debug(pos)
     return pos;
 }
+
+export function isLastSelected (element) {
+    if (element === lastSelectedElement.element) {
+        return true;
+    } else {
+        return false
+    }
+}
