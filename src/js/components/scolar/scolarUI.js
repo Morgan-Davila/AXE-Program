@@ -502,8 +502,12 @@ export function knowEditableFolderType () {
         return "edit";
     }
 }
-
-export function selectElement (type, element) {
+export let lastSelectedElement;
+export function selectElement (type, element, specialSelect = false) { 
+    if (!specialSelect) {
+        lastSelectedElement = {type, element};
+        debug(lastSelectedElement)
+    }
     switch (type) {
         case "folder" : {
             element.classList.add("folder--selected");
@@ -527,7 +531,12 @@ export function clearSelection () {
     })
 }
 
-export function toggleSelection (type, element) {
+export function toggleSelection (type, element, specialSelect = false) {
+
+    if (!specialSelect) {
+        lastSelectedElement = {type, element};
+        debug(lastSelectedElement)
+    }
     switch (type) {
         case "folder" : {
             element.classList.toggle("folder--selected");

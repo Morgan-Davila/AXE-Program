@@ -39,7 +39,8 @@ import {
     isDuplicate,
     selectElement,
     clearSelection,
-    toggleSelection
+    toggleSelection,
+    lastSelectedElement
 } from "./scolarUI.js";
 
 import { 
