@@ -222,7 +222,7 @@ export function setupFlashcardsCommandsButton () {
 
         const card = event.target.closest(".flashcard");
         //AI made : UUID (texte), plus de Number()
-        const id = card.dataset.flashcardId;
+        const id = card.dataset.explorerElementId;
         //end AI made
         const action = button.dataset.flashcardCommandAction;
 
@@ -335,7 +335,7 @@ export function setupFolderEvents () {
 
             return;
         } else if (e.target.closest('.folder__commands__button--del')){
-            const folderId = folder.dataset.folderId;
+            const folderId = folder.dataset.explorerElementId;
             deleteFolder(folderId);
             removeFolderElement(folder);
             return
@@ -352,7 +352,7 @@ export function setupFolderEvents () {
         const isEditable = folder.dataset.isEditable;
         if (isEditable === "true") return;
 
-        const folderId = folder.dataset.folderId;
+        const folderId = folder.dataset.explorerElementId;
 
         displayFolder(folderId);
         actualizeHistoricAndCursor(folderId); // trouver un moyen de distinguer les diplsayFolder de deplacement dans l'historic et ceux de nouvelles entrées
@@ -534,7 +534,7 @@ export function setupFolderEdit () {
     flashcardBox.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
             const folder = e.target.closest(".folder");
-            const folderId = folder.dataset.folderId;
+            const folderId = folder.dataset.explorerElementId;
             
             const champ = e.target.closest(".folder__champ");
             const text = champ.value;
@@ -552,7 +552,7 @@ export function setupFolderEdit () {
 
         if (!folder || folder.contains(e.target)) return;
         
-        const folderId = folder.dataset.folderId;
+        const folderId = folder.dataset.explorerElementId;
 
         const champ = folder.querySelector(".folder__champ");
         const text = champ.value;
