@@ -183,8 +183,8 @@ function createTestHabit(habit, index) {
         .sort((a, b) => a - b);
 
     habitArray.push({
-        // Date.now() seul donnerait le même id à toutes les habitudes créées dans la même milliseconde
-        id: Date.now() + index,
+        // UUID, comme les vraies habitudes (unique même dans la même milliseconde)
+        id: crypto.randomUUID(),
         name: habit.name,
         type: habit.type,
         frequency: { type: habit.frequency.type, value: habit.frequency.value },

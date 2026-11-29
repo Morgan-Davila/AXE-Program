@@ -59,7 +59,9 @@ export function setupHabitDeleteButton () {
         button.addEventListener("click", (event) => {
             const parent = event.target.closest("tr")
             
-            const habitID = Number(parent.dataset.habitId);
+            //AI made : UUID (texte), plus de Number()
+            const habitID = parent.dataset.habitId;
+            //end AI made
 
             //AI made : deleteHabit archive elle-même l'habitude dans deletedHabitsArray
             deleteHabit(habitID);
@@ -81,7 +83,9 @@ export function setupHabitEditButton () {
 
             const parent = event.target.closest("tr")
             
-            const habitID = Number(parent.dataset.habitId)
+            //AI made : UUID (texte), plus de Number()
+            const habitID = parent.dataset.habitId
+            //end AI made
             
             const habit = getHabit(habitID);
 
@@ -133,7 +137,9 @@ export function setupHabitsForm() {
             }
 
             case "edit" : {
-                const actualId = Number(habitsFormButton.dataset.actualId);
+                //AI made : UUID (texte), plus de Number()
+                const actualId = habitsFormButton.dataset.actualId;
+                //end AI made
                 const habit = editDataHabit(data);
 
                 updateHabit(actualId, habit);

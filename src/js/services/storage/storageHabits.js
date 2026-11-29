@@ -8,6 +8,12 @@ debug("Chargement storageHabits.js");
 const STORAGE_KEY = "habitArray";
 const DELETED_STORAGE_KEY = "deletedHabitsArray";
 
+//AI made : anciens ids Date.now() -> UUID, avant tout chargement (voir migrateIds.js)
+import { migrateNumericIds } from "./migrateIds.js";
+migrateNumericIds(STORAGE_KEY);
+migrateNumericIds(DELETED_STORAGE_KEY);
+//end AI made
+
 // Charger les habitudes
 export function loadHabits() {
     return JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];

@@ -30,7 +30,9 @@ export function setupRecallsCheckmarks () {
 
         checkbox.addEventListener("change", (event) => {
             const checkmarkArticle = event.currentTarget.closest(".habits__cell");
-            const checkmarkId = Number(checkmarkArticle.dataset.habitId);
+            //AI made : les ids sont des UUID (texte) : plus de Number()
+            const checkmarkId = checkmarkArticle.dataset.habitId;
+            //end AI made
 
             // debug(checkmarkArticle)
             // debug(checkmarkId)

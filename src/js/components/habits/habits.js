@@ -83,7 +83,9 @@ export function getFrequency() {
 export function createHabit(data){
     typesArray.push(data.type);
     return {
-        id: Date.now(),
+        //AI made : UUID (Date.now() peut donner deux fois le même id)
+        id: crypto.randomUUID(),
+        //end AI made
 
         name: data.name,
 
