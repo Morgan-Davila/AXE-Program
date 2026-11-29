@@ -400,6 +400,7 @@ export function displayFolder (folderId) {
 
     
     actualizeFolderBreadcrumb();
+    resetLastSelectedElement();
 }
 
 
@@ -584,6 +585,9 @@ export function isLastSelected (element) {
 }
 
 export function browseNodes (departur, arrival, pos) {
+    if (!exists(departur)) return;
+    if (!exists(arrival)) return;
+
     let actualElement = departur;
     let actualElementType = actualElement.dataset.explorerElementType;
 
@@ -606,4 +610,8 @@ export function browseNodes (departur, arrival, pos) {
         return
     }
     browseNodes(nextElement, arrival, pos);
+}
+
+export function resetLastSelectedElement () {
+    lastSelectedElement = null;
 }
