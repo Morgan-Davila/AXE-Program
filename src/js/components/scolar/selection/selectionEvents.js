@@ -22,7 +22,8 @@ import {
 } from "./selectionUI.js";
 
 import {
-    exists
+    exists,
+    safeQueryAll
 } from "../../../utils/dom.js";
 import { getAllIds, isClipboardEmpty, setClipboard } from "./clipboard.js";
 import { showErrorPopup } from "../../../utils/error.js";
@@ -93,9 +94,20 @@ export function setupElementsEvents () {
 }
 
 export function setupCtrlX () {
-    document.addEventListener("cut", () => {
+    if (!exists(flashcardBox)) return;
+
+    document.addEventListener("cut", (e) => {
+        // couper du texte (éditeur, nom de dossier…) ne doit pas couper les éléments sélectionnés
+        if (e.target.closest("input, textarea, [contenteditable]")) return;
+
         const selectedElements = getSelectedElements();
         debug(selectedElements);
+
+        // rien de sélectionné : on garde le presse-papier tel quel
+        if (selectedElements.folders.length === 0 && selectedElements.flashcards.length === 0) return;
+
+        // un nouveau couper remplace l'ancien : les éléments coupés avant ne sont plus grisés
+        safeQueryAll(".explorer--cut").forEach((el) => el.classList.remove("explorer--cut"));
 
         const flashcardsIds = [];
         const foldersIds = [];
@@ -118,11 +130,12 @@ export function setupCtrlX () {
 }
 
 export function setupCtrlV () {
-    document.addEventListener("paste", () =>{
-        if (!flashcardBox) {
-            showErrorPopup("Vous ne pouvez pas coller")
-            return
-        }
+    if (!exists(flashcardBox)) return;
+
+    document.addEventListener("paste", (e) =>{
+        // coller du texte (éditeur, nom de dossier…) ne concerne pas l'explorateur
+        if (e.target.closest("input, textarea, [contenteditable]")) return;
+
         if (isClipboardEmpty()) {
             showErrorPopup("Le presse-papier est vide")
             return
