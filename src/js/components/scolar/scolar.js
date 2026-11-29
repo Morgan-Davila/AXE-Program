@@ -3,29 +3,32 @@ import { createDebug } from "../../debug.js";
 const LOCAL_DEBUG = false;
 const debug = createDebug(LOCAL_DEBUG);
 
-debug("Chargement scolar.js"); //test
+debug("Chargement scolar.js");
 
-import { 
-    getRootFlashcards 
-} from "../../services/storage/storageFlashcards.js";
-import { 
-    getRootFolders 
-} from "../../services/storage/storageFolders.js";
 import {
-    safeQuery,
-    safeQueryAll,
-    safeId,
-    exists
-} from "../../utils/dom.js"
+    getRootFlashcards
+} from "../../services/storage/storageFlashcards.js";
 
-import { 
-    clearFlashcardsBox, 
-    flashcardBox, 
-    getActualFolderId, 
-    renderFlashcard, 
-    renderFolder 
+import {
+    getRootFolders
+} from "../../services/storage/storageFolders.js";
+
+import {
+    exists
+} from "../../utils/dom.js";
+
+import {
+    clearFlashcardsBox,
+    flashcardBox
 } from "./scolarUI.js";
 
+import {
+    renderFlashcard
+} from "./flashcards/flashcardsUI.js";
+
+import {
+    renderFolder
+} from "./folders/foldersUI.js";
 
 export function setupRootFlashcard () {
     //lancement des flashcards de test
@@ -47,36 +50,4 @@ export function setupRoot () {
     setupRootFolders();
     setupRootFlashcard();
     
-}
-export function createFlashcard (content) {
-    return {
-        //AI made : UUID comme les dossiers (Date.now() peut donner deux fois le même id)
-        id: crypto.randomUUID(),
-        //end AI made
-        createdAt: Date.now(),
-        content : content,
-        parentId : getActualFolderId()
-    }
-}
-
-export function editDataFlashcard (content) {
-    return {
-        content : content
-    }
-}
-
-
-export function createFolder (content) {
-    return {
-        createdAt : Date.now(),
-        editList : [],
-        id : crypto.randomUUID(),
-        name : content.name,
-        parentId : content.parentId
-    }
-}
-export function editFolderName (newName) {
-    return {
-        name : newName
-    }
 }

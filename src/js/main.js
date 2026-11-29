@@ -111,28 +111,31 @@ setupRoot();
 
 import {
     actualizeFolderBreadcrumb,
-} from "./components/scolar/scolarUI.js";
+} from "./components/scolar/navigation/navigationUI.js";
 
 actualizeFolderBreadcrumb();
-import { 
-    setupFlashcardPopup, 
-    setupFlashcardSwitch, 
-    setupFlashcardSaving, 
-    setupFlashcardsCommandsButton, 
+import {
+    setupFlashcardPopup,
+    setupFlashcardSwitch,
+    setupFlashcardSaving,
+    setupFlashcardsCommandsButton,
     setupTestFlashcardGeneration,
-    setupFolderEvents,
-    setupBreadCrumbButtonEvents,
     setupFlashcardEvents,
-    setupNavChevrons,
+    setupFlashcardSwitchButton
+} from "./components/scolar/flashcards/flashcardsEvents.js";
+import {
+    setupFolderEvents,
     setupFolderCreation,
     setupFolderSaving,
-    setupFolderEdit,
-    //AI made
-    setupFlashcardSwitchButton,
-    
-    //end AI made
+    setupFolderEdit
+} from "./components/scolar/folders/foldersEvents.js";
+import {
+    setupBreadCrumbButtonEvents,
+    setupNavChevrons
+} from "./components/scolar/navigation/navigationEvents.js";
+import {
     setupElementsEvents
-} from "./components/scolar/scolarEvents.js";
+} from "./components/scolar/selection/selectionEvents.js";
 setupFlashcardEvents();
 //AI made
 setupFlashcardSwitchButton();
@@ -150,7 +153,7 @@ setupFolderCreation();
 setupFolderSaving();
 setupFolderEdit();
 setupElementsEvents();
-import { setupEditor } from "./components/scolar/flashcardsEditor.js";
+import { setupEditor } from "./components/scolar/flashcards/flashcardsEditor.js";
 setupEditor();
 
 //AI made
