@@ -1,6 +1,6 @@
 import { createDebug } from "../../../debug.js";
 
-const LOCAL_DEBUG = false;
+const LOCAL_DEBUG = true;
 const debug = createDebug(LOCAL_DEBUG);
 
 debug("Chargement clipboard.js");
@@ -29,4 +29,16 @@ export function clearClipboard () {
 
 export function isClipboardEmpty () {
     return clipboard.mode === null;
+}
+
+export function getAllIds () {
+    const ids = [];
+
+    for (const id of clipboard.folders) {
+        ids.push(id);
+    }
+    for (const id of clipboard.flashcards) {
+        ids.push(id);
+    }
+    return ids;
 }

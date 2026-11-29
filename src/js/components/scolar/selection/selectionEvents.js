@@ -24,6 +24,8 @@ import {
 import {
     exists
 } from "../../../utils/dom.js";
+import { getAllIds, isClipboardEmpty, setClipboard } from "./clipboard.js";
+import { showErrorPopup } from "../../../utils/error.js";
 
 export function setupElementsEvents () {
     if (!exists(flashcardBox)) return;
@@ -91,18 +93,45 @@ export function setupElementsEvents () {
 }
 
 export function setupCtrlX () {
-    document.addEventListener("cut", (e) => {
+    document.addEventListener("cut", () => {
         const selectedElements = getSelectedElements();
-        // debug(selectedElements);
+        debug(selectedElements);
 
-        const elementsIds = [];
-        for (const nodeList of Object.values(selectedElements)) {
+        const flashcardsIds = [];
+        const foldersIds = [];
             
-            for (let el of nodeList) {
-                elementsIds.push(el.dataset.explorerElementId);
-                // debug(el)
-            }
+        for (let el of selectedElements.flashcards) {
+            flashcardsIds.push(el.dataset.explorerElementId);
+            el.classList.add("explorer--cut")
+            // debug(el)
         }
-        debug(elementsIds);
+        for (let el of selectedElements.folders) {
+            foldersIds.push(el.dataset.explorerElementId);
+            el.classList.add("explorer--cut")
+            // debug(el)
+        }
+
+        
+
+        setClipboard("cut", foldersIds, flashcardsIds);
+    })
+}
+
+export function setupCtrlV () {
+    document.addEventListener("paste", () =>{
+        if (!flashcardBox) {
+            showErrorPopup("Vous ne pouvez pas coller")
+            return
+        }
+        if (isClipboardEmpty()) {
+            showErrorPopup("Le presse-papier est vide")
+            return
+        }
+
+        const actualFolderId = flashcardBox.dataset.actualFolderId;
+        const elementsIds = [];
+
+        debug(getAllIds());
+        
     })
 }
