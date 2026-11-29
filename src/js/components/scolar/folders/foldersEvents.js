@@ -109,7 +109,8 @@ export function setupFolderCreation () {
 }
 
 export function setupFolderSaving () {
-    
+    if (!exists(flashcardBox)) return;
+
     flashcardBox.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
             switch(knowEditableFolderType()) {
@@ -121,6 +122,7 @@ export function setupFolderSaving () {
                     addFolder(folder);
 
                     displayFolder(getActualFolderId());
+                    break;
                 }
 
                 case "edit" : {
@@ -134,6 +136,8 @@ export function setupFolderSaving () {
 
 
 export function setupFolderEdit () {
+    if (!exists(flashcardBox)) return;
+
     flashcardBox.addEventListener("keydown", (e) => {
         if (e.key === "Enter") {
             const folder = e.target.closest(".folder");
