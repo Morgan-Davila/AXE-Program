@@ -81,11 +81,10 @@ function textToDelta(text) {
 }
 
 // Crée une flashcard de test dans un dossier (null = racine)
-// id numérique et unique : Date.now() seul donnerait le même id à toutes
-// les cartes créées dans la même milliseconde, d'où le + flashcardsArray.length
+// id UUID, comme les vraies flashcards (unique même pour des cartes créées dans la même milliseconde)
 function createTestFlashcard([front, back], parentId) {
     flashcardsArray.push({
-        id: Date.now() + flashcardsArray.length,
+        id: crypto.randomUUID(),
         createdAt: Date.now(),
         content: { front: textToDelta(front), back: textToDelta(back) },
         parentId: parentId,

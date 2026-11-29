@@ -10,6 +10,12 @@ const FLASHCARDS_STORAGE_KEY = "flashcardsArray"
 
 const DELETED_FLASHCARDS_STORAGE_KEY = "deletedFlashcardsArray";
 
+//AI made : anciens ids Date.now() -> UUID, avant tout chargement (voir migrateIds.js)
+import { migrateNumericIds } from "./migrateIds.js";
+migrateNumericIds(FLASHCARDS_STORAGE_KEY);
+migrateNumericIds(DELETED_FLASHCARDS_STORAGE_KEY);
+//end AI made
+
 
 //--------------------
 //flashcard management

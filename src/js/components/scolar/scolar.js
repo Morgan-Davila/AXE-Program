@@ -50,7 +50,9 @@ export function setupRoot () {
 }
 export function createFlashcard (content) {
     return {
-        id: Date.now(),
+        //AI made : UUID comme les dossiers (Date.now() peut donner deux fois le même id)
+        id: crypto.randomUUID(),
+        //end AI made
         createdAt: Date.now(),
         content : content,
         parentId : getActualFolderId()

@@ -186,7 +186,9 @@ export function setupFlashcardSaving () {
                 }
 
                 case "edit" : {
-                    const actualId = Number(saveFlashcardButton.dataset.actualId);
+                    //AI made : les ids sont des UUID (texte) : plus de conversion en nombre
+                    const actualId = saveFlashcardButton.dataset.actualId;
+                    //end AI made
                     const flashcard = editDataFlashcard(content);
 
                     updateFlashcard(actualId, flashcard);
@@ -219,7 +221,9 @@ export function setupFlashcardsCommandsButton () {
         if (!button) return;
 
         const card = event.target.closest(".flashcard");
-        const id = Number(card.dataset.flashcardId);
+        //AI made : UUID (texte), plus de Number()
+        const id = card.dataset.flashcardId;
+        //end AI made
         const action = button.dataset.flashcardCommandAction;
 
         if (action === "edit") {
