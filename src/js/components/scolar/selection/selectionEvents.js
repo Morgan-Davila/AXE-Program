@@ -17,7 +17,8 @@ import {
     compareElementPosition,
     lastSelectedElement,
     browseNodes,
-    hasAnchor
+    hasAnchor,
+    getSelectedElements
 } from "./selectionUI.js";
 
 import {
@@ -87,4 +88,21 @@ export function setupElementsEvents () {
         browseNodes(anchor, element, pos);
     }
     //end AI made
+}
+
+export function setupCtrlX () {
+    document.addEventListener("cut", (e) => {
+        const selectedElements = getSelectedElements();
+        // debug(selectedElements);
+
+        const elementsIds = [];
+        for (const nodeList of Object.values(selectedElements)) {
+            
+            for (let el of nodeList) {
+                elementsIds.push(el.dataset.explorerElementId);
+                // debug(el)
+            }
+        }
+        debug(elementsIds);
+    })
 }
