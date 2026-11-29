@@ -2675,6 +2675,11 @@ td:last-child {
   -ms-user-select: none; /* Anciennes versions d'IE */
 }
 
+.explorer--cut:not(.flashcard--removing):not(.folder--removing) {
+  opacity: 0.5;
+  filter: grayscale(1);
+}
+
 .overlayPopupFlashcardLab {
   position: fixed;
   inset: 0;

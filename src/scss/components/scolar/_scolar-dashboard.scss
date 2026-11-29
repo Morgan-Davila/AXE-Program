@@ -498,3 +498,12 @@
     -moz-user-select: none;    /* Firefox */
     -ms-user-select: none;     /* Anciennes versions d'IE */
 }
+
+//AI made : élément coupé (Ctrl+X), comme dans l'explorateur Windows : grisé et à moitié transparent
+// jusqu'au collage. Marche pour les dossiers et les flashcards (classe à poser sur .explorer--element).
+// Le :not(...) laisse gagner l'animation de suppression (opacity: 0) si un élément coupé est supprimé.
+.explorer--cut:not(.flashcard--removing):not(.folder--removing) {
+    opacity: .5;
+    filter: grayscale(1);
+}
+//end AI made
