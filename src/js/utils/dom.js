@@ -65,5 +65,7 @@ export function safeId(id) {
 Vérifie qu'un élément existe.
 */
 export function exists(element) {
-    return element !== null;
+    //AI made : "!=" (non strict) attrape à la fois null et undefined ("!==" laissait passer undefined)
+    return element != null;
+    //end AI made
 }

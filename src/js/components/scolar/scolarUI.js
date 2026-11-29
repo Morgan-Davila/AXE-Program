@@ -532,8 +532,9 @@ export function clearSelection () {
     })
 }
 
+//AI made : specialSelect revient à false par défaut : comme sous Windows, un Ctrl+clic déplace l'ancre
 export function toggleSelection (type, element, specialSelect = false) {
-
+//end AI made
     if (!specialSelect) {
         lastSelectedElement = {type, element};
         debug(lastSelectedElement)
@@ -576,13 +577,16 @@ export function compareElementPosition (A, B) {
     return pos;
 }
 
+//AI made : c'est l'ancre (lastSelectedElement) qui peut être vide, pas l'élément cliqué
 export function isLastSelected (element) {
-    if (element === lastSelectedElement.element) {
-        return true;
-    } else {
-        return false
-    }
+    return hasAnchor() && element === lastSelectedElement.element;
 }
+
+// vrai si une ancre existe ET est encore dans la page (elle disparaît si on la supprime ou si la grille est re-rendue)
+export function hasAnchor () {
+    return exists(lastSelectedElement) && lastSelectedElement.element.isConnected;
+}
+//end AI made
 
 export function browseNodes (departur, arrival, pos) {
     if (!exists(departur)) return;
@@ -593,15 +597,17 @@ export function browseNodes (departur, arrival, pos) {
 
     selectElement(actualElementType, actualElement, true);
 
-    let nextElement
-    switch (pos) {
-        case 2 : 
-            nextElement = actualElement.previousElementSibling
-        break
-        case 4 :
-            nextElement = actualElement.nextElementSibling;
-        break
+    //AI made : compareDocumentPosition renvoie un masque de bits : on teste le bit avec "&" au lieu de comparer à 2 ou 4
+    let nextElement = null;
+    if (pos & Node.DOCUMENT_POSITION_PRECEDING) {
+        nextElement = actualElement.previousElementSibling;
+    } else if (pos & Node.DOCUMENT_POSITION_FOLLOWING) {
+        nextElement = actualElement.nextElementSibling;
     }
+
+    // cas d'arrêt "pas trouvé" : bout de la liste atteint sans croiser l'arrivée
+    if (!exists(nextElement)) return;
+    //end AI made
 
     if (nextElement === arrival) {
         const nextElementType = nextElement.dataset.explorerElementType;
