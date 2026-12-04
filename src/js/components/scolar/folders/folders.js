@@ -1,4 +1,11 @@
-import { createDebug } from "../../../debug.js";
+import { 
+    createDebug 
+} from "../../../debug.js";
+
+import { 
+    getAllSubFolderIds,
+    getFolder 
+} from "../../../services/storage/storageFolders.js";
 
 const LOCAL_DEBUG = false;
 const debug = createDebug(LOCAL_DEBUG);
@@ -19,3 +26,28 @@ export function editFolderName (newName) {
         name : newName
     }
 }
+
+export function transformFolderData (data, parentId) {
+    return {
+        createdAt : Date.now(),
+        editList : [],
+        id : crypto.randomUUID(),
+        name : data.name,
+        parentId : parentId
+    }
+}
+
+export function duplicateFolder (folderId, parentId) {
+    const parentFolderData = getFolder(folderId);
+    const pack = []
+    const parentFolder = transformFolderData(parentFolderData, parentId)
+    pack.push(parentFolder);
+
+    const childrenIds = getAllSubFolderIds();
+    for (let childId of childrenIds) {
+        pack.push(getFolder(childId));
+    }
+    return pack;
+}
+
+
