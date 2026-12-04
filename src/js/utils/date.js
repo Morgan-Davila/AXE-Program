@@ -36,7 +36,13 @@ export function updateFooter() {
     const yearSpan = safeId("year");
     if (!yearSpan) return;
 
-    yearSpan.textContent = new Date().getFullYear();
+    //AI made : « Décembre 2026 » (toLocaleDateString donne le mois en minuscule, on met la majuscule)
+    const monthYear = new Date().toLocaleDateString('fr-FR', {
+        month: 'long',
+        year: 'numeric'
+    });
+    yearSpan.textContent = monthYear.charAt(0).toUpperCase() + monthYear.slice(1);
+    //end AI made
 }
 
 //AI made
