@@ -135,8 +135,9 @@ import {
 } from "./components/scolar/navigation/navigationEvents.js";
 import {
     setupElementsEvents,
-    setupCtrlX,
-    setupCtrlV
+    setupCut,
+    setupPaste,
+    setupCopy
 } from "./components/scolar/selection/selectionEvents.js";
 setupFlashcardEvents();
 //AI made
@@ -155,8 +156,9 @@ setupFolderCreation();
 setupFolderSaving();
 setupFolderEdit();
 setupElementsEvents();
-setupCtrlX();
-setupCtrlV();
+setupCut();
+setupPaste();
+setupCopy();
 import { setupEditor } from "./components/scolar/flashcards/flashcardsEditor.js";
 setupEditor();
 

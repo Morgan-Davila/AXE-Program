@@ -6,7 +6,9 @@ const debug = createDebug(LOCAL_DEBUG);
 debug("Chargement selectionEvents.js");
 
 import {
-    flashcardBox
+    displayFolder,
+    flashcardBox,
+    getActualFolderId
 } from "../scolarUI.js";
 
 import {
@@ -18,15 +20,17 @@ import {
     lastSelectedElement,
     browseNodes,
     hasAnchor,
-    getSelectedElements
+    getSelectedElements,
+    clearUiSelection
 } from "./selectionUI.js";
 
 import {
     exists,
     safeQueryAll
 } from "../../../utils/dom.js";
-import { getAllIds, isClipboardEmpty, setClipboard } from "./clipboard.js";
-import { showErrorPopup } from "../../../utils/error.js";
+import { clearClipboard, clipboard, getAllIds, isClipboardEmpty, setClipboard } from "./clipboard.js";
+import { showErrorPopup, showSuccessPopup } from "../../../utils/error.js";
+import { moveFlashcard, moveFolder } from "../../../services/storage/storageFolders.js";
 
 export function setupElementsEvents () {
     if (!exists(flashcardBox)) return;
@@ -93,7 +97,7 @@ export function setupElementsEvents () {
     //end AI made
 }
 
-export function setupCtrlX () {
+export function setupCut () {
     if (!exists(flashcardBox)) return;
 
     document.addEventListener("cut", (e) => {
@@ -107,7 +111,7 @@ export function setupCtrlX () {
         if (selectedElements.folders.length === 0 && selectedElements.flashcards.length === 0) return;
 
         // un nouveau couper remplace l'ancien : les éléments coupés avant ne sont plus grisés
-        safeQueryAll(".explorer--cut").forEach((el) => el.classList.remove("explorer--cut"));
+        clearUiSelection();
 
         const flashcardsIds = [];
         const foldersIds = [];
@@ -126,10 +130,39 @@ export function setupCtrlX () {
         
 
         setClipboard("cut", foldersIds, flashcardsIds);
+        showSuccessPopup("Elements coupés");
     })
 }
 
-export function setupCtrlV () {
+
+export function setupCopy () {
+    if (!exists(flashcardBox)) return;
+
+    document.addEventListener("copy", (e) => {
+        if (e.target.closest("input, textarea, [contenteditable]")) return;
+
+        const selectedElements = getSelectedElements();
+
+        if (selectedElements.folders.length === 0 && selectedElements.flashcards.length === 0) return;
+
+        clearUiSelection();
+
+        const flashcardsIds = [];
+        const foldersIds = [];
+            
+        for (let el of selectedElements.flashcards) {
+            flashcardsIds.push(el.dataset.explorerElementId);
+        }
+        for (let el of selectedElements.folders) {
+            foldersIds.push(el.dataset.explorerElementId);
+        }
+        setClipboard("copy", foldersIds, flashcardsIds);
+        showSuccessPopup("Elements copiés");
+    })
+}
+
+
+export function setupPaste () {
     if (!exists(flashcardBox)) return;
 
     document.addEventListener("paste", (e) =>{
@@ -141,10 +174,31 @@ export function setupCtrlV () {
             return
         }
 
-        const actualFolderId = flashcardBox.dataset.actualFolderId;
-        const elementsIds = [];
+        const actualFolderId = getActualFolderId();
+        const flashcardsIds = clipboard.flashcards;
+        const foldersIds = clipboard.folders
 
-        debug(getAllIds());
+        switch (clipboard.mode) {
+            case "cut" : {
+                for (let folder of foldersIds) {
+                    if(!moveFolder(folder, actualFolderId)) {
+                        showErrorPopup("Le dossier de destination est un sous-dossier du dossier source. Le transfert est impossible.", 10000)
+                    };
+                }
+                for (let flashcard of flashcardsIds) {
+                    moveFlashcard(flashcard, actualFolderId);
+                }
+
+                displayFolder(actualFolderId);
+                clearClipboard();
+
+                break
+            }
+
+            case "copy" : {
+                
+            }
+        }
         
     })
 }

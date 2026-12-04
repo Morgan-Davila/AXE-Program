@@ -20,6 +20,8 @@ export function selectElement (type, element, specialSelect = false) {
         lastSelectedElement = {type, element};
         debug(lastSelectedElement)
     }
+
+    clearUiSelection();
     switch (type) {
         case "folder" : {
             element.classList.add("folder--selected");
@@ -131,4 +133,9 @@ export function browseNodes (departur, arrival, pos) {
 
 export function resetLastSelectedElement () {
     lastSelectedElement = null;
+}
+
+
+export function clearUiSelection () {
+    safeQueryAll(".explorer--cut").forEach((el) => el.classList.remove("explorer--cut"));
 }

@@ -48,7 +48,6 @@ export function setupBreadCrumbButtonEvents () {
 }
 
 export function setupNavChevrons () {
-    debug("debut stupNavChevrons")
     const prev = scolarNavChevrons.prev;
     const next = scolarNavChevrons.next;
     
