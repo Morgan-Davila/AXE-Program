@@ -23,7 +23,10 @@ migrateNumericIds(DELETED_FLASHCARDS_STORAGE_KEY);
 
 // Charger les flashcards
 export function loadFlashcards() {
-    return JSON.parse(localStorage.getItem(FLASHCARDS_STORAGE_KEY)) || [];
+    //AI made : on écarte les entrées vides (ex. un null enregistré par erreur) : elles font planter tout l'affichage
+    const flashcards = JSON.parse(localStorage.getItem(FLASHCARDS_STORAGE_KEY)) || [];
+    return flashcards.filter(flashcard => flashcard);
+    //end AI made
 }
 
 // Chargement initial
@@ -39,6 +42,10 @@ export function saveFlashcards() {
 
 // Ajouter une flashcard
 export function addFlashcard(flashcard) {
+    //AI made : une flashcard vide ne doit jamais entrer dans le tableau
+    if (!flashcard) return;
+    //end AI made
+
     flashcardsArray.push(flashcard);
 
     saveFlashcards();
