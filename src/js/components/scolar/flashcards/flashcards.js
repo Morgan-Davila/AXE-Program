@@ -1,4 +1,5 @@
 import { createDebug } from "../../../debug.js";
+import { getFlashcard } from "../../../services/storage/storageFlashcards.js";
 
 const LOCAL_DEBUG = false;
 const debug = createDebug(LOCAL_DEBUG);
@@ -24,4 +25,18 @@ export function editDataFlashcard (content) {
     return {
         content : content
     }
+}
+
+export function duplicateFlashcard (id, parentId) {
+    const data = getFlashcard(id);
+    if(data == null ) return;
+    
+    const newFlashcard = {
+        id: crypto.randomUUID(),
+        createdAt: Date.now(),
+        content : structuredClone(data.content),
+        parentId : parentId
+    }
+
+    return newFlashcard;
 }

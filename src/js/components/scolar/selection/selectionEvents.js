@@ -31,6 +31,8 @@ import {
 import { clearClipboard, clipboard, getAllIds, isClipboardEmpty, setClipboard } from "./clipboard.js";
 import { showErrorPopup, showSuccessPopup } from "../../../utils/error.js";
 import { moveFlashcard, moveFolder } from "../../../services/storage/storageFolders.js";
+import { duplicateFlashcard } from "../flashcards/flashcards.js";
+import { addFlashcard } from "../../../services/storage/storageFlashcards.js";
 
 export function setupElementsEvents () {
     if (!exists(flashcardBox)) return;
@@ -196,7 +198,20 @@ export function setupPaste () {
             }
 
             case "copy" : {
-                
+                // la copie de dossiers n'existe pas encore : on prévient au lieu de ne rien faire
+                if (foldersIds.length > 0) {
+                    showErrorPopup("La copie de dossiers n'est pas encore disponible");
+                }
+
+                const newFlashcards = flashcardsIds
+                    .map(id => duplicateFlashcard(id, actualFolderId))
+                    .filter(flashcard => flashcard); // ignore les flashcards supprimées entre la copie et le collage
+                newFlashcards.forEach((flashcard) => {
+                    addFlashcard(flashcard);
+                })
+                displayFolder(actualFolderId);
+
+                break
             }
         }
         
