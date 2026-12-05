@@ -37,17 +37,18 @@ export function transformFolderData (data, parentId) {
     }
 }
 
-export function duplicateFolder (folderId, parentId) {
-    const parentFolderData = getFolder(folderId);
-    const pack = []
-    const parentFolder = transformFolderData(parentFolderData, parentId)
-    pack.push(parentFolder);
-
-    const childrenIds = getAllSubFolderIds();
-    for (let childId of childrenIds) {
-        pack.push(getFolder(childId));
-    }
-    return pack;
-}
+// TODO : à reprendre après duplicateFlashcard (copier les enfants niveau par niveau), puis à déplacer dans storageFolders.js
+// export function duplicateFolder (folderId, parentId) {
+//     const parentFolderData = getFolder(folderId);
+//     const pack = []
+//     const parentFolder = transformFolderData(parentFolderData, parentId)
+//     pack.push(parentFolder);
+//
+//     const childrenIds = getAllSubFolderIds();
+//     for (let childId of childrenIds) {
+//         pack.push(getFolder(childId));
+//     }
+//     return pack;
+// }
 
 
