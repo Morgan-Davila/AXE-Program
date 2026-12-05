@@ -360,8 +360,49 @@
 
             <!-- AI made : popup de détail d'une habitude (clic sur une cellule), cachée par défaut -->
             <div class="habitDetailPopupOverlay hiddenDetailPopup">
-                <div class="habitDetailPopup" role="dialog" aria-modal="true">
+                <div class="habitDetailPopup" role="dialog" aria-modal="true" aria-labelledby="habitDetailTitle">
+                    <!-- AI made : rempli par renderHabitDetails() (habitsUI.js) -->
+                    <div class="habitDetail__header">
+                        <div class="habitDetail__field">
+                            <p class="habitDetail__label">Titre</p>
+                            <h2 id="habitDetailTitle" class="habitDetail__value habitDetail__value--title"></h2>
+                        </div>
+                        <div class="habitDetail__field habitDetail__field--right">
+                            <p class="habitDetail__label">Type</p>
+                            <p id="habitDetailType" class="habitDetail__value habitDetail__value--title"></p>
+                        </div>
+                    </div>
 
+                    <div class="habitDetail__field">
+                        <p class="habitDetail__label">Description</p>
+                        <p id="habitDetailDescription" class="habitDetail__description"></p>
+                    </div>
+
+                    <table class="habitDetail__table">
+                        <thead>
+                            <tr>
+                                <th>Fréquence</th>
+                                <th>Streak actuelle</th>
+                                <th>Plus longue streak</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td id="habitDetailFrequency"></td>
+                                <td id="habitDetailStreak"></td>
+                                <td id="habitDetailBestStreak"></td>
+                            </tr>
+                        </tbody>
+                    </table>
+
+                    <!-- jours d'exécution façon GitHub : une colonne par semaine (la plus ancienne à gauche),
+                         une ligne par jour (lundi en haut) ; --done = habitude faite ce jour-là -->
+                    <div class="habitDetail__calendar">
+                        <p class="habitDetail__label">Jours d'exécution</p>
+                        <div id="habitDetailDays" class="habitDetail__calendar__days">
+                        </div>
+                    </div>
+                    <!-- end AI made -->
                 </div>
             </div>
             <!-- end AI made -->
