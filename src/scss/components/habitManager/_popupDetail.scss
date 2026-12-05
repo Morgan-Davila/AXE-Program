@@ -1,0 +1,50 @@
+/* ==========================================================================
+   Popup de détail d'une habitude (ouverte au clic sur une cellule)
+   Même schéma que .searchHabitPopupOverlay / .searchHabitPopup
+   ========================================================================== */
+
+//AI made
+.habitDetailPopupOverlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: var(--space-4);
+    background: rgba(9, 12, 22, 0.35);
+    backdrop-filter: blur(6px);
+    opacity: 1;
+    transition: opacity var(--dur-fast) var(--ease);
+}
+
+.habitDetailPopup {
+    width: 600px;
+    height: 400px;
+    // sur petit écran, la popup rétrécit au lieu de déborder
+    max-width: 90vw;
+    max-height: calc(100vh - 2 * var(--space-4));
+    overflow-y: auto;
+    padding: var(--space-6);
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+    color: var(--ink);
+    box-shadow: var(--shadow-lg);
+    transform: scale(1);
+    transition: transform var(--dur-base) var(--ease-spring);
+
+    @media (prefers-reduced-motion: reduce) {
+        transition: none;
+    }
+}
+
+// à ajouter / retirer sur l'overlay pour cacher / afficher la popup
+.hiddenDetailPopup {
+    opacity: 0;
+    pointer-events: none;
+
+    .habitDetailPopup {
+        transform: scale(0.95);
+    }
+}
+//end AI made
