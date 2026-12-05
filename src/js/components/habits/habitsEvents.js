@@ -9,7 +9,8 @@ debug("Chargement habitsEvents.js");
 import {
     safeQuery,
     safeQueryAll,
-    safeId
+    safeId,
+    exists
 } from "./../../utils/dom.js";
 
 import {
@@ -17,7 +18,9 @@ import {
     searchTypes,
     editDataHabit,
     //AI made
-    getVisibleHabits
+    getVisibleHabits,
+    getBestStreak,
+    getExecutionDays
 } from "./habits.js";
 
 import {
@@ -44,7 +47,12 @@ import {
     emptyPopup,
     insertDataInHabitPopup,
     //AI made
-    removeHabitRow
+    removeHabitRow,
+    habitCellZone,
+    openHabitDetailsPopup,
+    habitDetailPopupOverlay,
+    closeHabitDetailsPopup,
+    renderHabitDetails
 
 } from "./habitsUI.js";
 
@@ -226,8 +234,32 @@ export function setupPopupTypePicker () {
     
 }
 
+export function setupPopupDisplayHabitInfo () {
+    if (!exists(habitCellZone)) return;
 
-// export function setupHabitManagerSearchButton () {
-//     habitsCommandIcons.search
-// }
-// a faire
+    habitCellZone.addEventListener("click", (e) => {
+        //AI made : les boutons modifier / supprimer ont leur propre action, ils n'ouvrent pas le détail
+        if (e.target.closest(".habitCell__commands")) return;
+        //end AI made
+
+        const habit = e.target.closest(".habitCell");
+        if (!exists(habit)) return;
+
+        //AI made : on récupère l'habitude à jour dans le stockage, on calcule ce qui n'est pas stocké, puis on affiche
+        const habitData = getHabit(habit.dataset.habitId);
+        if (!habitData) return;
+
+        renderHabitDetails(habitData, getBestStreak(habitData), getExecutionDays(habitData));
+        //end AI made
+
+        openHabitDetailsPopup();
+    })
+
+    if (!exists(habitDetailPopupOverlay)) return;
+
+    habitDetailPopupOverlay.addEventListener("click", (e) => {
+        if (e.target === habitDetailPopupOverlay) {
+            closeHabitDetailsPopup();
+        }
+    })
+}

@@ -45,6 +45,7 @@ export const habitsCommandButton = [
 // popup dans le habitManager
 export const habitsPopupOverlay = safeQuery(".habitPopupOverlay");
 
+export const habitDetailPopupOverlay = safeQuery(".habitDetailPopupOverlay");
 // gestion du form de la popup
 export const habitsFormInput = {
     name : safeId("inputName"),
@@ -57,13 +58,12 @@ export const typeProposition = safeId("typeProposition");
 
 export const habitsFormButton = safeId("habitFormButton");
 
+export const habitCellZone = safeId("habitCellZone");
 
 
 // création des habitCell
 //AI made (accepte un tableau optionnel pour afficher un sous-ensemble filtré, ex. résultats de recherche)
 export function renderHabits (habits = habitArray) {
-
-    const habitCellZone = safeId("habitCellZone");
 
     if (!habitCellZone) return;
 
@@ -402,3 +402,77 @@ export function insertDataInHabitPopup (data) {
 
     habitsFormInput.type.value = data.type;
 }
+
+export function openHabitDetailsPopup () {
+    //AI made
+    if (!habitDetailPopupOverlay) return;
+    //end AI made
+    habitDetailPopupOverlay.classList.remove("hiddenDetailPopup");
+}
+
+export function closeHabitDetailsPopup () {
+    //AI made
+    if (!habitDetailPopupOverlay) return;
+    //end AI made
+    habitDetailPopupOverlay.classList.add("hiddenDetailPopup");
+}
+
+//AI made
+// champs de la popup de détail, remplis par renderHabitDetails
+export const habitDetailFields = {
+    title : safeId("habitDetailTitle"),
+    type : safeId("habitDetailType"),
+    description : safeId("habitDetailDescription"),
+    frequency : safeId("habitDetailFrequency"),
+    streak : safeId("habitDetailStreak"),
+    bestStreak : safeId("habitDetailBestStreak"),
+    days : safeId("habitDetailDays")
+}
+
+// remplit la popup de détail avec une habitude
+// bestStreak et days sont calculés dans habits.js (getBestStreak, getExecutionDays)
+export function renderHabitDetails (habit, bestStreak, days) {
+    if (!habitDetailPopupOverlay) return;
+
+    habitDetailFields.title.textContent = habit.name;
+    habitDetailFields.type.textContent = habit.type;
+
+    // les habitudes n'ont pas encore de description : texte de remplacement grisé
+    const hasDescription = Boolean(habit.description);
+    habitDetailFields.description.textContent = hasDescription ? habit.description : "Aucune description";
+    habitDetailFields.description.classList.toggle("habitDetail__description--empty", !hasDescription);
+
+    habitDetailFields.frequency.textContent = translateFrequency(habit);
+    habitDetailFields.streak.textContent = Number(habit.streak) || 0;
+    habitDetailFields.bestStreak.textContent = bestStreak;
+
+    renderExecutionDays(days);
+}
+
+// une case par jour dans la grille façon GitHub
+function renderExecutionDays (days) {
+    const container = habitDetailFields.days;
+    if (!container) return;
+
+    container.innerHTML = ""; // reset
+
+    // on construit toutes les cases à part, puis on les ajoute d'un coup (un seul re-calcul de la page)
+    const fragment = document.createDocumentFragment();
+
+    for (const day of days) {
+        const cell = document.createElement("span");
+        cell.classList.add("habitDetail__day");
+
+        if (day.done) cell.classList.add("habitDetail__day--done");
+        if (day.isToday) cell.classList.add("habitDetail__day--today");
+        if (day.isFuture) cell.classList.add("habitDetail__day--future");
+
+        // infobulle au survol : la date, et si l'habitude a été faite
+        cell.title = day.date.toLocaleDateString("fr-FR") + (day.done ? " : faite" : "");
+
+        fragment.appendChild(cell);
+    }
+
+    container.appendChild(fragment);
+}
+//end AI made

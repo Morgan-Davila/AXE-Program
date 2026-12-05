@@ -13,6 +13,9 @@ import {
     exists
 } from "./../../utils/dom.js"
 import { renderTypesProposition } from "./habitsUI.js";
+//AI made
+import { hasMissedOccurrence } from "../dashboard/dashboard.js";
+//end AI made
 
 
 let typesArray = [];
@@ -193,3 +196,70 @@ export function clearActiveSearch() {
 export function getVisibleHabits() {
     return activeSearch ? searchHabits(activeSearch.name, activeSearch.type) : habitArray;
 }
+
+
+// ----------------------
+// Popup de détail
+// ----------------------
+
+//AI made
+// Plus longue streak : on rejoue les exécutions dans l'ordre. La série continue tant qu'aucune
+// échéance n'a été manquée entre deux exécutions (même règle que hasMissedOccurrence, qui remet
+// la streak actuelle à 0), sinon elle repart à 1.
+export function getBestStreak (habit) {
+    const executions = (habit.executions ?? []).map(Number).sort((a, b) => a - b);
+
+    let best = 0;
+    let current = 0;
+    let previous = null;
+
+    for (const execution of executions) {
+        if (previous === null) {
+            current = 1;
+        } else {
+            // on fait comme si la dernière exécution était `previous` et qu'on était le jour de `execution`
+            const missed = hasMissedOccurrence({ ...habit, executions: [previous] }, execution);
+            current = missed ? 1 : current + 1;
+        }
+
+        best = Math.max(best, current);
+        previous = execution;
+    }
+
+    // la streak actuelle est stockée à part : la meilleure ne peut pas être plus petite
+    return Math.max(best, Number(habit.streak) || 0);
+}
+
+//AI made
+// Jours affichés dans la grille façon GitHub : `weeks` semaines complètes (lundi -> dimanche),
+// la dernière étant la semaine en cours. Renvoie un tableau dans l'ordre de la grille.
+export function getExecutionDays (habit, weeks = 42, now = Date.now()) {
+    // jours où l'habitude a été faite, sous forme de texte pour les comparer facilement
+    const doneDays = new Set(
+        (habit.executions ?? []).map(execution => new Date(Number(execution)).toDateString())
+    );
+
+    const today = new Date(now);
+    today.setHours(0, 0, 0, 0);
+
+    // lundi de la semaine en cours (getDay : 0 = dimanche, 1 = lundi…), puis on recule de weeks - 1 semaines
+    const start = new Date(today);
+    start.setDate(today.getDate() - ((today.getDay() + 6) % 7) - (weeks - 1) * 7);
+
+    const days = [];
+
+    for (let i = 0; i < weeks * 7; i++) {
+        const date = new Date(start);
+        date.setDate(start.getDate() + i); // setDate gère le passage au mois suivant
+
+        days.push({
+            date: date,
+            done: doneDays.has(date.toDateString()),
+            isToday: date.getTime() === today.getTime(),
+            isFuture: date > today
+        });
+    }
+
+    return days;
+}
+//end AI made

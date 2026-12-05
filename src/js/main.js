@@ -27,13 +27,14 @@ import {
     setupHabitsForm,
     setupPopupTypePicker,
     setupHabitDeleteButton,
-    setupHabitEditButton
+    setupHabitEditButton,
+    setupPopupDisplayHabitInfo
 } from "./components/habits/habitsEvents.js";
 
 setupHabitsPopup();
 setupHabitsForm();
 setupPopupTypePicker();
-
+setupPopupDisplayHabitInfo();
 import {
     setupSearchTypeDropdown,
     setupSearchLaunch,
