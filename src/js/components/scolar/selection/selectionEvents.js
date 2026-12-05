@@ -147,19 +147,32 @@ export function setupCopy () {
 
         if (selectedElements.folders.length === 0 && selectedElements.flashcards.length === 0) return;
 
+        // la copie de dossiers n'existe pas encore
+        const hasFolders = selectedElements.folders.length > 0;
+
+        // que des dossiers : on ne copie rien et on garde le presse-papier tel quel
+        if (selectedElements.flashcards.length === 0) {
+            showErrorPopup("La copie de dossiers n'est pas encore disponible");
+            return;
+        }
+
         clearUiSelection();
 
         const flashcardsIds = [];
-        const foldersIds = [];
-            
+
         for (let el of selectedElements.flashcards) {
             flashcardsIds.push(el.dataset.explorerElementId);
         }
-        for (let el of selectedElements.folders) {
-            foldersIds.push(el.dataset.explorerElementId);
+
+        // seules les flashcards vont dans le presse-papier
+        setClipboard("copy", [], flashcardsIds);
+
+        // un seul message plutôt qu'une erreur et un succès empilés
+        if (hasFolders) {
+            showErrorPopup("La copie de dossiers n'est pas encore disponible : seules les flashcards ont été copiées");
+        } else {
+            showSuccessPopup("Elements copiés");
         }
-        setClipboard("copy", foldersIds, flashcardsIds);
-        showSuccessPopup("Elements copiés");
     })
 }
 
@@ -198,11 +211,6 @@ export function setupPaste () {
             }
 
             case "copy" : {
-                // la copie de dossiers n'existe pas encore : on prévient au lieu de ne rien faire
-                if (foldersIds.length > 0) {
-                    showErrorPopup("La copie de dossiers n'est pas encore disponible");
-                }
-
                 const newFlashcards = flashcardsIds
                     .map(id => duplicateFlashcard(id, actualFolderId))
                     .filter(flashcard => flashcard); // ignore les flashcards supprimées entre la copie et le collage
