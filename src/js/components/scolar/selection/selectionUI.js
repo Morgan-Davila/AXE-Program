@@ -170,3 +170,16 @@ export function updateDeleteButton () {
     const text = safeQuery(".selectionDeleteButton__text", selectionDeleteButton);
     if (exists(text)) text.textContent = `Supprimer (${count})`;
 }
+
+
+// sélectionne tous les dossiers et flashcards affichés dans la grille
+export function selectAll () {
+    if (!exists(flashcardBox)) return;
+
+    const elements = safeQueryAll(".explorer--element", flashcardBox);
+
+    for (const element of elements) {
+        // specialSelect = true : l'ancre (lastSelectedElement) ne bouge pas
+        selectElement(element.dataset.explorerElementType, element, true);
+    }
+}

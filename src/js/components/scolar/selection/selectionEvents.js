@@ -22,7 +22,8 @@ import {
     hasAnchor,
     getSelectedElements,
     clearUiSelection,
-    selectionDeleteButton
+    selectionDeleteButton,
+    selectAll
 } from "./selectionUI.js";
 
 import {
@@ -268,4 +269,29 @@ function deleteSelection () {
     // re-rendre la grille vide aussi la sélection et cache le bouton (updateDeleteButton dans displayFolder)
     displayFolder(getActualFolderId());
     showSuccessPopup(`${count} élément(s) supprimé(s)`);
+}
+
+
+export function setupEscape () {
+    document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+
+        clearSelection();
+    })
+}
+
+
+export function setupSelectAll () {
+
+    document.addEventListener("keydown", (e) => {
+        if (e.target.closest("input, textarea, [contenteditable]")) return;
+        
+        if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "a") {
+            e.preventDefault();
+            selectAll();
+        }
+
+    })
+
+    
 }
