@@ -258,12 +258,6 @@ function deleteSelection () {
 
     if (count === 0) return;
 
-    // un dossier emporte tout son contenu : on demande confirmation
-    if (foldersIds.length > 0) {
-        const confirmed = confirm(`Supprimer ${count} élément(s), dont ${foldersIds.length} dossier(s) et tout leur contenu ?`);
-        if (!confirmed) return;
-    }
-
     for (const id of foldersIds) {
         deleteFolder(id);
     }
