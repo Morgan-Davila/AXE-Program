@@ -28,7 +28,8 @@ import {
 } from "./navigation/navigationUI.js";
 
 import {
-    resetLastSelectedElement
+    resetLastSelectedElement,
+    updateDeleteButton
 } from "./selection/selectionUI.js";
 
 export const flashcardBox = safeQuery(".flashcardBox");
@@ -60,6 +61,8 @@ export function displayFolder (folderId) {
     
     actualizeFolderBreadcrumb();
     resetLastSelectedElement();
+    // la grille vient d'être re-rendue, plus rien n'est sélectionné
+    updateDeleteButton();
 }
 
 

@@ -396,6 +396,22 @@
                 color: var(--on-brand);
             }
         }
+
+        // suppression de la sélection, en rouge (même rouge que les boutons supprimer des cartes)
+        &--danger {
+            color: #ef4444;
+
+            &:hover:not(:disabled) {
+                background: color-mix(in srgb, #ef4444 12%, transparent);
+                border-color: color-mix(in srgb, #ef4444 45%, var(--border));
+                color: #ef4444;
+            }
+        }
+
+        // display: inline-flex ci-dessus écraserait l'attribut hidden : on le rétablit
+        &[hidden] {
+            display: none;
+        }
     }
 }
 

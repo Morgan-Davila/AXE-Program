@@ -138,7 +138,8 @@ import {
     setupElementsEvents,
     setupCut,
     setupPaste,
-    setupCopy
+    setupCopy,
+    setupSupr
 } from "./components/scolar/selection/selectionEvents.js";
 setupFlashcardEvents();
 //AI made
@@ -160,6 +161,8 @@ setupElementsEvents();
 setupCut();
 setupPaste();
 setupCopy();
+setupSupr();
+
 import { setupEditor } from "./components/scolar/flashcards/flashcardsEditor.js";
 setupEditor();
 

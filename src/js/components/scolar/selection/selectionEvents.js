@@ -21,7 +21,8 @@ import {
     browseNodes,
     hasAnchor,
     getSelectedElements,
-    clearUiSelection
+    clearUiSelection,
+    selectionDeleteButton
 } from "./selectionUI.js";
 
 import {
@@ -30,9 +31,9 @@ import {
 } from "../../../utils/dom.js";
 import { clearClipboard, clipboard, getAllIds, isClipboardEmpty, setClipboard } from "./clipboard.js";
 import { showErrorPopup, showSuccessPopup } from "../../../utils/error.js";
-import { moveFlashcard, moveFolder } from "../../../services/storage/storageFolders.js";
+import { moveFlashcard, moveFolder, deleteFolder } from "../../../services/storage/storageFolders.js";
 import { duplicateFlashcard } from "../flashcards/flashcards.js";
-import { addFlashcard } from "../../../services/storage/storageFlashcards.js";
+import { addFlashcard, deleteFlashcard } from "../../../services/storage/storageFlashcards.js";
 
 export function setupElementsEvents () {
     if (!exists(flashcardBox)) return;
@@ -224,4 +225,53 @@ export function setupPaste () {
         }
         
     })
+}
+
+
+// touche Suppr et bouton "Supprimer (n)" : les deux appellent deleteSelection
+export function setupSupr () {
+    if (!exists(flashcardBox)) return;
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key !== "Delete") return;
+
+        // effacer du texte (éditeur, nom de dossier…) ne doit pas supprimer les éléments sélectionnés
+        if (e.target.closest("input, textarea, [contenteditable]")) return;
+
+        deleteSelection();
+    })
+
+    if (!exists(selectionDeleteButton)) return;
+
+    selectionDeleteButton.addEventListener("click", () => {
+        deleteSelection();
+    })
+}
+
+// supprime (en les archivant) tous les éléments sélectionnés, puis re-rend la grille
+function deleteSelection () {
+    const selectedElements = getSelectedElements();
+
+    const foldersIds = [...selectedElements.folders].map(el => el.dataset.explorerElementId);
+    const flashcardsIds = [...selectedElements.flashcards].map(el => el.dataset.explorerElementId);
+    const count = foldersIds.length + flashcardsIds.length;
+
+    if (count === 0) return;
+
+    // un dossier emporte tout son contenu : on demande confirmation
+    if (foldersIds.length > 0) {
+        const confirmed = confirm(`Supprimer ${count} élément(s), dont ${foldersIds.length} dossier(s) et tout leur contenu ?`);
+        if (!confirmed) return;
+    }
+
+    for (const id of foldersIds) {
+        deleteFolder(id);
+    }
+    for (const id of flashcardsIds) {
+        deleteFlashcard(id);
+    }
+
+    // re-rendre la grille vide aussi la sélection et cache le bouton (updateDeleteButton dans displayFolder)
+    displayFolder(getActualFolderId());
+    showSuccessPopup(`${count} élément(s) supprimé(s)`);
 }

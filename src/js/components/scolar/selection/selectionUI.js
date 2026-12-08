@@ -6,6 +6,7 @@ const debug = createDebug(LOCAL_DEBUG);
 debug("Chargement selectionUI.js");
 
 import {
+    safeQuery,
     safeQueryAll,
     exists
 } from "../../../utils/dom.js";
@@ -31,6 +32,8 @@ export function selectElement (type, element, specialSelect = false) {
             element.classList.add("flashcard--selected");
         }
     }
+
+    updateDeleteButton();
 }
 
 export function clearSelection () {
@@ -43,6 +46,8 @@ export function clearSelection () {
     selectedFlashcards.forEach((flashcard) => {
         flashcard.classList.remove("flashcard--selected");
     })
+
+    updateDeleteButton();
 }
 
 //AI made : specialSelect revient à false par défaut : comme sous Windows, un Ctrl+clic déplace l'ancre
@@ -61,6 +66,8 @@ export function toggleSelection (type, element, specialSelect = false) {
             element.classList.toggle("flashcard--selected");
         }
     }
+
+    updateDeleteButton();
 }
 
 export function getSelectedElements () {
@@ -138,4 +145,28 @@ export function resetLastSelectedElement () {
 
 export function clearUiSelection () {
     safeQueryAll(".explorer--cut").forEach((el) => el.classList.remove("explorer--cut"));
+}
+
+// vrai s'il y a au moins un dossier ou une flashcard sélectionné
+export function hasSelection () {
+    if (!exists(flashcardBox)) return false;
+
+    const selectedElements = getSelectedElements();
+    return selectedElements.folders.length + selectedElements.flashcards.length > 0;
+}
+
+export const selectionDeleteButton = safeQuery(".selectionDeleteButton");
+
+// affiche le bouton "Supprimer (n)" s'il y a une sélection, le cache sinon.
+// À appeler à chaque fois que la sélection change (sélection, désélection, re-rendu de la grille)
+export function updateDeleteButton () {
+    if (!exists(selectionDeleteButton)) return;
+
+    const selectedElements = getSelectedElements();
+    const count = selectedElements.folders.length + selectedElements.flashcards.length;
+
+    selectionDeleteButton.hidden = count === 0;
+
+    const text = safeQuery(".selectionDeleteButton__text", selectionDeleteButton);
+    if (exists(text)) text.textContent = `Supprimer (${count})`;
 }

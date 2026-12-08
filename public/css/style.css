@@ -2733,6 +2733,17 @@ td:last-child {
   border-color: transparent;
   color: var(--on-brand);
 }
+.scolarToolbar__button--danger {
+  color: #ef4444;
+}
+.scolarToolbar__button--danger:hover:not(:disabled) {
+  background: color-mix(in srgb, #ef4444 12%, transparent);
+  border-color: color-mix(in srgb, #ef4444 45%, var(--border));
+  color: #ef4444;
+}
+.scolarToolbar__button[hidden] {
+  display: none;
+}
 
 .breadcrumb {
   display: flex;
