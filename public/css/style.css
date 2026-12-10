@@ -1218,12 +1218,13 @@ main {
   left: 0;
   right: 0;
   height: 48px;
-  top: 75px;
+  top: calc(100% + var(--space-2));
   background: var(--surface);
   border: 1px solid var(--accent-violet);
   border-radius: var(--radius-sm);
   display: flex;
   justify-content: space-evenly;
+  gap: var(--space-1);
   padding: 5px;
 }
 

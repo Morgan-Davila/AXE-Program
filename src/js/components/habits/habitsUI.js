@@ -317,7 +317,8 @@ export function renderTypesProposition (propositions) {
 
     typeProposition.innerHTML = " "
 
-    for (let proposition of propositions) {
+    // 5 propositions maximum, quel que soit l'appelant (chargement initial ou recherche)
+    for (let proposition of propositions.slice(0, 5)) {
         const div = document.createElement("div");
         div.classList.add("propositionCell");
         div.textContent = proposition;
