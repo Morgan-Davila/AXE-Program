@@ -91,6 +91,9 @@
   --accent: var(--brand-blue);
   --accent-violet: var(--brand-violet);
   --success: var(--brand-success);
+  --danger: #DC2626;
+  /* fond des pilules foncées (menu, date, footer) */
+  --pill-bg: var(--brand-blue-ink);
   --flame-cold: #94A3B8;
   --flame-low: #F59E0B;
   --flame-high: #FB5607;
@@ -126,6 +129,9 @@
   --accent: #4C86E6;
   --accent-violet: #6D63E8;
   --success: #3DDC84;
+  --danger: #F87171;
+  /* plus clair que le fond sombre, sinon les pilules disparaissent */
+  --pill-bg: #1E2A4D;
   --flame-cold: #4B5875;
   --flame-low: #F5A524;
   --flame-high: #FF6B4A;
@@ -315,10 +321,11 @@ main {
   min-width: 108px;
   width: 17%;
   height: 44px;
-  background: var(--brand-blue-ink);
+  /* discrètes : seul le menu central est une pilule foncée */
+  background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   display: flex;
-  box-shadow: var(--shadow-sm);
 }
 .header__hour-Box__text, .header__day-Box__text {
   margin: auto;
@@ -327,7 +334,7 @@ main {
   font-size: var(--text-md);
   font-weight: 700;
   letter-spacing: 0.04em;
-  color: #fff;
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 .header__day-Box__text {
@@ -339,8 +346,8 @@ main {
 }
 .header__menu {
   margin: auto;
-  background: var(--brand-blue-ink);
-  background: linear-gradient(90deg, var(--accent) 0%, var(--brand-blue-ink) 85%);
+  background: var(--pill-bg);
+  background: linear-gradient(90deg, var(--accent) 0%, var(--pill-bg) 85%);
   height: 46px;
   width: fit-content;
   padding: 0 var(--space-6);
@@ -349,7 +356,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: padding var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+  transition: box-shadow var(--dur-base) var(--ease);
 }
 .header__menu ul {
   display: flex;
@@ -397,7 +404,6 @@ main {
   opacity: 0.85;
 }
 .header__menu:hover {
-  padding: 0 calc(var(--space-6) + 15px);
   box-shadow: var(--shadow-lg);
 }
 .header {
@@ -505,9 +511,6 @@ main {
   .header__menu ul {
     gap: var(--space-5);
   }
-  .header__menu:hover {
-    padding: 0 calc(var(--space-5) + 10px);
-  }
 }
 @media (max-width: 850px) {
   .header {
@@ -577,7 +580,7 @@ main {
   margin-top: auto;
   width: 100%;
   height: 90px;
-  background: var(--brand-blue-ink);
+  background: var(--pill-bg);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -622,7 +625,7 @@ main {
 .habitManagerMenu__menu,
 .calendarMenu__menu {
   cursor: pointer;
-  background: var(--brand-blue-ink);
+  background: var(--pill-bg);
   height: 40px;
   min-width: 140px;
   padding: 0 var(--space-2) 0 var(--space-4);
@@ -833,7 +836,7 @@ main {
 .habits {
   flex: 1;
   height: auto;
-  min-height: 560px;
+  min-height: 320px;
   margin: 0;
   padding: var(--space-6) var(--space-5);
   display: flex;
@@ -873,9 +876,10 @@ main {
   background-color: var(--accent);
   transition: background-color var(--dur-base) var(--ease);
 }
+.habits__cell {
+  /* pas de soulèvement : seule la case à cocher est cliquable */
+}
 .habits__cell:hover {
-  transform: translateY(-3px);
-  box-shadow: var(--shadow-md);
   border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
 }
 .habits__cell__title {
@@ -973,7 +977,7 @@ main {
 .schedule {
   flex: 1;
   height: auto;
-  min-height: 560px;
+  min-height: 320px;
   margin: 0;
   padding: var(--space-6) var(--space-5);
   display: flex;
@@ -986,7 +990,7 @@ main {
   font-family: var(--font-ui);
   font-weight: 600;
   font-size: var(--text-sm);
-  background: var(--brand-blue-ink);
+  background: var(--pill-bg);
   box-shadow: var(--shadow-sm);
   height: 42px;
   padding: 0 var(--space-5);
@@ -1104,7 +1108,7 @@ main {
     grid-template-columns: 1fr;
   }
   .habits, .schedule {
-    min-height: 420px;
+    min-height: 240px;
   }
 }
 /* ==========================================================================
@@ -2046,8 +2050,8 @@ td:last-child {
   color: var(--accent);
 }
 .habitCell__commands__button--delete:hover {
-  background-color: color-mix(in srgb, #ef4444 12%, transparent);
-  color: #ef4444;
+  background-color: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
 }
 
 @media (max-width: 700px) {
@@ -2197,7 +2201,7 @@ td:last-child {
   left: 56px;
   right: 0;
   height: 2px;
-  background: #ef4444;
+  background: var(--danger);
   z-index: 6;
   pointer-events: none;
 }
@@ -2209,7 +2213,7 @@ td:last-child {
   width: 8px;
   height: 8px;
   border-radius: 50%;
-  background: #ef4444;
+  background: var(--danger);
   transform: translateY(-50%);
 }
 @media (max-width: 800px) {
@@ -2294,7 +2298,7 @@ td:last-child {
   color: var(--success);
 }
 .stats-tile__delta[data-trend=down] {
-  color: #ef4444;
+  color: var(--danger);
 }
 .stats-tile__delta[data-trend=flat] {
   color: var(--ink-faint);
@@ -2461,7 +2465,7 @@ td:last-child {
   width: 100%;
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fill, 300px);
+  grid-template-columns: repeat(auto-fill, min(300px, 100%));
   column-gap: var(--space-2);
   row-gap: var(--space-5);
   justify-content: space-evenly;
@@ -2486,8 +2490,8 @@ td:last-child {
 
 .flashcard, .editableFlashcard {
   perspective: 1000px;
-  width: 300px;
-  height: 200px;
+  width: min(300px, 100%);
+  aspect-ratio: 3/2;
   cursor: pointer;
 }
 .flashcard:hover .flashcard__face, .flashcard:hover .editableFlashcard__face, .editableFlashcard:hover .flashcard__face, .editableFlashcard:hover .editableFlashcard__face {
@@ -2655,8 +2659,8 @@ td:last-child {
   color: var(--accent);
 }
 .flashcard__commands__button--del:hover {
-  background-color: color-mix(in srgb, #ef4444 12%, transparent);
-  color: #ef4444;
+  background-color: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
 }
 
 .scolarToolbar {
@@ -2735,12 +2739,12 @@ td:last-child {
   color: var(--on-brand);
 }
 .scolarToolbar__button--danger {
-  color: #ef4444;
+  color: var(--danger);
 }
 .scolarToolbar__button--danger:hover:not(:disabled) {
-  background: color-mix(in srgb, #ef4444 12%, transparent);
-  border-color: color-mix(in srgb, #ef4444 45%, var(--border));
-  color: #ef4444;
+  background: color-mix(in srgb, var(--danger) 12%, transparent);
+  border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+  color: var(--danger);
 }
 .scolarToolbar__button[hidden] {
   display: none;
@@ -3057,7 +3061,7 @@ td:last-child {
 
 .folder {
   position: relative;
-  width: 300px;
+  width: min(300px, 100%);
   aspect-ratio: 252/184;
   padding: 0;
   border: 0;
@@ -3226,8 +3230,8 @@ td:last-child {
   color: var(--accent);
 }
 .folder__commands__button--del:hover {
-  background-color: color-mix(in srgb, #ef4444 12%, transparent);
-  color: #ef4444;
+  background-color: color-mix(in srgb, var(--danger) 12%, transparent);
+  color: var(--danger);
 }
 
 /* ==========================================================================
@@ -3306,7 +3310,7 @@ td:last-child {
 }
 
 .errorPopup {
-  background: #d93025;
+  background: var(--danger);
   color: #fff;
   padding: 0.75rem 1rem;
   border-radius: 0.5rem;
@@ -3327,8 +3331,8 @@ td:last-child {
 }
 
 .error {
-  background-image: linear-gradient(rgba(217, 48, 37, 0.06), rgba(217, 48, 37, 0.06));
-  box-shadow: 0 0 3px 1px rgba(217, 48, 37, 0.7), 0 0 14px 4px rgba(217, 48, 37, 0.45), 0 0 32px 10px rgba(217, 48, 37, 0.25), inset 0 0 14px 2px rgba(217, 48, 37, 0.25); /* lueur à l'intérieur */
+  background-image: linear-gradient(color-mix(in srgb, var(--danger) 6%, transparent), color-mix(in srgb, var(--danger) 6%, transparent));
+  box-shadow: 0 0 3px 1px color-mix(in srgb, var(--danger) 70%, transparent), 0 0 14px 4px color-mix(in srgb, var(--danger) 45%, transparent), 0 0 32px 10px color-mix(in srgb, var(--danger) 25%, transparent), inset 0 0 14px 2px color-mix(in srgb, var(--danger) 25%, transparent); /* lueur à l'intérieur */
   animation: errorShake 0.4s ease-in-out; /* tremblement, une fois */
 }
 

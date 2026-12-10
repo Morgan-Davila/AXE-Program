@@ -79,7 +79,7 @@
 }
 
 .errorPopup {
-    background: #d93025;
+    background: var(--danger);
     color: #fff;
     padding: 0.75rem 1rem;
     border-radius: 0.5rem;
@@ -106,12 +106,12 @@
 //style d'error
 .error {
     //AI made : teinte rouge posée par-dessus le fond existant (background-image) au lieu de le remplacer
-    background-image: linear-gradient(rgba(217, 48, 37, 0.06), rgba(217, 48, 37, 0.06));
+    background-image: linear-gradient(color-mix(in srgb, var(--danger) 6%, transparent), color-mix(in srgb, var(--danger) 6%, transparent));
     box-shadow:
-        0 0 3px 1px rgba(217, 48, 37, 0.7),          /* cœur du halo, serré */
-        0 0 14px 4px rgba(217, 48, 37, 0.45),        /* halo moyen */
-        0 0 32px 10px rgba(217, 48, 37, 0.25),       /* halo large, très doux */
-        inset 0 0 14px 2px rgba(217, 48, 37, 0.25);  /* lueur à l'intérieur */
+        0 0 3px 1px color-mix(in srgb, var(--danger) 70%, transparent),          /* cœur du halo, serré */
+        0 0 14px 4px color-mix(in srgb, var(--danger) 45%, transparent),        /* halo moyen */
+        0 0 32px 10px color-mix(in srgb, var(--danger) 25%, transparent),       /* halo large, très doux */
+        inset 0 0 14px 2px color-mix(in srgb, var(--danger) 25%, transparent);  /* lueur à l'intérieur */
     animation: errorShake 0.4s ease-in-out;          /* tremblement, une fois */
 }
 

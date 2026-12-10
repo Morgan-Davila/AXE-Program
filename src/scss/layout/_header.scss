@@ -33,10 +33,11 @@
         width: 17%;
         height: 44px;
 
-        background: var(--brand-blue-ink);
+        /* discrètes : seul le menu central est une pilule foncée */
+        background: var(--surface);
+        border: 1px solid var(--border);
         border-radius: var(--radius-pill);
         display: flex;
-        box-shadow: var(--shadow-sm);
 
         &__text {
             margin: auto;
@@ -46,7 +47,7 @@
             font-size: var(--text-md);
             font-weight: 700;
             letter-spacing: .04em;
-            color: #fff;
+            color: var(--ink);
             font-variant-numeric: tabular-nums;
         }
     }
@@ -61,8 +62,8 @@
     &__menu {
         margin: auto;
 
-        background: var(--brand-blue-ink);
-        background: linear-gradient(90deg, var(--accent) 0%, var(--brand-blue-ink) 85%);
+        background: var(--pill-bg);
+        background: linear-gradient(90deg, var(--accent) 0%, var(--pill-bg) 85%);
 
         //AI made — largeur calée sur le contenu (liens + padding) plutôt qu'un % du viewport
         height: 46px;
@@ -76,7 +77,7 @@
         align-items: center;
         justify-content: center;
 
-        transition: padding var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+        transition: box-shadow var(--dur-base) var(--ease);
 
         ul {
             display: flex;
@@ -133,9 +134,7 @@
             }
         }
 
-        //AI made — l'élargissement au survol passe par le padding (width: fit-content ne s'anime pas)
         &:hover {
-            padding: 0 calc(var(--space-6) + 15px);
             box-shadow: var(--shadow-lg);
         }
     }
@@ -265,10 +264,6 @@
 
             ul {
                 gap: var(--space-5);
-            }
-
-            &:hover {
-                padding: 0 calc(var(--space-5) + 10px);
             }
         }
     }

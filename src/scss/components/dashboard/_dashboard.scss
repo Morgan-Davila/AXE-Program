@@ -44,7 +44,7 @@
 .habits {
     flex: 1;
     height: auto;
-    min-height: 560px;
+    min-height: 320px;
     margin: 0;
     padding: var(--space-6) var(--space-5);
 
@@ -92,9 +92,8 @@
             transition: background-color var(--dur-base) var(--ease);
         }
 
+        /* pas de soulèvement : seule la case à cocher est cliquable */
         &:hover {
-            transform: translateY(-3px);
-            box-shadow: var(--shadow-md);
             border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
         }
 
@@ -203,7 +202,7 @@
 .schedule {
     flex: 1;
     height: auto;
-    min-height: 560px;
+    min-height: 320px;
     margin: 0;
     padding: var(--space-6) var(--space-5);
 
@@ -218,7 +217,7 @@
         font-weight: 600;
         font-size: var(--text-sm);
 
-        background: var(--brand-blue-ink);
+        background: var(--pill-bg);
         box-shadow: var(--shadow-sm);
 
         height: 42px;
@@ -353,6 +352,6 @@
         grid-template-columns: 1fr;
     }
     .habits, .schedule {
-        min-height: 420px;
+        min-height: 240px;
     }
 }

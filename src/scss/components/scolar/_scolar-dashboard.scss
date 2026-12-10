@@ -27,7 +27,7 @@
     flex: 1;
     //end AI made
     display: grid;
-    grid-template-columns: repeat(auto-fill, 300px);
+    grid-template-columns: repeat(auto-fill, min(300px, 100%)); // min() : une carte ne dépasse jamais d'un écran étroit
     column-gap: var(--space-2);
     row-gap: var(--space-5);
     justify-content: space-evenly;
@@ -55,8 +55,8 @@
 //end AI made
 .flashcard, .editableFlashcard {
     perspective: 1000px;
-    width: 300px;
-    height: 200px;
+    width: min(300px, 100%);
+    aspect-ratio: 3 / 2;
     cursor: pointer;
 
     //AI made : au survol, ombre + bordure teintée (sans soulèvement)
@@ -293,8 +293,8 @@
                 color: var(--accent);
             }
             &--del:hover {
-                background-color: color-mix(in srgb, #ef4444 12%, transparent);
-                color: #ef4444;
+                background-color: color-mix(in srgb, var(--danger) 12%, transparent);
+                color: var(--danger);
             }
         }
     }
@@ -399,12 +399,12 @@
 
         // suppression de la sélection, en rouge (même rouge que les boutons supprimer des cartes)
         &--danger {
-            color: #ef4444;
+            color: var(--danger);
 
             &:hover:not(:disabled) {
-                background: color-mix(in srgb, #ef4444 12%, transparent);
-                border-color: color-mix(in srgb, #ef4444 45%, var(--border));
-                color: #ef4444;
+                background: color-mix(in srgb, var(--danger) 12%, transparent);
+                border-color: color-mix(in srgb, var(--danger) 45%, var(--border));
+                color: var(--danger);
             }
         }
 

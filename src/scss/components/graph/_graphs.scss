@@ -67,7 +67,7 @@
         font-weight: 700;
 
         &[data-trend="up"] { color: var(--success); }
-        &[data-trend="down"] { color: #ef4444; }
+        &[data-trend="down"] { color: var(--danger); }
         &[data-trend="flat"] { color: var(--ink-faint); }
     }
 }

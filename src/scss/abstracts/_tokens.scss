@@ -109,6 +109,10 @@
     --accent: var(--brand-blue);
     --accent-violet: var(--brand-violet);
     --success: var(--brand-success);
+    --danger: #DC2626;
+
+    /* fond des pilules foncées (menu, date, footer) */
+    --pill-bg: var(--brand-blue-ink);
 
     --flame-cold: #94A3B8;
     --flame-low: #F59E0B;
@@ -153,6 +157,10 @@
     --accent: #4C86E6;
     --accent-violet: #6D63E8;
     --success: #3DDC84;
+    --danger: #F87171;
+
+    /* plus clair que le fond sombre, sinon les pilules disparaissent */
+    --pill-bg: #1E2A4D;
 
     --flame-cold: #4B5875;
     --flame-low: #F5A524;

@@ -165,7 +165,7 @@
         left: 56px;
         right: 0;
         height: 2px;
-        background: #ef4444;
+        background: var(--danger);
         z-index: 6;
         pointer-events: none;
 
@@ -177,7 +177,7 @@
             width: 8px;
             height: 8px;
             border-radius: 50%;
-            background: #ef4444;
+            background: var(--danger);
             transform: translateY(-50%);
         }
     }

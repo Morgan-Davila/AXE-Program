@@ -216,8 +216,8 @@ td:last-child { border-right: none; padding-right: var(--space-2); }
                 color: var(--accent);
             }
             &--delete:hover {
-                background-color: color-mix(in srgb, #ef4444 12%, transparent);
-                color: #ef4444;
+                background-color: color-mix(in srgb, var(--danger) 12%, transparent);
+                color: var(--danger);
             }
         }
     }

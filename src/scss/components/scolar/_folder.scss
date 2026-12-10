@@ -4,7 +4,7 @@
 // Au survol ou au focus clavier, les feuilles et la face avant s'abaissent (le dossier "s'ouvre").
 .folder {
     position: relative;
-    width: 300px;
+    width: min(300px, 100%);
     // même proportions que le viewBox du SVG (252 x 184) : les positions en % du titre restent justes
     aspect-ratio: 252 / 184;
     padding: 0;
@@ -198,8 +198,8 @@
                 color: var(--accent);
             }
             &--del:hover {
-                background-color: color-mix(in srgb, #ef4444 12%, transparent);
-                color: #ef4444;
+                background-color: color-mix(in srgb, var(--danger) 12%, transparent);
+                color: var(--danger);
             }
         }
     }
