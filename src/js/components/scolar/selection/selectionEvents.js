@@ -282,7 +282,8 @@ export function setupEscape () {
 
 
 export function setupSelectAll () {
-
+    if (!exists(flashcardBox)) return;
+    
     document.addEventListener("keydown", (e) => {
         if (e.target.closest("input, textarea, [contenteditable]")) return;
         
