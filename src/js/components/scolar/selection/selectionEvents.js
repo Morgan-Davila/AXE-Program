@@ -21,7 +21,7 @@ import {
     browseNodes,
     hasAnchor,
     getSelectedElements,
-    clearUiSelection,
+    clearCutStyle,
     selectionDeleteButton,
     selectAll
 } from "./selectionUI.js";
@@ -115,7 +115,7 @@ export function setupCut () {
         if (selectedElements.folders.length === 0 && selectedElements.flashcards.length === 0) return;
 
         // un nouveau couper remplace l'ancien : les éléments coupés avant ne sont plus grisés
-        clearUiSelection();
+        clearCutStyle();
 
         const flashcardsIds = [];
         const foldersIds = [];
@@ -158,7 +158,7 @@ export function setupCopy () {
             return;
         }
 
-        clearUiSelection();
+        clearCutStyle();
 
         const flashcardsIds = [];
 

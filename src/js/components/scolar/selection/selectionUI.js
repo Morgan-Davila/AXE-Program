@@ -22,7 +22,6 @@ export function selectElement (type, element, specialSelect = false) {
         debug(lastSelectedElement)
     }
 
-    clearUiSelection();
     switch (type) {
         case "folder" : {
             element.classList.add("folder--selected");
@@ -143,7 +142,8 @@ export function resetLastSelectedElement () {
 }
 
 
-export function clearUiSelection () {
+// retire le grisé des éléments coupés (indépendant de la sélection)
+export function clearCutStyle () {
     safeQueryAll(".explorer--cut").forEach((el) => el.classList.remove("explorer--cut"));
 }
 
