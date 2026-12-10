@@ -23,6 +23,17 @@ import {
     exists
 } from "../../../utils/dom.js";
 
+import {
+    getFolder
+} from "../../../services/storage/storageFolders.js";
+
+// une entrée de l'historique est utilisable si le dossier existe encore (null = racine, toujours là)
+// et si ce n'est pas le dossier déjà affiché (ex. [A, X, A] après la suppression de X)
+function isReachable (folderId) {
+    if (folderId === HISTORIC[cursor]) return false;
+    return folderId === null || exists(getFolder(folderId));
+}
+
 export function setupBreadCrumbButtonEvents () {
     if (!exists(scolarToolbar)) return ;
 
@@ -57,22 +68,26 @@ export function setupNavChevrons () {
     
     
     prev.addEventListener("click", () => {
-        if (HISTORIC[0] === null && cursor === 0) return;
- 
-        const value = cursor - 1;
-        setCursor(value);
+        // on recule jusqu'au premier dossier encore accessible (les dossiers supprimés sont sautés)
+        let target = cursor - 1;
+        while (target >= 0 && !isReachable(HISTORIC[target])) {
+            target--;
+        }
+        if (target < 0) return;
 
-        let previousFolder = HISTORIC[cursor];
-                
-        displayFolder(previousFolder);
+        setCursor(target);
+        displayFolder(HISTORIC[cursor]);
     })
 
     next.addEventListener("click", () => {
-        if (cursor < (HISTORIC.length - 1))  {
-            const value = cursor + 1;
-            setCursor(value)
-            
-            displayFolder(HISTORIC[cursor]);
+        // même chose vers l'avant
+        let target = cursor + 1;
+        while (target < HISTORIC.length && !isReachable(HISTORIC[target])) {
+            target++;
         }
+        if (target >= HISTORIC.length) return;
+
+        setCursor(target);
+        displayFolder(HISTORIC[cursor]);
     })
 }
