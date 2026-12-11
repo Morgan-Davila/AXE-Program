@@ -346,17 +346,14 @@ main {
 }
 .header__menu {
   margin: auto;
-  background: var(--pill-bg);
-  background: linear-gradient(90deg, var(--accent) 0%, var(--pill-bg) 85%);
   height: 46px;
   width: fit-content;
   padding: 0 var(--space-6);
   border-radius: var(--radius-pill);
-  box-shadow: var(--shadow-md);
   display: flex;
   align-items: center;
   justify-content: center;
-  transition: box-shadow var(--dur-base) var(--ease);
+  gap: 12px;
 }
 .header__menu ul {
   display: flex;
@@ -366,45 +363,69 @@ main {
   height: 100%;
 }
 .header__menu__link {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
   position: relative;
   text-decoration: none;
-  color: rgba(255, 255, 255, 0.78);
+  color: var(--ink);
   font-family: var(--font-ui);
   font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.01em;
-  transition: color var(--dur-fast) var(--ease);
-}
-.header__menu__link::after {
-  content: "";
-  position: absolute;
-  left: 0;
-  bottom: -8px;
-  width: 100%;
-  height: 2px;
-  border-radius: var(--radius-pill);
-  background: #fff;
-  transform: scaleX(0);
-  transform-origin: center;
-  opacity: 0;
-  transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+  text-align: center;
+  box-shadow: var(--shadow-md);
+  transition: all ease-in-out 200ms;
 }
 .header__menu__link:hover {
-  color: #fff;
+  box-shadow: var(--shadow-lg);
 }
-.header__menu__link:hover::after {
-  transform: scaleX(1);
-  opacity: 1;
+.header__menu__link {
+  background: var(--surface);
+  border-radius: var(--radius-pill);
+  height: 42px;
+  width: 128px;
 }
 .header__menu__link[aria-current=page] {
+  background: var(--pill-bg);
+  border-color: transparent;
   color: #fff;
 }
-.header__menu__link[aria-current=page]::after {
-  transform: scaleX(1);
-  opacity: 0.85;
-}
-.header__menu:hover {
-  box-shadow: var(--shadow-lg);
+.header__menu__link {
+  /*&::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -8px;
+      width: 100%;
+      height: 2px;
+      border-radius: var(--radius-pill);
+      background: #fff;
+
+      transform: scaleX(0);
+      transform-origin: center;
+      opacity: 0;
+      transition: transform var(--dur-fast) var(--ease), opacity var(--dur-fast) var(--ease);
+  }
+
+  &:hover {
+      color: #fff;
+
+      &::after {
+          transform: scaleX(1);
+          opacity: 1;
+      }
+  }
+
+  &[aria-current="page"] {
+      color: #fff;
+
+      &::after {
+          transform: scaleX(1);
+          opacity: .85;
+      }
+  }*/
 }
 .header {
   /* ---- Bascule de thème (AJOUT) — #themeToggle ---- */

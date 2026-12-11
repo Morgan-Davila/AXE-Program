@@ -3,7 +3,7 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Dashboard</title>
+        <title>Tableau de bord</title>
 
         <!-- AI made : applique le thème sauvegardé avant l'affichage (évite un flash clair en mode sombre).
              Même clé "axeTheme" que services/storage/storageTheme.js -->
@@ -25,9 +25,9 @@
         <!-- AI made -->
         <div class="page-shell">
             <header class="header">
-                <div class="header__hour-Box">
+                <!-- <div class="header__hour-Box">
                     <div class="header__hour-Box__text"></div>
-                </div>
+                </div> -->
 
                 <label class="header__burger">
                     <input type="checkbox">
@@ -37,39 +37,43 @@
                     <span></span>
 
                     <nav class="mobile-menu">
-                        <a href="index.html" aria-current="page">Dashboard</a>
+                        <a href="index.html" aria-current="page">Tableau de bord</a>
                         <a href="public/pages/schedule.html">Emploi du temps</a>
                         <a href="public/pages/habits.html">Habitudes</a>
-                        <a href="public/pages/graphs-stats.html">Graphiques et Stats</a>
-                        <a href="public/pages/scolar.html">Gestion Scolaire</a>
+                        <a href="public/pages/graphs-stats.html">Graphiques et stats</a>
+                        <a href="public/pages/scolar.html">Gestion scolaire</a>
                     </nav>
                 </label>
 
-                <div class="header__menu">
-                    <nav>
-                        <ul>
-                            <li>
-                                <a class="header__menu__link" href="index.html" aria-current="page">Dashboard</a>
-                            </li>
-                            <li>
-                                <a class="header__menu__link" href="public/pages/schedule.html">Emploi du temps</a>
-                            </li>
-                            <li>
-                                <a class="header__menu__link" href="public/pages/habits.html">Habitudes</a>
-                            </li>
-                            <li>
-                                <a class="header__menu__link" href="public/pages/graphs-stats.html">Graphiques & stats</a>
-                            </li>
-                            <li>
-                                <a class="header__menu__link" href="public/pages/scolar.html">Gestion Scolaire</a>
-                            </li>
-                        </ul>
-                    </nav>
-                </div>
+                
+                <nav class="header__menu">
+                    <!-- <ul>
+                        <li>
+                            <a class="header__menu__link" href="index.html" aria-current="page">Tableau de bord</a>
+                        </li>
+                        <li>
+                            <a class="header__menu__link" href="public/pages/schedule.html">Emploi du temps</a>
+                        </li>
+                        <li>
+                            <a class="header__menu__link" href="public/pages/habits.html">Habitudes</a>
+                        </li>
+                        <li>
+                            <a class="header__menu__link" href="public/pages/graphs-stats.html">Graphiques et stats</a>
+                        </li>
+                        <li>
+                            <a class="header__menu__link" href="public/pages/scolar.html">Gestion scolaire</a>
+                        </li>
+                    </ul> -->
 
-                <div class="header__day-Box">
+                    <a class="header__menu__link" href="index.html" aria-current="page">Tableau de bord</a>
+                    <a class="header__menu__link" href="public/pages/habits.html">Habitudes</a>
+                    <a class="header__menu__link" href="public/pages/scolar.html">Gestion scolaire</a>
+                </nav>
+                
+
+                <!-- <div class="header__day-Box">
                     <div class="header__day-Box__text"></div>
-                </div>
+                </div> -->
 
                 <!-- AI made -->
                 <button type="button" id="themeToggle" class="header__theme-toggle" aria-label="Basculer le thème clair/sombre">
@@ -83,7 +87,7 @@
                 <!-- Human made -->
                 <div class="page-header">
                     <div>
-                        <h1 class="page-header__title">Dashboard :</h1>
+                        <h1 class="page-header__title">Tableau de bord</h1>
                     </div>
                 </div>
 
@@ -91,7 +95,7 @@
                     <div class="habits-box">
 
                         <p class="habits-box__title">
-                            <span>Tâches du jour :</span>
+                            <span>Tâches du jour</span>
                             <!-- AI made -->
                             <span class="habits-box__progress" id="todayProgress" aria-hidden="true">
                                 <svg width="34" height="34" viewBox="0 0 34 34">
@@ -108,17 +112,17 @@
                     </div>
 
                     <div class="schedule-box">
-                        <p class="schedule-box__title">Emploi du temps du jour :</p>
+                        <p class="schedule-box__title">Emploi du temps du jour</p>
 
                         <div class="schedule">
-                            <div class="schedule__date">Lundi 20/04</div>
+                            <div class="schedule__date"></div>
                         </div>
                     </div>
                 </div>
 
                 <div class="bottom">
                     <div class="graph-box">
-                        <p class="graph-box__title">Les stats :</p>
+                        <p class="graph-box__title">Statistiques</p>
 
                         <div class="graph">
                             <!-- AI made -->

@@ -62,23 +62,20 @@
     &__menu {
         margin: auto;
 
-        background: var(--pill-bg);
-        background: linear-gradient(90deg, var(--accent) 0%, var(--pill-bg) 85%);
+        //background: var(--pill-bg);
+        //background: linear-gradient(90deg, var(--accent) 0%, var(--pill-bg) 85%);
 
-        //AI made — largeur calée sur le contenu (liens + padding) plutôt qu'un % du viewport
         height: 46px;
         width: fit-content;
         padding: 0 var(--space-6);
 
         border-radius: var(--radius-pill);
-        box-shadow: var(--shadow-md);
 
         display: flex;
         align-items: center;
         justify-content: center;
 
-        transition: box-shadow var(--dur-base) var(--ease);
-
+        gap: 12px;
         ul {
             display: flex;
             gap: var(--space-6);
@@ -88,18 +85,42 @@
         }
 
         &__link {
+            display: flex;
+            justify-content: center; 
+            align-items: center;     
+            text-align: center;    
             position: relative;
             text-decoration: none;
-            color: rgba(255, 255, 255, .78);
+            color: var(--ink);
 
             font-family: var(--font-ui);
             font-size: var(--text-sm);
             font-weight: 600;
             letter-spacing: .01em;
+            text-align: center;
 
-            transition: color var(--dur-fast) var(--ease);
+            box-shadow: var(--shadow-md);
+            transition: all ease-in-out 200ms;
+            &:hover {
+                box-shadow: var(--shadow-lg);
+            }
+            // transition: color var(--dur-fast) var(--ease);
 
-            &::after {
+            background: var(--surface);
+            // border: 1px solid var(--border);
+            //background: linear-gradient(90deg, var(--accent) 0%, var(--pill-bg) 85%);
+            border-radius: var(--radius-pill);
+
+            height: 42px;
+            width: 128px;
+
+            &[aria-current="page"] {
+                background: var(--pill-bg);
+                border-color: transparent;
+                color: #fff;
+            }
+
+            /*&::after {
                 content: "";
                 position: absolute;
                 left: 0;
@@ -131,12 +152,10 @@
                     transform: scaleX(1);
                     opacity: .85;
                 }
-            }
+            }*/
         }
 
-        &:hover {
-            box-shadow: var(--shadow-lg);
-        }
+        
     }
 
     /* ---- Bascule de thème (AJOUT) — #themeToggle ---- */

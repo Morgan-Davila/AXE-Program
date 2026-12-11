@@ -30,6 +30,16 @@ export function updateHeader() {
     if (dayBox) {
         dayBox.textContent = day.charAt(0).toUpperCase() + day.slice(1);
     }
+
+    // date du bloc emploi du temps du dashboard, ex. « Jeudi 10/12 »
+    const scheduleDate = safeQuery('.schedule__date');
+    if (scheduleDate) {
+        const dayMonth = now.toLocaleDateString('fr-FR', {
+            day: '2-digit',
+            month: '2-digit'
+        });
+        scheduleDate.textContent = day.charAt(0).toUpperCase() + day.slice(1) + " " + dayMonth;
+    }
 }
 
 export function updateFooter() {
