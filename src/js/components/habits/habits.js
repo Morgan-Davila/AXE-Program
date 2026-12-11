@@ -92,6 +92,8 @@ export function createHabit(data){
 
         name: data.name,
 
+        description: (data.description ?? "").trim(),
+
         type: data.type,
 
         frequency: getFrequency(),
@@ -108,6 +110,8 @@ export function createHabit(data){
 export function editDataHabit (data) {
     return {
         name: data.name,
+
+        description: (data.description ?? "").trim(),
 
         type: data.type,
 

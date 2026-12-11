@@ -49,6 +49,7 @@ export const habitDetailPopupOverlay = safeQuery(".habitDetailPopupOverlay");
 // gestion du form de la popup
 export const habitsFormInput = {
     name : safeId("inputName"),
+    description : safeId("inputDescription"),
     type : safeId("inputType")
 }
 
@@ -176,6 +177,7 @@ export function emptyPopup() {
 
     // Reset des inputs texte
     habitsFormInput.name.value = "";
+    if (habitsFormInput.description) habitsFormInput.description.value = "";
     habitsFormInput.type.value = "";
 
     // Reset de la fréquence "tous les X jours"
@@ -334,6 +336,8 @@ export function insertDataInHabitPopup (data) {
 
 
     habitsFormInput.name.value = data.name;
+    // les anciennes habitudes n'ont pas de description
+    if (habitsFormInput.description) habitsFormInput.description.value = data.description ?? "";
 
     const tabButtons = safeQueryAll(".tab");
     const tabContents = safeQueryAll(".tab-content");
