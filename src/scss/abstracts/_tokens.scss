@@ -121,6 +121,14 @@
     --header-bg: rgba(255, 255, 255, 0.72);
     --scrollbar-thumb: rgba(15, 82, 186, 0.25);
 
+    /* tache de couleur du fond (.blob dans _base.scss), tirée des couleurs de marque */
+    --blob-1: var(--accent);
+    --blob-2: var(--accent-violet);
+    --blob-3: color-mix(in srgb, var(--accent) 40%, white);
+    --blob-4: color-mix(in srgb, var(--accent-violet) 50%, white);
+    --blob-opacity: 0.35;   /* discrète sur fond clair, sinon elle écrase le contenu */
+    --grain-opacity: 0.06;
+
     //AI made : dossiers de flashcards (couche arrière, couche avant, feuilles du fond vers l'avant)
     --folder-back: #D97706;
     --folder-front: #F59E0B;
@@ -168,6 +176,10 @@
 
     --header-bg: rgba(18, 23, 41, 0.72);
     --scrollbar-thumb: rgba(76, 134, 230, 0.35);
+
+    /* --blob-1 à 4 suivent --accent / --accent-violet redéfinis ci-dessus ;
+       sur fond sombre la tache peut être bien plus visible */
+    --blob-opacity: 0.6;
 
     //AI made : dossiers un peu plus sombres pour ne pas éblouir sur fond sombre
     --folder-back: #B45309;

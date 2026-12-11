@@ -47,3 +47,7 @@ main {
         max-width: 46ch;
     }
 }
+.ui {
+    position: relative;
+    z-index: 1;   // passe au-dessus de .fx (z-index: 0)
+}

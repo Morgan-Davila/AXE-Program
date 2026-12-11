@@ -99,6 +99,13 @@
   --flame-high: #FB5607;
   --header-bg: rgba(255, 255, 255, 0.72);
   --scrollbar-thumb: rgba(15, 82, 186, 0.25);
+  /* tache de couleur du fond (.blob dans _base.scss), tirée des couleurs de marque */
+  --blob-1: var(--accent);
+  --blob-2: var(--accent-violet);
+  --blob-3: color-mix(in srgb, var(--accent) 40%, white);
+  --blob-4: color-mix(in srgb, var(--accent-violet) 50%, white);
+  --blob-opacity: 0.35; /* discrète sur fond clair, sinon elle écrase le contenu */
+  --grain-opacity: 0.06;
   --folder-back: #D97706;
   --folder-front: #F59E0B;
   --folder-sheet-1: #A1A1AA;
@@ -137,6 +144,9 @@
   --flame-high: #FF6B4A;
   --header-bg: rgba(18, 23, 41, 0.72);
   --scrollbar-thumb: rgba(76, 134, 230, 0.35);
+  /* --blob-1 à 4 suivent --accent / --accent-violet redéfinis ci-dessus ;
+     sur fond sombre la tache peut être bien plus visible */
+  --blob-opacity: 0.6;
   --folder-back: #B45309;
   --folder-front: #D97706;
   --folder-sheet-1: #71717A;
@@ -163,6 +173,50 @@ html, body {
   width: 100%;
 }
 
+/* Calque d'effet : derrière tout le contenu.
+   z-index négatif : peint au-dessus du fond de la page mais sous tout le reste,
+   sans avoir à donner un z-index à main (qui piégerait les popups sous le header). */
+.fx {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* La tache : 4 dégradés radiaux superposés, puis floutés.
+   Forme et position déclarées ici (propres à .blob), couleurs et opacité
+   dans _tokens.scss pour suivre le thème. */
+.blob {
+  --blob-blur: 100px; /* plus c'est grand, plus c'est diffus */
+  --blob-size: 590px;
+  --blob-x: 52%; /* position du centre de la tache */
+  --blob-y: 40%;
+  --blob-saturate: 1.1;
+  position: absolute;
+  left: var(--blob-x);
+  top: var(--blob-y);
+  width: var(--blob-size);
+  aspect-ratio: 1;
+  translate: -50% -50%; /* centre la tache sur (x, y) */
+  border-radius: 50%;
+  background: radial-gradient(circle at 35% 35%, var(--blob-1), transparent 62%), radial-gradient(circle at 68% 58%, var(--blob-2), transparent 60%), radial-gradient(circle at 42% 80%, var(--blob-3), transparent 58%), radial-gradient(circle at 78% 24%, var(--blob-4), transparent 52%);
+  filter: blur(var(--blob-blur)) saturate(var(--blob-saturate));
+  opacity: var(--blob-opacity);
+  transition: opacity var(--dur-base) var(--ease);
+}
+
+/* Grain : léger bruit par-dessus le dégradé, évite l'effet « bandes » */
+.grain {
+  position: fixed;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: var(--grain-opacity);
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 1.6 -.3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
 body {
   background: var(--bg);
   color: var(--ink);
@@ -172,8 +226,6 @@ body {
   -webkit-font-smoothing: antialiased;
   transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
   /* AI made — un seul dégradé, très léger, sur toute la page (plus d'ambiance colorée en JS) */
-  background-image: linear-gradient(135deg, color-mix(in srgb, var(--accent) 5%, var(--bg)) 0%, var(--bg) 45%, color-mix(in srgb, var(--accent-violet) 5%, var(--bg)) 100%);
-  background-attachment: fixed;
 }
 
 img, svg {
@@ -295,6 +347,11 @@ main {
   max-width: 46ch;
 }
 
+.ui {
+  position: relative;
+  z-index: 1;
+}
+
 /* ==========================================================================
    AXE — Redesign — Header
    Classes conservées à l'identique : .header, .header__hour-Box(__text),
@@ -310,10 +367,6 @@ main {
   justify-content: space-between;
   align-items: center;
   gap: var(--space-4);
-  background: var(--header-bg);
-  backdrop-filter: blur(14px) saturate(160%);
-  -webkit-backdrop-filter: blur(14px) saturate(160%);
-  border-bottom: 1px solid var(--border);
   transition: background var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
 }
 .header__hour-Box, .header__day-Box {
