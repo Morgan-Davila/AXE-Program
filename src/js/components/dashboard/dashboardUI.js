@@ -17,6 +17,27 @@ debug("Chargement dashboardUI.js");
 
 export const recallPlace = safeQuery(".habits");
 
+// cartes statiques du dashboard (score et jauge)
+const scoreDone = safeQuery(".habits__static__score");
+const scoreTotal = safeQuery(".habits__static__score--out");
+const gaugeCard = safeQuery(".habits__static--gauge");
+const gaugeValue = safeQuery(".habits__static__gauge__value");
+
+// met à jour le score (faites / total) et la jauge avec la progression du jour
+export function renderTodayScore (doneCount, totalCount) {
+
+    const ratio = totalCount === 0 ? 0 : doneCount / totalCount;
+
+    // padStart : 7 -> "07", pour garder deux chiffres comme dans la maquette
+    if (scoreDone) scoreDone.textContent = String(doneCount).padStart(2, "0");
+    if (scoreTotal) scoreTotal.textContent = "/" + String(totalCount).padStart(2, "0");
+
+    // la jauge lit --gauge dans le CSS (stroke-dashoffset)
+    if (gaugeCard) gaugeCard.style.setProperty("--gauge", ratio);
+    if (gaugeValue) gaugeValue.textContent = Math.round(ratio * 100) + "%";
+
+}
+
 
 export function renderRecalls (dataArray, isDone) {
     for (let data of dataArray) {
@@ -27,18 +48,44 @@ export function renderRecalls (dataArray, isDone) {
         recall.classList.add("habits__cell");
         if (isDone) recall.classList.add("habits__cell--done");
 
+        // haut : le titre
+        const top = document.createElement("div");
+        top.classList.add("habits__cell--top");
+
         const title = document.createElement("p");
         title.classList.add("habits__cell__title");
         title.innerText = name;
 
-        const right = document.createElement("div");
-        right.classList.add("habits__cell--right");
+        top.appendChild(title);
 
-        const streakSpan = document.createElement("span");
-        streakSpan.classList.add("habits__cell__streak");
-        streakSpan.innerText = `${streak}🔥`;
+        // milieu : la description (les anciennes habitudes n'en ont pas)
+        const descriptionText = (data.description ?? "").trim();
+        let description = null;
+        if (descriptionText) {
+            description = document.createElement("div");
+            description.classList.add("habits__cell--description");
+            description.innerText = descriptionText;
+        }
+
+        // bas : la série puis la case à cocher
+        const bottom = document.createElement("div");
+        bottom.classList.add("habits__cell--bottom");
+
+        const streakBox = document.createElement("div");
+        streakBox.classList.add("habits__cell__streak");
         //AI made
-        streakSpan.dataset.tier = streakTier(streak);
+        streakBox.dataset.tier = streakTier(streak);
+
+        const streakNumber = document.createElement("span");
+        streakNumber.classList.add("habits__cell__streak--number");
+        streakNumber.innerText = streak;
+
+        const streakText = document.createElement("span");
+        streakText.classList.add("habits__cell__streak--text");
+        streakText.innerText = "streak";
+
+        streakBox.appendChild(streakNumber);
+        streakBox.appendChild(streakText);
 
         const checkmarkWrapper = document.createElement("div");
         checkmarkWrapper.classList.add("habits__cell__checkmark");
@@ -59,17 +106,67 @@ export function renderRecalls (dataArray, isDone) {
 
         checkmarkWrapper.appendChild(label);
 
-        right.appendChild(streakSpan);
-        right.appendChild(checkmarkWrapper);
+        bottom.appendChild(streakBox);
+        bottom.appendChild(checkmarkWrapper);
 
-        recall.appendChild(title);
-        recall.appendChild(right);
+        recall.appendChild(top);
+        if (description) recall.appendChild(description);
+        recall.appendChild(bottom);
 
         recall.dataset.habitId = data.id;
 
         recallPlace?.appendChild(recall);
     }
 }
+
+
+//AI made
+// retire les cartes et pastilles générées, sans toucher aux cartes statiques
+export function clearRecalls () {
+    recallPlace?.querySelectorAll(".habits__cell, .habits__pills").forEach(element => element.remove());
+}
+
+
+// nombre de places pour des cartes d'habitude : les deux premières lignes de la grille,
+// moins les cartes statiques (score, jauge) qui y sont déjà
+export function getCardCapacity () {
+    if (!recallPlace) return 0;
+
+    // la grille est en auto-fill : le nombre de colonnes dépend de la largeur de l'écran.
+    // getComputedStyle renvoie les colonnes réelles, ex. "290px 290px 290px 290px"
+    const columns = getComputedStyle(recallPlace).gridTemplateColumns.split(" ").length;
+    const staticCount = recallPlace.querySelectorAll(".habits__static").length;
+
+    return Math.max(0, columns * 2 - staticCount);
+}
+
+
+// les habitudes en trop, en petites pastilles sous les deux lignes de cartes
+export function renderPills (habits, doneHabits) {
+    if (!recallPlace || habits.length === 0) return;
+
+    const pillsBox = document.createElement("div");
+    pillsBox.classList.add("habits__pills");
+
+    for (let habit of habits) {
+        const pill = document.createElement("button");
+        pill.type = "button";
+        pill.classList.add("habits__pill");
+        if (doneHabits.includes(habit)) pill.classList.add("habits__pill--done");
+
+        pill.innerText = habit.name;
+        // le titre peut être coupé ("…") : on le donne en entier au survol et aux lecteurs d'écran
+        pill.title = habit.name;
+        pill.setAttribute("aria-label", `Afficher ${habit.name} en carte`);
+
+        pill.dataset.habitId = habit.id;
+
+        pillsBox.appendChild(pill);
+    }
+
+    recallPlace.appendChild(pillsBox);
+}
+//end AI made
 
 
 // export const checkboxRecalls = safeQueryAll(".habits__cell__checkmark");

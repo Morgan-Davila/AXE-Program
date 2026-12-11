@@ -11,7 +11,7 @@ import {
     safeQueryAll,
     safeId
 } from "./../../utils/dom.js"
-import { reactHabit } from "./dashboard.js";
+import { reactHabit, promoteHabit } from "./dashboard.js";
 //AI made
 import { resetMissedStreaks } from "./dashboard.js";
 //AI made
@@ -49,6 +49,24 @@ export function setupRecallsCheckmarks () {
         });
     }
 }
+
+//AI made
+// clic sur une pastille : l'habitude devient la première carte complète.
+// listener délégué sur .habits : il marche encore après chaque re-render des pastilles
+export function setupPillEvents () {
+    if (!recallPlace) return;
+
+    recallPlace.addEventListener("click", (event) => {
+        const pill = event.target.closest(".habits__pill");
+        if (!pill) return;
+
+        promoteHabit(pill.dataset.habitId);
+        reactHabit(habitArray);
+        // les cartes viennent d'être re-rendues : on rebranche les nouvelles checkbox
+        setupRecallsCheckmarks();
+    });
+}
+//end AI made
 
 //AI made
 // Effets visuels à la validation d'une habitude (confettis + pulsation).

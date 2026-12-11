@@ -1,69 +1,98 @@
 /* ==========================================================================
-   ZONE PROTÉGÉE — NE PAS MODIFIER
-   Design du checkmark (.container / .checkmark) copié à l'identique de
-   src/scss/components/dashboard/_habit.scss (lignes 118-169) : c'est le
-   composant que la consigne demande de préserver pixel pour pixel.
+   AXE — Checkmark des habitudes du dashboard
+   Markup généré par renderRecalls (dashboardUI.js) :
+   .habits__cell__checkmark > label.container > input + .checkmark
    ========================================================================== */
 
 //AI made
 
-.container {
-    --input-focus: #2d8cf0;
-    --input-out-of-focus: #ccc;
-    --bg-color: #fff;
-    --bg-color-alt: #666;
-    --main-color: #323232;
-    position: relative;
-    cursor: pointer;
-}
-.container__input {
-    position: absolute;
-    opacity: 0;
-}
+.habits__cell__checkmark {
 
-.container input {
-    position: absolute;
-    opacity: 0;
-}
+    .container {
+        position: relative;
+        display: block;
+        width: 32px;
+        height: 32px;
+        cursor: pointer;
 
-.checkmark {
-    width: 30px;
-    height: 30px;
-    position: relative;
-    top: 0;
-    left: 0;
-    border: 2px solid var(--main-color);
-    border-radius: 5px;
-    box-shadow: 4px 4px var(--main-color);
-    background-color: var(--input-out-of-focus);
-    transition: all 0.3s;
-}
+        // une habitude faite a sa case cochée ET désactivée
+        &:has(input:disabled) {
+            cursor: not-allowed;
+        }
+    }
 
-.container input:checked ~ .checkmark {
-    background-color: var(--input-focus);
-}
+    // l'input couvre toute la case, invisible, pour garder le clic et le clavier natifs
+    input {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        opacity: 0;
+        cursor: inherit;
+    }
 
-.checkmark:after {
-    content: "";
-    width: 7px;
-    height: 15px;
-    position: absolute;
-    top: 2px;
-    left: 8px;
-    display: none;
-    border: solid var(--bg-color);
-    border-width: 0 2.5px 2.5px 0;
-    transform: rotate(45deg);
-}
+    /* Cercle au repos */
+    .checkmark {
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+        background: var(--surface);
+        border: 2px solid var(--border-strong);
+        transition: background var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease),
+                    box-shadow var(--dur-base) var(--ease), opacity var(--dur-base) var(--ease),
+                    transform var(--dur-fast) var(--ease);
 
-.container input:checked ~ .checkmark:after {
-    display: block;
-}
+        /* Coche (cachée au repos) */
+        &::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            top: 46%;
+            width: 6px;
+            height: 12px;
+            border: solid var(--on-brand);
+            border-width: 0 2.5px 2.5px 0;
+            transform: translate(-50%, -50%) rotate(45deg) scale(0);
+            transition: transform var(--dur-base) var(--ease-spring);
+        }
+    }
 
-.habits__cell--done .container input:checked ~ .checkmark {
-    background-color: #949494;
-}
+    /* Survol / clic */
+    input:not(:disabled):hover + .checkmark {
+        border-color: var(--checkmark-color);
+    }
+    input:not(:disabled):active + .checkmark {
+        transform: scale(.92);
+    }
 
-/* ==========================================================================
-   FIN DE LA ZONE PROTÉGÉE
-   ========================================================================== */
+    /* Coché */
+    input:checked + .checkmark {
+        background: var(--checkmark-color);
+        border-color: var(--checkmark-color);
+        box-shadow: 0 4px 10px color-mix(in srgb, var(--checkmark-color) 22%, transparent);
+
+        &::after {
+            transform: translate(-50%, -50%) rotate(45deg) scale(1);
+        }
+    }
+
+    /* Clavier (l'input est invisible : le contour va sur le cercle) */
+    input:focus-visible + .checkmark {
+        outline: 2px solid var(--checkmark-color);
+        outline-offset: 3px;
+    }
+
+    /* Désactivé et non coché */
+    input:disabled:not(:checked) + .checkmark {
+        background: var(--bg-soft);
+        border-color: var(--border);
+        opacity: .6;
+    }
+
+    /* Habitude faite (cochée + désactivée) : on garde la coche visible, mais en plus discret */
+    input:disabled:checked + .checkmark {
+        box-shadow: none;
+        opacity: .55;
+    }
+}

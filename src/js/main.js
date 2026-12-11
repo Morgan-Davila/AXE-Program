@@ -83,9 +83,12 @@ import {
     reactHabit 
 } from "./components/dashboard/dashboard.js";
 
-import { 
-    setupRecallsCheckmarks 
+import {
+    setupRecallsCheckmarks,
+    setupPillEvents
 } from "./components/dashboard/dashboardEvents.js";
+
+setupPillEvents();
 
 //AI made
 import { 

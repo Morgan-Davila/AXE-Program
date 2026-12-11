@@ -18,8 +18,8 @@ main {
     display: flex;
     flex-direction: column;
 
-    max-width: 1400px;
-    width: 92%;
+    max-width: 1900px;
+    width: 85%;
     margin: 0 auto;
     padding: var(--space-7) 0 var(--space-8);
 }
@@ -35,7 +35,7 @@ main {
     &__title {
         font-family: var(--font-display);
         font-size: clamp(2rem, 4vw, var(--text-2xl));
-        font-weight: 400;
+        font-weight: 600;
         letter-spacing: -.01em;
         color: var(--ink);
     }

@@ -6,30 +6,41 @@
 
 //AI made
 
+/* Police du texte de l'interface */
 @font-face {
-    font-family: "Inter";
-    src: url("../../src/font/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype-variations"),
-         url("../../src/font/Inter/Inter-VariableFont_opsz,wght.ttf") format("truetype");
-    font-weight: 100 900;
+    font-family: "DM Sans";
+    src: url("../../src/font/DM_Sans/DMSans-VariableFont_opsz,wght.ttf") format("truetype-variations"),
+         url("../../src/font/DM_Sans/DMSans-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 1000;
     font-style: normal;
     font-display: swap;
 }
 
 @font-face {
-    font-family: "Inter";
-    src: url("../../src/font/Inter/Inter-Italic-VariableFont_opsz,wght.ttf") format("truetype-variations"),
-         url("../../src/font/Inter/Inter-Italic-VariableFont_opsz,wght.ttf") format("truetype");
-    font-weight: 100 900;
+    font-family: "DM Sans";
+    src: url("../../src/font/DM_Sans/DMSans-Italic-VariableFont_opsz,wght.ttf") format("truetype-variations"),
+         url("../../src/font/DM_Sans/DMSans-Italic-VariableFont_opsz,wght.ttf") format("truetype");
+    font-weight: 100 1000;
     font-style: italic;
     font-display: swap;
 }
 
-/* Police condensée déjà présente dans src/font/Frick, jamais reliée à un
-   font-family CSS : utilisée ici pour les grands nombres (streaks, stats). */
+/* Police des titres et des grands nombres (streaks, stats) */
 @font-face {
-    font-family: "Frick Condensed";
-    src: url("../../src/font/Frick/Frick0.3-Condensed.otf") format("opentype");
-    font-weight: 400;
+    font-family: "Sora";
+    src: url("../../src/font/Sora/Sora-VariableFont_wght.ttf") format("truetype-variations"),
+         url("../../src/font/Sora/Sora-VariableFont_wght.ttf") format("truetype");
+    font-weight: 100 800;
+    font-style: normal;
+    font-display: swap;
+}
+
+// Clash Grotesk : utilisée pour les gros chiffres, comme le score du dashboard
+// (pas de version italique : le navigateur penche les lettres lui-même)
+@font-face {
+    font-family: "Clash Grotesk";
+    src: url("../../src/font/ClashGrotesk/ClashGrotesk-Variable.woff2") format("woff2");
+    font-weight: 200 700;
     font-style: normal;
     font-display: swap;
 }
@@ -38,8 +49,9 @@
     color-scheme: light;
 
     /* ---- Typographie ---- */
-    --font-ui: "Inter", system-ui, -apple-system, "Segoe UI", sans-serif;
-    --font-display: "Frick Condensed", var(--font-ui);
+    --font-ui: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+    --font-display: "Sora", var(--font-ui);
+    --font-number: "Clash Grotesk", var(--font-display);
 
     --text-xs: 0.75rem;
     --text-sm: 0.8125rem;
@@ -114,6 +126,9 @@
     /* fond des pilules foncées (menu, date, footer) */
     --pill-bg: var(--brand-blue-ink);
 
+    /* case à cocher des habitudes du dashboard (_checkmark.scss) */
+    --checkmark-color: var(--brand-blue-ink);
+
     --flame-cold: #94A3B8;
     --flame-low: #F59E0B;
     --flame-high: #FB5607;
@@ -169,6 +184,9 @@
 
     /* plus clair que le fond sombre, sinon les pilules disparaissent */
     --pill-bg: #1E2A4D;
+
+    /* le bleu nuit de marque disparaîtrait sur fond sombre */
+    --checkmark-color: var(--accent);
 
     --flame-cold: #4B5875;
     --flame-low: #F5A524;

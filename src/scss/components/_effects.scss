@@ -3,13 +3,12 @@
    ========================================================================== */
 
 /* ---- Pulsation d'anneau autour du checkmark quand une habitude est cochée ----
-   Élément ajouté À CÔTÉ du .checkmark (jamais dessus ni dedans) : le design
-   du checkmark protégé n'est ni modifié, ni recouvert. */
+   Élément ajouté À CÔTÉ du .checkmark (jamais dedans), dans le .container. */
 
 .checkmark-pulse {
     position: absolute;
     inset: -4px;
-    border-radius: 8px;
+    border-radius: 50%;   // même forme que le checkmark rond
     border: 2px solid var(--success);
     opacity: 0;
     pointer-events: none;

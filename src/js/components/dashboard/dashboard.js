@@ -20,9 +20,52 @@ import {
     isSameDay
 } from "./../../utils/date.js"
 
-import { renderRecalls, recallPlace } from "./dashboardUI.js";
+import { renderRecalls, recallPlace, renderPills, clearRecalls, getCardCapacity } from "./dashboardUI.js";
 //AI made
-import { renderProgressRing, renderDashboardStats, renderWeeklyChart } from "./dashboardUI.js";
+import { renderProgressRing, renderDashboardStats, renderWeeklyChart, renderTodayScore } from "./dashboardUI.js";
+
+//AI made
+// ---- Cartes complètes / pastilles ----
+
+// ids des habitudes affichées en carte complète, dans l'ordre, au dernier rendu.
+// On s'en sert pour que l'affichage reste stable : une carte qu'on vient de cocher reste une carte
+// (sinon elle filerait dans les pastilles sous la souris) jusqu'au rechargement de la page.
+let cardIds = [];
+
+// une pastille cliquée devient la première carte : les autres se décalent,
+// et la dernière repasse en pastille (elle dépasse la capacité dans splitCardsAndPills)
+export function promoteHabit (habitId) {
+    cardIds = [habitId, ...cardIds.filter(id => id !== habitId)];
+}
+
+// capacity = nombre de places pour des cartes d'habitude sur les deux premières lignes
+export function splitCardsAndPills (dueHabits, doneHabits, capacity) {
+    // ordre de priorité pour être une carte : à faire d'abord, faites ensuite.
+    // les faites sont donc les premières à passer en pastille
+    const ordered = [...dueHabits, ...doneHabits];
+
+    // 1. on garde les cartes du rendu précédent (dans le même ordre), si elles existent encore
+    const cards = [];
+    for (let id of cardIds) {
+        const habit = ordered.find(h => h.id === id);
+        if (habit) cards.push(habit);
+    }
+
+    // 2. on complète les places libres dans l'ordre de priorité
+    for (let habit of ordered) {
+        if (cards.length >= capacity) break;
+        if (!cards.includes(habit)) cards.push(habit);
+    }
+
+    // 3. au-delà de la capacité, les dernières cartes repassent en pastille
+    cards.length = Math.min(cards.length, capacity);
+    cardIds = cards.map(habit => habit.id);
+
+    const pills = ordered.filter(habit => !cards.includes(habit));
+
+    return { cards, pills };
+}
+//end AI made
 
 export function reactHabit (habitArray) {
     //AI made — reactHabit est appelée sur toutes les pages : rien à rendre hors du dashboard
@@ -92,14 +135,19 @@ export function reactHabit (habitArray) {
         //continue veut dire passer a l'iteration suivante dans le for
     }
 
-    recallPlace.innerHTML = ""; //je vide avant de tout re-render
+    // je vide avant de tout re-render, mais seulement les cartes et pastilles générées :
+    // les cartes statiques (score, jauge) restent en place
+    clearRecalls();
 
-    if (doneHabits.length !== 0) {
-        renderRecalls(doneHabits, true);
+    //AI made
+    // répartition entre cartes complètes et pastilles (cf. splitCardsAndPills)
+    const { cards, pills } = splitCardsAndPills(dueHabits, doneHabits, getCardCapacity());
+
+    for (let habit of cards) {
+        renderRecalls([habit], doneHabits.includes(habit));
     }
-    if (dueHabits.length !== 0 ) {
-        renderRecalls(dueHabits, false);
-    }
+    renderPills(pills, doneHabits);
+    //end AI made
 
     //AI made — effets visuels du redesign (anneau du jour, chiffres clés, graphique de la semaine)
     const totalToday = doneHabits.length + dueHabits.length;
@@ -107,6 +155,7 @@ export function reactHabit (habitArray) {
     const weekTotal = dailyCounts.reduce((sum, count) => sum + count, 0);
 
     renderProgressRing(doneHabits.length, totalToday);
+    renderTodayScore(doneHabits.length, totalToday);
     renderDashboardStats(doneHabits.length, totalToday, weekTotal);
     renderWeeklyChart(dailyCounts);
 

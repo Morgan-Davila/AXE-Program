@@ -90,9 +90,9 @@
 
                 <!-- Human made -->
                 <div class="page-header">
-                    <div>
-                        <h1 class="page-header__title">Tableau de bord</h1>
-                    </div>
+                    
+                    <h1 class="page-header__title">Tableau de bord</h1>
+                    
                 </div>
 
                 <div class="top">
@@ -100,21 +100,42 @@
 
                         <p class="habits-box__title">
                             <span>Tâches du jour</span>
-                            <!-- AI made -->
+                            <!-- 
                             <span class="habits-box__progress" id="todayProgress" aria-hidden="true">
                                 <svg width="34" height="34" viewBox="0 0 34 34">
                                     <circle cx="17" cy="17" r="14"></circle>
                                     <circle cx="17" cy="17" r="14"></circle>
                                 </svg>
                                 <span data-progress-label>0/0</span>
-                            </span>
+                            </span> -->
                         </p>
 
                         <div class="habits">
+                            <!-- cartes statiques : toujours en premier, jamais effacées par reactHabit -->
+                            <article class="habits__static habits__static--score">
+                                <!-- rempli par renderTodayScore (dashboardUI.js) -->
+                                <span class="habits__static__score">00</span>
+                                <span class="habits__static__score--out">/00</span>
+                            </article>
 
+                            <!-- --gauge : remplissage de la jauge, de 0 (vide) à 1 (pleine), mis à jour par renderTodayScore -->
+                            <article class="habits__static habits__static--gauge" style="--gauge: 0">
+                                <div class="habits__static__gauge">
+                                    <!-- demi-cercle de rayon 90 centré en (100, 100), trait de 16 :
+                                         le viewBox laisse 8 de marge pour l'épaisseur du trait -->
+                                    <svg class="habits__static__gauge__svg" viewBox="0 0 200 108" aria-hidden="true">
+                                        <path class="habits__static__gauge__track" d="M 10 100 A 90 90 0 0 1 190 100" pathLength="100"></path>
+                                        <path class="habits__static__gauge__fill" d="M 10 100 A 90 90 0 0 1 190 100" pathLength="100"></path>
+                                    </svg>
+                                    <span class="habits__static__gauge__value">0%</span>
+                                </div>
+                            </article>
+
+                            <!-- puis les cartes générées par renderRecalls (dashboardUI.js) -->
                         </div>
                     </div>
 
+                    
                 </div>
 
                 <div class="bottom">

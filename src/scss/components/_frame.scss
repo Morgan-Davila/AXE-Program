@@ -8,13 +8,13 @@
 
 //ici les
 .habits, .schedule, .graph, .calendar, .habitManager, .scolar {
-    border: 2px dashed var(--accent);
+    //border: 2px dashed var(--accent);
     border-radius: var(--radius-xl);
-    box-shadow: var(--shadow-sm);
+    //box-shadow: var(--shadow-sm);
     position: relative;
     overflow: hidden;
     transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), background var(--dur-base) var(--ease);
 }
 
-.habits { background: var(--bg-frame); }
+//.habits { background: var(--bg-frame); }
 .schedule, .graph, .calendar, .habitManager { background: var(--surface); }
