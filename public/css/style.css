@@ -353,14 +353,7 @@ main {
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 12px;
-}
-.header__menu ul {
-  display: flex;
-  gap: var(--space-6);
-  justify-content: space-around;
-  align-items: center;
-  height: 100%;
+  gap: var(--space-3);
 }
 .header__menu__link {
   display: flex;
@@ -374,18 +367,18 @@ main {
   font-size: var(--text-sm);
   font-weight: 600;
   letter-spacing: 0.01em;
-  text-align: center;
-  box-shadow: var(--shadow-md);
-  transition: all ease-in-out 200ms;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow var(--dur-fast) var(--ease), border-color var(--dur-fast) var(--ease), background var(--dur-base) var(--ease);
 }
 .header__menu__link:hover {
-  box-shadow: var(--shadow-lg);
+  box-shadow: var(--shadow-md);
 }
 .header__menu__link {
   background: var(--surface);
+  border: 1px solid var(--border);
   border-radius: var(--radius-pill);
   height: 42px;
-  width: 128px;
+  padding: 0 var(--space-5);
 }
 .header__menu__link[aria-current=page] {
   background: var(--pill-bg);
@@ -431,8 +424,11 @@ main {
   /* ---- Bascule de thème (AJOUT) — #themeToggle ---- */
 }
 .header__theme-toggle {
-  position: relative;
-  flex-shrink: 0;
+  position: absolute;
+  right: var(--space-6);
+  top: 0;
+  bottom: 0;
+  margin: auto 0;
   width: 40px;
   height: 40px;
   border-radius: var(--radius-pill);
@@ -523,14 +519,6 @@ main {
 @media (max-width: 1240px) {
   .header__hour-Box, .header__day-Box {
     display: none;
-  }
-}
-@media (max-width: 950px) {
-  .header__menu {
-    padding: 0 var(--space-5);
-  }
-  .header__menu ul {
-    gap: var(--space-5);
   }
 }
 @media (max-width: 850px) {
