@@ -11,9 +11,21 @@ import {
 
 
 export function updateFooter() {
-    // nom et version de l'app, tirés de window.AXE (debug.js) : « AXE App 2 »
+    // nom et version de l'app, tirés de window.AXE (debug.js) : « AXE » en gros, « App 2 » plus petit
     const versionText = safeId("footerVersion");
-    if (versionText) versionText.textContent = getAppName();
+    if (versionText) {
+        const name = document.createElement("span");
+        name.classList.add("footer__version__name");
+        name.textContent = window.AXE.NAME;
+
+        const product = document.createElement("span");
+        product.classList.add("footer__version__product");
+        product.textContent = `${window.AXE.PRODUCT} ${window.AXE.ITERATION}`;
+
+        versionText.replaceChildren(name, product);
+        // le lecteur d'écran lit le nom d'un seul tenant
+        versionText.setAttribute("aria-label", getAppName());
+    }
 
     const yearSpan = safeId("year");
     if (!yearSpan) return;

@@ -16,6 +16,10 @@ import { updateFooter } from "./utils/date.js";
 
 updateFooter();
 
+// bouton de sauvegarde des données, dans le footer
+import { setupBackupButton } from "./components/backup/backupEvents.js";
+setupBackupButton();
+
 // text roll au survol des pastilles du header
 import { setupTextRoll } from "./utils/textRoll.js";
 setupTextRoll(".header__menu__link", "Ouvrir");
