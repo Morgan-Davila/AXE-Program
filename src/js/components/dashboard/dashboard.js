@@ -39,6 +39,11 @@ export function toggleExpanded () {
 // (sinon elle filerait dans la zone cachée sous la souris) jusqu'au rechargement de la page.
 let visibleIds = [];
 
+// ids des cartes qui restent visibles une fois la grille repliée (cf. playCardsExit)
+export function getVisibleIds () {
+    return visibleIds;
+}
+
 // capacity = nombre de places pour des cartes d'habitude sur les deux premières lignes
 export function splitVisibleAndHidden (dueHabits, doneHabits, capacity) {
     // ordre de priorité pour être visible : à faire d'abord, faites ensuite.

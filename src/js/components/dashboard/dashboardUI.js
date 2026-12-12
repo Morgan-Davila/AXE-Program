@@ -6,7 +6,7 @@ import {
 
 //AI made
 import { streakTier } from "./../../utils/format.js";
-import { countUp } from "./../../utils/effects.js";
+import { countUp, prefersReducedMotion } from "./../../utils/effects.js";
 
 import { createDebug } from "../../debug.js";
 
@@ -145,6 +145,122 @@ export function renderRecalls (dataArray, isDone) {
         recallPlace?.appendChild(recall);
     }
 }
+
+
+//AI made
+// repli de la grille : la carte « Réduire » part en premier, puis les cartes qui vont disparaître
+// (celles qui ne sont pas dans keptIds), en cascade inversée (la dernière part en premier).
+// Renvoie une Promise résolue quand l'animation est finie : on attend avant de re-rendre.
+export function playCardsExit (keptIds) {
+    if (!recallPlace) return Promise.resolve();
+
+    const leavingCards = [...recallPlace.querySelectorAll("[data-habit-id]")]
+        .filter(card => !keptIds.includes(card.dataset.habitId))
+        .reverse();
+    const moreCard = recallPlace.querySelector(".habits__more");
+
+    // ordre de départ : « Réduire », puis les cartes de la dernière à la première
+    const leaving = moreCard ? [moreCard, ...leavingCards] : leavingCards;
+
+    if (leaving.length === 0 || prefersReducedMotion()) return Promise.resolve();
+
+    leaving.forEach((element, index) => {
+        element.style.setProperty("--exit-index", index);
+        element.classList.add("habits__leaving");
+    });
+
+    return new Promise(resolve => {
+        let finished = false;
+        const finish = () => {
+            if (finished) return;
+            finished = true;
+            resolve();
+        };
+
+        // le dernier de la liste part en dernier : la fin de son animation = la fin de tout
+        leaving[leaving.length - 1].addEventListener("animationend", finish, { once: true });
+        // filet de sécurité si l'animation ne se déclenche pas
+        setTimeout(finish, 1000);
+    });
+}
+
+
+// fait passer la zone des cartes de sa hauteur actuelle à celle d'après render(), en douceur.
+// render() est appelée tout de suite : on mesure avant et après, puis on anime entre les deux.
+// Renvoie une Promise résolue à la fin de l'animation.
+export function animateGridHeight (render) {
+    if (!recallPlace) {
+        render();
+        return Promise.resolve();
+    }
+
+    const fromHeight = recallPlace.offsetHeight;
+    render();
+    const toHeight = recallPlace.offsetHeight;
+
+    if (fromHeight === toHeight || prefersReducedMotion()) return Promise.resolve();
+
+    // pendant l'animation, ce qui dépasse de la hauteur en cours est caché
+    recallPlace.style.overflow = "hidden";
+    // .habits a flex: 1 dans .habits-box (flex en colonne) : la taille vient alors de flex-basis
+    // et height est ignorée. On coupe flex le temps de l'animation pour que height compte
+    recallPlace.style.flex = "none";
+
+    const animation = recallPlace.animate(
+        [{ height: `${fromHeight}px` }, { height: `${toHeight}px` }],
+        { duration: 450, easing: "cubic-bezier(0.25, 0.1, 0.25, 1)" }
+    );
+
+    return animation.finished.then(() => {
+        recallPlace.style.overflow = "";
+        recallPlace.style.flex = "";
+    });
+}
+
+
+// repli : fait rétrécir la zone jusqu'à la hauteur qu'elle aura une fois repliée, SANS re-rendre
+// (les cartes en trop sont encore là, en train de partir en fondu).
+// Cette hauteur = le bas de la dernière carte gardée (elle est sur la 2e ligne, comme la carte « + N »).
+// Renvoie l'animation (ou null si rien à animer). fill: "forwards" garde la hauteur atteinte
+// jusqu'au re-render : endGridShrink() la retire ensuite.
+export function shrinkGridTo (keptIds) {
+    if (!recallPlace || prefersReducedMotion()) return null;
+
+    const keptCards = [...recallPlace.querySelectorAll("[data-habit-id]")]
+        .filter(card => keptIds.includes(card.dataset.habitId));
+    const lastKept = keptCards[keptCards.length - 1];
+    if (!lastKept) return null;
+
+    const gridStyles = getComputedStyle(recallPlace);
+    const gridTop = recallPlace.getBoundingClientRect().top;
+    const fromHeight = recallPlace.offsetHeight;
+    const toHeight = Math.max(
+        parseFloat(gridStyles.minHeight) || 0,
+        lastKept.getBoundingClientRect().bottom - gridTop + parseFloat(gridStyles.paddingBottom)
+    );
+
+    if (toHeight >= fromHeight) return null;
+
+    // mêmes réglages que animateGridHeight : on coupe flex pour que height compte
+    recallPlace.style.overflow = "hidden";
+    recallPlace.style.flex = "none";
+
+    return recallPlace.animate(
+        [{ height: `${fromHeight}px` }, { height: `${toHeight}px` }],
+        { duration: 450, easing: "cubic-bezier(0.25, 0.1, 0.25, 1)", fill: "forwards" }
+    );
+}
+
+
+// après le re-render : la zone reprend sa hauteur naturelle (la même que celle atteinte)
+export function endGridShrink (animation) {
+    if (!animation || !recallPlace) return;
+
+    animation.cancel();
+    recallPlace.style.overflow = "";
+    recallPlace.style.flex = "";
+}
+//end AI made
 
 
 // retire les cartes générées et la carte « + N autres », sans toucher aux cartes statiques

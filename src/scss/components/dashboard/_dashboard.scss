@@ -341,6 +341,14 @@
     animation: none;
 }
 
+// repli de la grille : « Réduire » puis les cartes en trop partent en fondu
+// (--exit-index posé par playCardsExit). Après --no-intro dans le fichier, pour passer devant
+.habits__leaving {
+    animation: cell-out 250ms cubic-bezier(0.4, 0, 1, 1) both;
+    animation-delay: calc(var(--exit-index, 0) * 40ms);
+    pointer-events: none;
+}
+
 // mouvement réduit : base.scss raccourcit la durée mais pas le délai,
 // les cartes resteraient invisibles pendant la cascade
 @media (prefers-reduced-motion: reduce) {
@@ -348,6 +356,11 @@
     .habits__more {
         animation: none;
     }
+}
+
+@keyframes cell-out {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(4px); }
 }
 
 // fondu doux : peu de mouvement, pas de rebond
