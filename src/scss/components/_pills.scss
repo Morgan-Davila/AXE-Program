@@ -1,12 +1,11 @@
 /* ==========================================================================
    AXE — Redesign — Boutons pilules partagés
-   (.habitManagerMenu__menu, .calendarMenu__menu)
+   (.habitManagerMenu__menu)
    ========================================================================== */
 
 //AI made
 
-.habitManagerMenu__menu,
-.calendarMenu__menu {
+.habitManagerMenu__menu {
     cursor: pointer;
     background: var(--pill-bg);
     height: 40px;
@@ -28,28 +27,20 @@
     }
 }
 
-.habitManagerMenu__menu__text,
-.calendarMenu__menu__text {
+.habitManagerMenu__menu__text {
     color: #fff;
     font-size: var(--text-sm);
     font-weight: 600;
     white-space: nowrap;
 }
 
-.calendarMenu__menu__text--state {
-    color: rgba(255, 255, 255, .75);
-    font-weight: 500;
-}
-
-.habitManagerMenu__menu__line,
-.calendarMenu__menu__line {
+.habitManagerMenu__menu__line {
     height: 60%;
     width: 1px;
     background-color: rgba(255, 255, 255, .3);
 }
 
-.habitManagerMenu__menu__icon,
-.calendarMenu__menu__icon {
+.habitManagerMenu__menu__icon {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -60,13 +51,11 @@
     transition: background var(--dur-fast) var(--ease);
 }
 
-.habitManagerMenu__menu:hover .habitManagerMenu__menu__icon,
-.calendarMenu__menu:hover .calendarMenu__menu__icon {
+.habitManagerMenu__menu:hover .habitManagerMenu__menu__icon {
     background: rgba(255, 255, 255, .16);
 }
 
-.habitManagerMenu__icons,
-.calendarMenu__icons {
+.habitManagerMenu__icons {
     color: var(--ink);
     cursor: pointer;
     display: flex;

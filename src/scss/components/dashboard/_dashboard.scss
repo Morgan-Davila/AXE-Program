@@ -1,7 +1,7 @@
 /* ==========================================================================
    AXE — Redesign — Dashboard
    Classes conservées : .top, .bottom, .habits-box(__title), .habits(__cell...),
-   .schedule-box(__title), .schedule(__date), .graph-box(__title), .graph
+   .graph-box(__title), .graph
    (le sous-détail du .checkmark reste dans _checkmark.scss, zone protégée)
    ========================================================================== */
 
@@ -17,13 +17,13 @@
     margin-top: var(--space-6);
 }
 
-.habits-box, .schedule-box, .graph-box {
+.habits-box, .graph-box {
     display: flex;
     flex-direction: column;
     min-width: 0;
 }
 
-.habits-box__title, .schedule-box__title, .graph-box__title {
+.habits-box__title, .graph-box__title {
     display: flex;
     align-items: baseline;
     justify-content: space-between;
@@ -379,112 +379,6 @@
 }
 
 /* ---------------------------------------------------------------------- */
-/* Aperçu de l'emploi du temps                                             */
-/* ---------------------------------------------------------------------- */
-
-.schedule {
-    flex: 1;
-    height: auto;
-    min-height: 320px;
-    margin: 0;
-    padding: var(--space-6) var(--space-5);
-
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-5);
-
-    &__date {
-        color: #fff;
-        font-family: var(--font-ui);
-        font-weight: 600;
-        font-size: var(--text-sm);
-
-        background: var(--pill-bg);
-        box-shadow: var(--shadow-sm);
-
-        height: 42px;
-        padding: 0 var(--space-5);
-        border-radius: var(--radius-pill);
-        margin-top: 0;
-
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-transform: capitalize;
-    }
-
-    /* ---- Agenda du jour (AJOUT) — .schedule__agenda ----
-       Pas encore utilisé : réservé au remplissage de ce bloc par AXE 3 (agenda). */
-
-    &__agenda {
-        width: 100%;
-        display: flex;
-        flex-direction: column;
-        gap: var(--space-3);
-    }
-
-    &__agenda-item {
-        display: flex;
-        align-items: center;
-        gap: var(--space-4);
-        padding: var(--space-3) var(--space-4);
-        background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: var(--radius-md);
-        box-shadow: var(--shadow-sm);
-        transition: transform var(--dur-fast) var(--ease), box-shadow var(--dur-base) var(--ease);
-
-        &:hover {
-            transform: translateX(4px);
-            box-shadow: var(--shadow-md);
-        }
-    }
-
-    &__agenda-time {
-        flex-shrink: 0;
-        width: 54px;
-        font-variant-numeric: tabular-nums;
-        font-weight: 700;
-        font-size: var(--text-sm);
-        color: var(--accent);
-    }
-
-    &__agenda-dot {
-        flex-shrink: 0;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--accent-violet);
-    }
-
-    &__agenda-info {
-        display: flex;
-        flex-direction: column;
-        gap: 2px;
-        min-width: 0;
-    }
-
-    &__agenda-title {
-        font-size: var(--text-sm);
-        font-weight: 600;
-        color: var(--ink);
-    }
-    &__agenda-sub {
-        font-size: var(--text-xs);
-        color: var(--ink-soft);
-    }
-
-    &__agenda-empty {
-        margin: auto;
-        text-align: center;
-        color: var(--ink-faint);
-        font-size: var(--text-sm);
-        padding: var(--space-6) 0;
-    }
-}
-
-/* ---------------------------------------------------------------------- */
 /* Statistiques (aperçu)                                                   */
 /* ---------------------------------------------------------------------- */
 
@@ -534,7 +428,7 @@
     .top {
         grid-template-columns: 1fr;
     }
-    .habits, .schedule {
+    .habits {
         min-height: 240px;
     }
 }

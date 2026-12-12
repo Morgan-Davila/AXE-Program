@@ -123,7 +123,6 @@ import {
     setupFlashcardSwitch,
     setupFlashcardSaving,
     setupFlashcardsCommandsButton,
-    setupTestFlashcardGeneration,
     setupFlashcardEvents,
     setupFlashcardSwitchButton
 } from "./components/scolar/flashcards/flashcardsEvents.js";
@@ -154,7 +153,6 @@ setupFlashcardPopup();
 setupFlashcardSaving();
 setupFlashcardSwitch();
 setupFlashcardsCommandsButton();
-setupTestFlashcardGeneration();
 setupFolderEvents();
 setupBreadCrumbButtonEvents();
 setupNavChevrons();

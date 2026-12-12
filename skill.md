@@ -17,7 +17,7 @@ src/scss/
 ├── base/_base.scss        # reset, body, éléments HTML de base, prefers-reduced-motion
 ├── layout/                # _layout (page-shell, page-header), _header, _footer
 └── components/            # _frame, _pills, _effects + un sous-dossier par composant JS
-    ├── dashboard/  habitManager/  calendar/  graph/
+    ├── dashboard/  habitManager/  scolar/
 ```
 
 - Un nouveau partial doit être ajouté dans `main.scss` via `@use`, sinon il n'est jamais compilé. Écrire le chemin complet avec underscore et extension (`@use 'components/dashboard/_dashboard.scss';`).
@@ -65,7 +65,7 @@ Bloc racine en camelCase ou kebab-case, éléments enchaînés via `&__` imbriqu
 
 ## Motifs partagés
 
-- **Cadre en tirets** (motif signature) : `components/_frame.scss` l'applique à `.habits, .schedule, .graph, .calendar, .habitManager`. Pour un nouveau bloc principal, l'ajouter à cette liste plutôt que de réécrire la bordure.
+- **Cadre en tirets** (motif signature) : `components/_frame.scss` l'applique à `.habits, .graph, .habitManager, .scolar`. Pour un nouveau bloc principal, l'ajouter à cette liste plutôt que de réécrire la bordure.
 - **Bouton pilule** (« Nouveau », « Vue ») : `components/_pills.scss`, même principe.
 - **Sections du dashboard** : `.xxx-box` (colonne) + `.xxx-box__title` (titre de section) + bloc de contenu `.xxx` encadré par `_frame.scss`.
 - **Titre de page** : `.page-header__title` en `--font-display`.
@@ -109,6 +109,3 @@ Bloc racine en camelCase ou kebab-case, éléments enchaînés via `&__` imbriqu
 - **Zone protégée** : `components/dashboard/_checkmark.scss` (la case à cocher du dashboard) — ne pas modifier sans demande explicite.
 - Commentaires en français.
 
-## Styles en attente
-
-`.stats-*` (`graph/_graphs.scss`), `.calendar__*` (`calendar/_schedule.scss`) et `.schedule__agenda*` (`dashboard/_dashboard.scss`) ne sont pas encore utilisés : ils fixent la direction visuelle d'AXE 2 (stats) et AXE 3 (agenda). Les réutiliser plutôt que de repartir de zéro quand ces pages seront construites.

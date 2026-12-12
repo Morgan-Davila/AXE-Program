@@ -1,13 +1,13 @@
 /* ==========================================================================
    AXE — Redesign — Motif signature : le cadre en tirets bleus
-   (.habits, .schedule, .graph, .calendar, .habitManager)
+   (.habits, .graph, .habitManager, .scolar)
    ========================================================================== */
 
 //AI made
 
 
 //ici les
-.habits, .schedule, .graph, .calendar, .habitManager, .scolar {
+.habits, .graph, .habitManager, .scolar {
     //border: 2px dashed var(--accent);
     border-radius: var(--radius-xl);
     //box-shadow: var(--shadow-sm);
@@ -17,4 +17,4 @@
 }
 
 //.habits { background: var(--bg-frame); }
-.schedule, .graph, .calendar, .habitManager { background: var(--surface); }
+.graph, .habitManager { background: var(--surface); }

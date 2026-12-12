@@ -80,7 +80,6 @@ src
 ├── font
 ├── js
 │   ├── components
-│   │   ├── calendar
 │   │   ├── dashboard
 │   │   ├── habits
 │   │   │   └── popupSearch
@@ -93,9 +92,7 @@ src
     ├── abstracts
     ├── base
     ├── components
-    │   ├── calendar
     │   ├── dashboard
-    │   ├── graph
     │   ├── habitManager
     │   └── scolar
     └── layout
@@ -107,7 +104,6 @@ src
 | `font` | Polices du projet (Inter, Frick Condensed) |
 | `js` | `main.js` (point d'entrée de toutes les pages) et `debug.js` |
 | `js/components` | Une fonctionnalité par dossier, découpée en logique / UI / events |
-| `js/components/calendar` | Calendrier (préparé pour AXE App 4) |
 | `js/components/dashboard` | Tableau de bord : habitudes du jour, streaks, graphique de la semaine |
 | `js/components/habits` | Gestionnaire d'habitudes : création, modification, suppression, recherche |
 | `js/components/scolar` | Flashcards et dossiers (AXE App 2), éditeur de texte Quill |
@@ -133,8 +129,7 @@ Exemple :
 
 * `components/habits` : gestionnaire d'habitudes
 * `components/dashboard` : affichage du tableau de bord
-* `components/scolar` : flashcards et dossiers (gestion scolaire)
-* `components/calendar` : calendrier
+* `components/scolar` : flashcards et dossiers (page Études)
 * `components/theme` : bascule mode clair / mode sombre
 
 ---

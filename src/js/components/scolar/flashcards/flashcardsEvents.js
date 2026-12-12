@@ -18,8 +18,7 @@ import {
     flashcardLab,
     hideCommandsDuringFlip,
     removeFlashcardCard,
-    getVisibleFlashcardFace,
-    flashcardTestButton
+    getVisibleFlashcardFace
 } from "./flashcardsUI.js";
 
 import {
@@ -52,10 +51,6 @@ import {
     showErrorPopup,
     showSuccessPopup
 } from "../../../utils/error.js";
-
-//AI made : pas de bundler, donc chemin relatif vers node_modules (version française uniquement)
-import { faker } from "../../../../../node_modules/@faker-js/faker/dist/locale/fr.js";
-//end AI made
 
 const EMPTY_FLASHCARD_MESSAGE = "Les deux faces de la flashcard doivent être remplies.";
 let flashcardPopupMode = "create";
@@ -259,22 +254,3 @@ async function copyFlashcardFace(card) {
     }
 }
 //end AI made
-
-export function setupTestFlashcardGeneration () {
-
-    if (!flashcardTestButton) return;
-    
-    flashcardTestButton.addEventListener("click", (e) => {
-
-        const content = {
-            front : editors.front.setText(faker.word.noun()),
-            back : editors.back.setText(faker.lorem.paragraph())
-        }
-        const folderId = getActualFolderId();
-        const flashcard = createFlashcard(content);
-        addFlashcard(flashcard);
-        resetFlashcardEditor();
-        displayFolder(folderId);
-        
-    });
-}
