@@ -11,7 +11,7 @@ import {
 
 
 export function updateFooter() {
-    // nom et version de l'app, tirés de window.AXE (debug.js) : « AXE Program App 2 »
+    // nom et version de l'app, tirés de window.AXE (debug.js) : « AXE App 2 »
     const versionText = safeId("footerVersion");
     if (versionText) versionText.textContent = getAppName();
 

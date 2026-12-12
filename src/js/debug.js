@@ -1,6 +1,6 @@
 //Gestion du debug, dans un tableau AXE il y a les réglages globaux, dont le paramètre de debug
 window.AXE = {
-    NAME: "AXE Program",
+    NAME: "AXE",
     PRODUCT : "App",
     ITERATION: "2",
     DEBUG: false,
@@ -12,7 +12,7 @@ window.AXE = {
 
 const noop = () => {};
 
-// nom complet de l'app, ex. « AXE Program App 2 » (préfixe du debug, footer)
+// nom complet de l'app, ex. « AXE App 2 » (préfixe du debug, footer)
 export function getAppName() {
     return `${window.AXE.NAME} ${window.AXE.PRODUCT} ${window.AXE.ITERATION}`;
 }
