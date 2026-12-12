@@ -8,10 +8,13 @@
 .footer {
     margin-top: auto;
     width: 100%;
-    // pas de hauteur fixe : la hauteur vient du « AXE » (64px), plus un léger padding vertical
-    padding: var(--space-2) var(--space-6);
+    // pas de hauteur fixe : la hauteur vient du « AXE », plus un léger padding vertical (13px = 8 + 5)
+    padding: 13px var(--space-6);
 
-    background: var(--pill-bg);
+    // pas de fond : le footer prolonge la page. Les couleurs suivent donc le thème (variables)
+
+    // la couche de la traînée « AXE » (Text Cursor) se place par rapport au footer
+    position: relative;
 
     // trois colonnes : nom de l'app à gauche, crédits au centre, bouton à droite.
     // 1fr de chaque côté : les crédits restent pile au centre, quelle que soit la largeur des côtés
@@ -25,7 +28,7 @@
         // « AXE » est un canvas (Tech Text) : on aligne « App 2 » sur le bas, pas sur une ligne de base
         display: flex;
         align-items: flex-end;
-        color: #fff;
+        color: var(--ink);   // le canvas du « AXE » lit aussi cette couleur (currentColor)
         font-family: var(--font-number);   // Clash Grotesk, comme le score du dashboard
         font-style: italic;
         line-height: 1;
@@ -48,26 +51,26 @@
     }
 
     &__text {
-        color: rgba(255, 255, 255, .8);
+        color: var(--ink-soft);
         font-size: var(--text-sm);
         font-weight: 500;
         letter-spacing: .01em;
 
         span {
-            color: #fff;
+            color: var(--ink);
             font-weight: 700;
         }
     }
 
-    // bouton discret : contour clair, rempli au survol
+    // bouton discret : contour, rempli au survol
     &__backup {
         justify-self: end;
         padding: var(--space-1) var(--space-4);
 
         background: none;
-        border: 1px solid rgba(255, 255, 255, .35);
+        border: 1px solid var(--border-strong);
         border-radius: var(--radius-pill);
-        color: rgba(255, 255, 255, .8);
+        color: var(--ink-soft);
 
         font-family: var(--font-ui);
         font-size: var(--text-xs);
@@ -78,8 +81,8 @@
 
         &:hover,
         &:focus-visible {
-            background: rgba(255, 255, 255, .12);
-            color: #fff;
+            background: var(--bg-soft);
+            color: var(--ink);
         }
     }
 }

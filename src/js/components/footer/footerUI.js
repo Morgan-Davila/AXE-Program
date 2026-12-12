@@ -30,7 +30,7 @@ export function setupFooterLogo () {
         letterSpacing: 0,
         align: "left",
         autoSize: OUTLINE_ROOM,
-        color: "currentColor",      // blanc, la couleur du footer
+        color: "currentColor",      // --ink, la couleur du footer (suit le thème)
 
         // ce qui compte : la lettre survolée passe en pointillés
         reveal: "letter",

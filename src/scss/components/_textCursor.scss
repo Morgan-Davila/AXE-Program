@@ -1,0 +1,31 @@
+//AI made
+// Text Cursor (src/js/utils/textCursor.js) : la couche de la traînée, DERRIÈRE le contenu du conteneur.
+// Pas de taille ni de position imposées au conteneur (le header est sticky : on n'y touche pas) ;
+// il doit juste être positionné (relative, sticky…) pour que la couche s'y place.
+
+// isolation : un contexte d'empilement propre au conteneur. Le z-index: -1 de la couche
+// la met alors derrière le contenu, mais toujours devant le fond du conteneur
+.text-cursor {
+    isolation: isolate;
+}
+
+// couche transparente qui ne bloque pas les clics
+.text-cursor__layer {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    overflow: hidden;
+    line-height: 1;
+    pointer-events: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.text-cursor__item {
+    position: absolute;
+    top: 0;
+    left: 0;
+    white-space: pre;
+    will-change: transform, opacity;
+}
+//end AI made

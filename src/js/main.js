@@ -19,6 +19,9 @@ updateFooter();
 //AI made — « AXE » du footer en Tech Text (après updateFooter, qui crée le texte)
 import { setupFooterLogo } from "./components/footer/footerUI.js";
 setupFooterLogo();
+// traînées de « AXE » qui suivent la souris dans le header et le footer
+import { setupTextTrails } from "./components/trail/trailUI.js";
+setupTextTrails();
 //end AI made
 
 // bouton de sauvegarde des données, dans le footer
