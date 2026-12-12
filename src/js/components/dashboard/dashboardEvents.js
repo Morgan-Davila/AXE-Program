@@ -15,7 +15,7 @@ import { reactHabit, toggleExpanded } from "./dashboard.js";
 //AI made
 import { resetMissedStreaks } from "./dashboard.js";
 //AI made
-import { recallPlace, playCheckPulse } from "./dashboardUI.js";
+import { recallPlace, playCheckPulse, replayCardsIntro } from "./dashboardUI.js";
 import { burstConfetti } from "./../../utils/effects.js";
 
 
@@ -56,6 +56,9 @@ export function setupMoreCardEvents () {
     recallPlace.addEventListener("click", (event) => {
         const moreCard = event.target.closest(".habits__more");
         if (!moreCard) return;
+
+        // on déplie (la carte n'était pas encore dépliée) : les cartes qui apparaissent sont animées
+        if (moreCard.getAttribute("aria-expanded") === "false") replayCardsIntro();
 
         toggleExpanded();
         reactHabit(habitArray);

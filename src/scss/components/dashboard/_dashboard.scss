@@ -88,8 +88,9 @@
 
         transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease);
 
-        animation: cell-in var(--dur-slow) var(--ease-spring) both;
-        animation-delay: calc(var(--cell-index, 0) * 55ms);
+        // apparition en cascade : --cell-index est posé par le JS (dashboardUI.js)
+        animation: cell-in 700ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+        animation-delay: calc(var(--cell-index, 0) * 100ms);
 
         /* pas de soulèvement : seule la case à cocher est cliquable */
         &:hover {
@@ -172,6 +173,10 @@
 
     /* ---- Carte « + N autres » / « Réduire » : dernière place de la grille ---- */
     &__more {
+        // arrive à la suite des cartes d'habitude
+        animation: cell-in 700ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+        animation-delay: calc(var(--cell-index, 0) * 100ms);
+
         // même taille qu'une carte d'habitude
         margin: 0;
         width: 100%;
@@ -324,9 +329,26 @@
     }
 }
 
+// après le premier affichage (habitude cochée, « + N » déplié…), les cartes sont
+// re-rendues : on ne rejoue pas la cascade
+.habits__cell--no-intro,
+.habits__more--no-intro {
+    animation: none;
+}
+
+// mouvement réduit : base.scss raccourcit la durée mais pas le délai,
+// les cartes resteraient invisibles pendant la cascade
+@media (prefers-reduced-motion: reduce) {
+    .habits__cell,
+    .habits__more {
+        animation: none;
+    }
+}
+
+// fondu doux : peu de mouvement, pas de rebond
 @keyframes cell-in {
-    from { opacity: 0; transform: translateY(10px) scale(.98); }
-    to { opacity: 1; transform: translateY(0) scale(1); }
+    from { opacity: 0; transform: translateY(4px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
 /* ---------------------------------------------------------------------- */

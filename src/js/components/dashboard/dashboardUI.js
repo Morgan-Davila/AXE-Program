@@ -39,6 +39,32 @@ export function renderTodayScore (doneCount, totalCount) {
 }
 
 
+// apparition en cascade : chaque carte reçoit sa place dans l'ordre d'affichage (--cell-index),
+// que le CSS transforme en délai. La cascade se joue au premier affichage de la page,
+// puis seulement quand on la redemande (dépliage de la grille, cf. replayCardsIntro) :
+// dans ce cas, seules les cartes qui n'étaient pas déjà à l'écran s'animent.
+let cardIndex = 0;
+let introDone = false;
+let replayIntro = false;
+// ids des cartes déjà affichées avant le rendu en cours : elles ne rejouent pas l'apparition
+let shownIds = new Set();
+
+// le prochain rendu jouera la cascade sur les cartes qui apparaissent
+export function replayCardsIntro () {
+    replayIntro = true;
+}
+
+// id : celui de l'habitude (la carte « + N » n'en a pas, elle s'anime donc toujours avec la cascade)
+function setCardAppearance (card, modifierClass, id) {
+    if (introDone || shownIds.has(id)) {
+        card.classList.add(modifierClass);
+        return;
+    }
+    card.style.setProperty("--cell-index", cardIndex);
+    cardIndex++;
+}
+
+
 export function renderRecalls (dataArray, isDone) {
     for (let data of dataArray) {
         const name = data.name;
@@ -114,6 +140,7 @@ export function renderRecalls (dataArray, isDone) {
         recall.appendChild(bottom);
 
         recall.dataset.habitId = data.id;
+        setCardAppearance(recall, "habits__cell--no-intro", data.id);
 
         recallPlace?.appendChild(recall);
     }
@@ -122,6 +149,20 @@ export function renderRecalls (dataArray, isDone) {
 
 // retire les cartes générées et la carte « + N autres », sans toucher aux cartes statiques
 export function clearRecalls () {
+    if (replayIntro) {
+        // cascade redemandée : on retient les cartes encore à l'écran, avant de les retirer,
+        // pour que seules les nouvelles s'animent
+        //AI made
+        shownIds = new Set([...recallPlace.querySelectorAll("[data-habit-id]")].map(card => card.dataset.habitId));
+        //end AI made
+        introDone = false;
+        replayIntro = false;
+    } else if (cardIndex > 0) {
+        // des cartes ont déjà été affichées : c'est un re-render, plus de cascade
+        introDone = true;
+    }
+    cardIndex = 0;
+
     recallPlace?.querySelectorAll(".habits__cell, .habits__more").forEach(element => element.remove());
 }
 
@@ -168,6 +209,7 @@ export function renderMoreCard (hiddenCount, hiddenDoneCount, isExpanded) {
 
     moreCard.appendChild(main);
     moreCard.appendChild(sub);
+    setCardAppearance(moreCard, "habits__more--no-intro");
 
     recallPlace.appendChild(moreCard);
 }
