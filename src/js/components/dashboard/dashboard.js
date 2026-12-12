@@ -20,50 +20,60 @@ import {
     isSameDay
 } from "./../../utils/date.js"
 
-import { renderRecalls, recallPlace, renderPills, clearRecalls, getCardCapacity } from "./dashboardUI.js";
+import { renderRecalls, recallPlace, renderMoreCard, clearRecalls, getCardCapacity } from "./dashboardUI.js";
 //AI made
 import { renderProgressRing, renderDashboardStats, renderWeeklyChart, renderTodayScore } from "./dashboardUI.js";
 
-//AI made
-// ---- Cartes complètes / pastilles ----
+// ---- Deux lignes de cartes maximum, puis une carte « + N autres » ----
 
-// ids des habitudes affichées en carte complète, dans l'ordre, au dernier rendu.
-// On s'en sert pour que l'affichage reste stable : une carte qu'on vient de cocher reste une carte
-// (sinon elle filerait dans les pastilles sous la souris) jusqu'au rechargement de la page.
-let cardIds = [];
+// la grille est-elle dépliée (toutes les habitudes visibles) ?
+let isExpanded = false;
 
-// une pastille cliquée devient la première carte : les autres se décalent,
-// et la dernière repasse en pastille (elle dépasse la capacité dans splitCardsAndPills)
-export function promoteHabit (habitId) {
-    cardIds = [habitId, ...cardIds.filter(id => id !== habitId)];
+export function toggleExpanded () {
+    isExpanded = !isExpanded;
 }
 
+//AI made
+// ids des habitudes visibles (repliée), dans l'ordre, au dernier rendu.
+// On s'en sert pour que l'affichage reste stable : une carte qu'on vient de cocher reste visible
+// (sinon elle filerait dans la zone cachée sous la souris) jusqu'au rechargement de la page.
+let visibleIds = [];
+
 // capacity = nombre de places pour des cartes d'habitude sur les deux premières lignes
-export function splitCardsAndPills (dueHabits, doneHabits, capacity) {
-    // ordre de priorité pour être une carte : à faire d'abord, faites ensuite.
-    // les faites sont donc les premières à passer en pastille
+export function splitVisibleAndHidden (dueHabits, doneHabits, capacity) {
+    // ordre de priorité pour être visible : à faire d'abord, faites ensuite.
+    // les faites sont donc les premières à partir dans la zone cachée
     const ordered = [...dueHabits, ...doneHabits];
 
-    // 1. on garde les cartes du rendu précédent (dans le même ordre), si elles existent encore
-    const cards = [];
-    for (let id of cardIds) {
+    // tout tient dans les deux lignes : pas besoin de carte « + N autres »
+    if (ordered.length <= capacity) {
+        visibleIds = ordered.map(habit => habit.id);
+        return { visible: ordered, hidden: [] };
+    }
+
+    // sinon, la dernière place est prise par la carte « + N autres »
+    const slots = Math.max(0, capacity - 1);
+
+    // 1. on garde les cartes visibles du rendu précédent (dans le même ordre), si elles existent encore
+    const visible = [];
+    for (let id of visibleIds) {
         const habit = ordered.find(h => h.id === id);
-        if (habit) cards.push(habit);
+        if (habit) visible.push(habit);
     }
 
     // 2. on complète les places libres dans l'ordre de priorité
     for (let habit of ordered) {
-        if (cards.length >= capacity) break;
-        if (!cards.includes(habit)) cards.push(habit);
+        if (visible.length >= slots) break;
+        if (!visible.includes(habit)) visible.push(habit);
     }
 
-    // 3. au-delà de la capacité, les dernières cartes repassent en pastille
-    cards.length = Math.min(cards.length, capacity);
-    cardIds = cards.map(habit => habit.id);
+    // 3. au-delà des places, les dernières partent dans la zone cachée
+    visible.length = Math.min(visible.length, slots);
+    visibleIds = visible.map(habit => habit.id);
 
-    const pills = ordered.filter(habit => !cards.includes(habit));
+    const hidden = ordered.filter(habit => !visible.includes(habit));
 
-    return { cards, pills };
+    return { visible, hidden };
 }
 //end AI made
 
@@ -139,15 +149,24 @@ export function reactHabit (habitArray) {
     // les cartes statiques (score, jauge) restent en place
     clearRecalls();
 
-    //AI made
-    // répartition entre cartes complètes et pastilles (cf. splitCardsAndPills)
-    const { cards, pills } = splitCardsAndPills(dueHabits, doneHabits, getCardCapacity());
+    // répartition entre cartes visibles et cachées (cf. splitVisibleAndHidden)
+    const { visible, hidden } = splitVisibleAndHidden(dueHabits, doneHabits, getCardCapacity());
 
-    for (let habit of cards) {
+    for (let habit of visible) {
         renderRecalls([habit], doneHabits.includes(habit));
     }
-    renderPills(pills, doneHabits);
-    //end AI made
+
+    if (hidden.length !== 0) {
+        // dépliée : on affiche aussi les cachées, puis la carte « Réduire »
+        if (isExpanded) {
+            for (let habit of hidden) {
+                renderRecalls([habit], doneHabits.includes(habit));
+            }
+        }
+
+        const hiddenDoneCount = hidden.filter(habit => doneHabits.includes(habit)).length;
+        renderMoreCard(hidden.length, hiddenDoneCount, isExpanded);
+    }
 
     //AI made — effets visuels du redesign (anneau du jour, chiffres clés, graphique de la semaine)
     const totalToday = doneHabits.length + dueHabits.length;

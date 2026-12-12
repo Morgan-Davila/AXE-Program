@@ -85,10 +85,10 @@ import {
 
 import {
     setupRecallsCheckmarks,
-    setupPillEvents
+    setupMoreCardEvents
 } from "./components/dashboard/dashboardEvents.js";
 
-setupPillEvents();
+setupMoreCardEvents();
 
 //AI made
 import { 

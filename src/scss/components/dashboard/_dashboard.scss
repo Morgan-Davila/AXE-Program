@@ -183,43 +183,34 @@
 
     }
 
-    //AI made
-    /* ---- Pastilles : les habitudes au-delà des deux lignes de cartes ---- */
-    &__pills {
-        grid-column: 1 / -1;   // une ligne entière de la grille, sous les cartes
-        display: flex;
-        flex-wrap: wrap;
-        gap: var(--space-2);
-    }
+    /* ---- Carte « + N autres » / « Réduire » : dernière place de la grille ---- */
+    &__more {
+        // même taille qu'une carte d'habitude
+        margin: 0;
+        width: 100%;
+        aspect-ratio: 3 / 2;
+        padding: var(--space-3) var(--space-4);
 
-    &__pill {
-        // largeur adaptative : suit la longueur du titre, entre 80px et 180px
-        min-width: 80px;
-        max-width: 180px;
-        height: 50px;
-        padding: 0 var(--space-4);
-
-        background-color: var(--surface);
-        border: 1px solid var(--border);
+        // bordure en pointillés : on voit tout de suite que ce n'est pas une habitude
+        background: none;
+        border: 2px dashed var(--border-strong);
         border-radius: var(--radius-lg);
-        box-shadow: var(--shadow-sm);
 
-        color: var(--ink);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: var(--space-1);
+
+        color: var(--ink-soft);
         font-family: var(--font-ui);
-        font-size: var(--text-md);
-        font-weight: 500;
-
-        // titre sur une seule ligne, coupé avec « … » s'il dépasse 180px
-        white-space: nowrap;
-        overflow: hidden;
-        text-overflow: ellipsis;
-
         cursor: pointer;
-        transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease);
+        transition: border-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease);
 
         &:hover {
-            border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
-            box-shadow: var(--shadow-md);
+            border-color: var(--accent);
+            color: var(--accent);
+            background-color: color-mix(in srgb, var(--accent) 6%, transparent);
         }
 
         &:focus-visible {
@@ -227,13 +218,17 @@
             outline-offset: 2px;
         }
 
-        &--done {
-            background-color: var(--bg-soft);
-            color: var(--ink-faint);
-            text-decoration: line-through;
+        &__main {
+            font-family: var(--font-number);
+            font-size: var(--text-2xl);
+            font-weight: 600;
+            line-height: 1;
+        }
+
+        &__sub {
+            font-size: var(--text-sm);
         }
     }
-    //end AI made
 
     /* ---- Cartes statiques (score, jauge) : même style que les cartes, classes à part ---- */
     &__static {

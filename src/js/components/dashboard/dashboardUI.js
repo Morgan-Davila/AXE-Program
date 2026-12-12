@@ -120,13 +120,13 @@ export function renderRecalls (dataArray, isDone) {
 }
 
 
-//AI made
-// retire les cartes et pastilles générées, sans toucher aux cartes statiques
+// retire les cartes générées et la carte « + N autres », sans toucher aux cartes statiques
 export function clearRecalls () {
-    recallPlace?.querySelectorAll(".habits__cell, .habits__pills").forEach(element => element.remove());
+    recallPlace?.querySelectorAll(".habits__cell, .habits__more").forEach(element => element.remove());
 }
 
 
+//AI made
 // nombre de places pour des cartes d'habitude : les deux premières lignes de la grille,
 // moins les cartes statiques (score, jauge) qui y sont déjà
 export function getCardCapacity () {
@@ -139,34 +139,38 @@ export function getCardCapacity () {
 
     return Math.max(0, columns * 2 - staticCount);
 }
+//end AI made
 
 
-// les habitudes en trop, en petites pastilles sous les deux lignes de cartes
-export function renderPills (habits, doneHabits) {
-    if (!recallPlace || habits.length === 0) return;
+// carte « + N autres habitudes » (repliée) ou « Réduire » (dépliée), à la fin de la grille
+export function renderMoreCard (hiddenCount, hiddenDoneCount, isExpanded) {
+    if (!recallPlace) return;
 
-    const pillsBox = document.createElement("div");
-    pillsBox.classList.add("habits__pills");
+    const moreCard = document.createElement("button");
+    moreCard.type = "button";
+    moreCard.classList.add("habits__more");
+    moreCard.setAttribute("aria-expanded", String(isExpanded));
 
-    for (let habit of habits) {
-        const pill = document.createElement("button");
-        pill.type = "button";
-        pill.classList.add("habits__pill");
-        if (doneHabits.includes(habit)) pill.classList.add("habits__pill--done");
+    const main = document.createElement("span");
+    main.classList.add("habits__more__main");
 
-        pill.innerText = habit.name;
-        // le titre peut être coupé ("…") : on le donne en entier au survol et aux lecteurs d'écran
-        pill.title = habit.name;
-        pill.setAttribute("aria-label", `Afficher ${habit.name} en carte`);
+    const sub = document.createElement("span");
+    sub.classList.add("habits__more__sub");
 
-        pill.dataset.habitId = habit.id;
-
-        pillsBox.appendChild(pill);
+    if (isExpanded) {
+        main.innerText = "Réduire";
+        sub.innerText = "Revenir à deux lignes";
+    } else {
+        main.innerText = `+ ${hiddenCount}`;
+        const word = hiddenCount > 1 ? "autres habitudes" : "autre habitude";
+        sub.innerText = hiddenDoneCount > 0 ? `${word}, dont ${hiddenDoneCount} faite${hiddenDoneCount > 1 ? "s" : ""}` : word;
     }
 
-    recallPlace.appendChild(pillsBox);
+    moreCard.appendChild(main);
+    moreCard.appendChild(sub);
+
+    recallPlace.appendChild(moreCard);
 }
-//end AI made
 
 
 // export const checkboxRecalls = safeQueryAll(".habits__cell__checkmark");
