@@ -987,11 +987,6 @@ main {
   text-align: left;
   padding: 5px 0px;
   transition: background-color var(--dur-base) var(--ease), transform var(--dur-fast) var(--ease-spring);
-  /*&[data-tier="low"] { background-color: var(--flame-low); }
-  &[data-tier="high"] {
-      background-color: var(--flame-high);
-      box-shadow: 0 0 0 4px color-mix(in srgb, var(--flame-high) 18%, transparent);
-  }*/
 }
 .habits__cell__streak--number {
   font-size: var(--text-xl);
@@ -1143,33 +1138,6 @@ main {
     transform: translateY(0) scale(1);
   }
 }
-/* ---- Anneau de progression du jour (AJOUT) — .habits-box__progress ---- */
-.habits-box__progress {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--space-2);
-  font-size: var(--text-xs);
-  font-weight: 700;
-  color: var(--ink-soft);
-}
-.habits-box__progress svg {
-  transform: rotate(-90deg);
-}
-.habits-box__progress circle {
-  fill: none;
-  stroke-width: 4;
-  stroke-linecap: round;
-}
-.habits-box__progress circle:first-child {
-  stroke: var(--border);
-}
-.habits-box__progress circle:last-child {
-  stroke: var(--success);
-  stroke-dasharray: 88;
-  stroke-dashoffset: 88;
-  transition: stroke-dashoffset var(--dur-slow) var(--ease-spring);
-}
-
 /* ---------------------------------------------------------------------- */
 /* Statistiques (aperçu)                                                   */
 /* ---------------------------------------------------------------------- */

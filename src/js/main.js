@@ -7,9 +7,7 @@ setupThemeToggle();
 
 //from utils/date.js
 
-import { updateHeader, updateFooter } from "./utils/date.js";
-updateHeader();
-setInterval(updateHeader, 1000);
+import { updateFooter } from "./utils/date.js";
 
 updateFooter();
 

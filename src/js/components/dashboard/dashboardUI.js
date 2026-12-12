@@ -173,37 +173,16 @@ export function renderMoreCard (hiddenCount, hiddenDoneCount, isExpanded) {
 }
 
 
-// export const checkboxRecalls = safeQueryAll(".habits__cell__checkmark");
-// debug(checkboxRecalls);
-
 
 
 //AI made
-// ---- Effets visuels du redesign : anneau du jour, chiffres clés, graphique de la semaine ----
+// ---- Effets visuels du redesign : chiffres clés, graphique de la semaine ----
 
-const progressRing = safeId("todayProgress");
 const statDoneToday = safeId("statDoneToday");
 const statWeekTotal = safeId("statWeekTotal");
 const weeklyCanvas = safeId("dashboardWeeklyChart");
 
 let weeklyChart = null;
-
-
-//AI made
-export function renderProgressRing (doneCount, totalCount) {
-
-    if (!progressRing) return;
-
-    const ratio = totalCount === 0 ? 0 : doneCount / totalCount;
-
-    const circle = safeQuery("circle:last-child", progressRing);
-    const label = safeQuery("[data-progress-label]", progressRing);
-
-    // 88 = périmètre du cercle (r = 14), cf. stroke-dasharray dans _dashboard.scss
-    if (circle) circle.style.strokeDashoffset = String(88 * (1 - ratio));
-    if (label) label.textContent = `${doneCount}/${totalCount}`;
-
-}
 
 
 //AI made

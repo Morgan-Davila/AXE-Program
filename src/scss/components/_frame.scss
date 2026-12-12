@@ -6,15 +6,11 @@
 //AI made
 
 
-//ici les
 .habits, .graph, .habitManager, .scolar {
-    //border: 2px dashed var(--accent);
     border-radius: var(--radius-xl);
-    //box-shadow: var(--shadow-sm);
     position: relative;
     overflow: hidden;
     transition: border-color var(--dur-base) var(--ease), box-shadow var(--dur-base) var(--ease), background var(--dur-base) var(--ease);
 }
 
-//.habits { background: var(--bg-frame); }
 .graph, .habitManager { background: var(--surface); }

@@ -18,8 +18,6 @@ import { resetMissedStreaks } from "./dashboard.js";
 import { recallPlace, playCheckPulse } from "./dashboardUI.js";
 import { burstConfetti } from "./../../utils/effects.js";
 
-// import { checkboxRecalls } from "./dashboardUI.js";
-
 
 export function setupRecallsCheckmarks () {
     const checkboxRecalls = safeQueryAll(".habits__cell__checkmark");

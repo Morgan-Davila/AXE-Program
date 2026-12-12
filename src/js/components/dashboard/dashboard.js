@@ -22,7 +22,7 @@ import {
 
 import { renderRecalls, recallPlace, renderMoreCard, clearRecalls, getCardCapacity } from "./dashboardUI.js";
 //AI made
-import { renderProgressRing, renderDashboardStats, renderWeeklyChart, renderTodayScore } from "./dashboardUI.js";
+import { renderDashboardStats, renderWeeklyChart, renderTodayScore } from "./dashboardUI.js";
 
 // ---- Deux lignes de cartes maximum, puis une carte « + N autres » ----
 
@@ -168,12 +168,11 @@ export function reactHabit (habitArray) {
         renderMoreCard(hidden.length, hiddenDoneCount, isExpanded);
     }
 
-    //AI made — effets visuels du redesign (anneau du jour, chiffres clés, graphique de la semaine)
+    //AI made — effets visuels du redesign (chiffres clés, graphique de la semaine)
     const totalToday = doneHabits.length + dueHabits.length;
     const dailyCounts = computeDailyCompletions(habitArray, 7);
     const weekTotal = dailyCounts.reduce((sum, count) => sum + count, 0);
 
-    renderProgressRing(doneHabits.length, totalToday);
     renderTodayScore(doneHabits.length, totalToday);
     renderDashboardStats(doneHabits.length, totalToday, weekTotal);
     renderWeeklyChart(dailyCounts);

@@ -19,10 +19,6 @@
     align-items: center;
     gap: var(--space-4);
 
-    // background: var(--header-bg);
-    // backdrop-filter: blur(8px) saturate(160%);
-    // -webkit-backdrop-filter: blur(8px) saturate(160%);
-    // border-bottom: 1px solid var(--border);
 
     transition: background var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease);
 
@@ -62,8 +58,6 @@
     &__menu {
         margin: auto;
 
-        //background: var(--pill-bg);
-        //background: linear-gradient(90deg, var(--accent) 0%, var(--pill-bg) 85%);
 
         height: 46px;
         width: fit-content;
@@ -96,11 +90,9 @@
             &:hover {
                 box-shadow: var(--shadow-md);
             }
-            // transition: color var(--dur-fast) var(--ease);
 
             background: var(--surface);
             border: 1px solid var(--border);
-            //background: linear-gradient(90deg, var(--accent) 0%, var(--pill-bg) 85%);
             border-radius: var(--radius-pill);
 
             // largeur selon le texte plutôt qu'une largeur fixe
