@@ -1,4 +1,4 @@
-import { createDebug } from "../debug.js";
+import { createDebug, getAppName } from "../debug.js";
 
 const LOCAL_DEBUG = false;
 const debug = createDebug(LOCAL_DEBUG);
@@ -11,6 +11,10 @@ import {
 
 
 export function updateFooter() {
+    // nom et version de l'app, tirés de window.AXE (debug.js) : « AXE Program App 2 »
+    const versionText = safeId("footerVersion");
+    if (versionText) versionText.textContent = getAppName();
+
     const yearSpan = safeId("year");
     if (!yearSpan) return;
 

@@ -12,9 +12,18 @@
 
     background: var(--pill-bg);
     display: flex;
+    flex-direction: column;   // la version au-dessus du nom et de la date
     align-items: center;
     justify-content: center;
-    gap: var(--space-3);
+    gap: var(--space-1);
+
+    &__version {
+        color: #fff;
+        font-family: var(--font-display);
+        font-size: var(--text-sm);
+        font-weight: 700;
+        letter-spacing: .02em;
+    }
 
     &__text {
         color: rgba(255, 255, 255, .8);
