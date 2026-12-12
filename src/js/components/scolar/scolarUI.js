@@ -34,10 +34,36 @@ import {
 
 export const flashcardBox = safeQuery(".flashcardBox");
 
+// éléments (dossiers, flashcards) affichés avant le dernier vidage : ils ne rejouent pas l'apparition.
+// Dans le même dossier, après une modification, seuls les nouveaux éléments apparaissent en fondu ;
+// en changeant de dossier, aucun id n'est en commun : tout apparaît.
+let shownIds = new Set();
+
 export function clearFlashcardsBox () {
     if (!exists(flashcardBox)) return;
 
+    //AI made
+    shownIds = new Set([...flashcardBox.querySelectorAll(".explorer--element")].map(element => element.dataset.explorerElementId));
+    //end AI made
+
     flashcardBox.innerHTML = "";
+}
+
+// à appeler après un rendu : les nouveaux éléments apparaissent en fondu, en cascade
+// (--explorer-index donne le délai, cf. _scolar-dashboard.scss)
+export function playExplorerIntro () {
+    if (!exists(flashcardBox)) return;
+
+    let enterIndex = 0;
+
+    for (let element of flashcardBox.querySelectorAll(".explorer--element")) {
+        if (shownIds.has(element.dataset.explorerElementId)) continue;
+
+        element.classList.add("explorer--entering");
+        // plafonné : dans un gros dossier, les derniers éléments n'attendent pas trop
+        element.style.setProperty("--explorer-index", Math.min(enterIndex, 12));
+        enterIndex++;
+    }
 }
 
 export function displayFolder (folderId) {
@@ -57,6 +83,7 @@ export function displayFolder (folderId) {
     flashcardBox.append(...renderFolder(foldersFolders));
     flashcardBox.append(...renderFlashcard(foldersFlashcards));
     flashcardBox.dataset.actualFolderId = folderId;
+    playExplorerIntro();
 
     
     actualizeFolderBreadcrumb();

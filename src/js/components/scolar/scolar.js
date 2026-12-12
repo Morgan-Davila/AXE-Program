@@ -19,7 +19,8 @@ import {
 
 import {
     clearFlashcardsBox,
-    flashcardBox
+    flashcardBox,
+    playExplorerIntro
 } from "./scolarUI.js";
 
 import {
@@ -49,5 +50,6 @@ export function setupRoot () {
     
     setupRootFolders();
     setupRootFlashcard();
+    playExplorerIntro();
     
 }

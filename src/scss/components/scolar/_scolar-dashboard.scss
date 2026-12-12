@@ -498,3 +498,21 @@
     filter: grayscale(1);
 }
 //end AI made
+
+// apparition des dossiers et flashcards : simple fondu, en cascade (--explorer-index posé par playExplorerIntro).
+// fill "backwards" et pas "both" : une fois finie, l'animation ne bloque plus l'opacité,
+// sinon le fondu de suppression (--removing) et l'état coupé (.explorer--cut) ne marcheraient plus
+.explorer--entering {
+    animation: explorer-in 400ms var(--ease) backwards;
+    animation-delay: calc(var(--explorer-index, 0) * 40ms);
+
+    // mouvement réduit : base.scss raccourcit la durée mais pas le délai
+    @media (prefers-reduced-motion: reduce) {
+        animation: none;
+    }
+}
+
+@keyframes explorer-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

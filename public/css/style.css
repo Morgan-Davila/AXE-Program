@@ -2118,6 +2118,15 @@ td:last-child {
   opacity: 0;
   transform: translateX(12px) scale(0.98);
 }
+.habitCell--entering {
+  animation: habit-row-in 400ms var(--ease) backwards;
+  animation-delay: calc(var(--row-index, 0) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .habitCell--entering {
+    animation: none;
+  }
+}
 .habitCell:hover .habitCell__commands {
   opacity: 1;
   visibility: visible;
@@ -2189,6 +2198,14 @@ td:last-child {
   }
   thead .narrow {
     display: none;
+  }
+}
+@keyframes habit-row-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
   }
 }
 .scolar {
@@ -2558,6 +2575,24 @@ td:last-child {
   filter: grayscale(1);
 }
 
+.explorer--entering {
+  animation: explorer-in 400ms var(--ease) backwards;
+  animation-delay: calc(var(--explorer-index, 0) * 40ms);
+}
+@media (prefers-reduced-motion: reduce) {
+  .explorer--entering {
+    animation: none;
+  }
+}
+
+@keyframes explorer-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
 .overlayPopupFlashcardLab {
   position: fixed;
   inset: 0;
