@@ -110,9 +110,10 @@
   --header-bg: rgba(255, 255, 255, 0.72);
   --scrollbar-thumb: rgba(45, 106, 79, 0.25);
   /* tache de couleur du fond (.blob dans _base.scss), tirée des couleurs de marque */
-  --blob-1: var(--accent);
-  --blob-2: var(--accent-secondary);
-  --blob-3: color-mix(in srgb, var(--accent) 40%, white);
+  /* essai : tache entièrement ocre (avant : --accent, --accent-secondary et leurs versions claires) */
+  --blob-1: var(--accent-secondary);
+  --blob-2: color-mix(in srgb, var(--accent-secondary) 70%, #F59E0B);
+  --blob-3: color-mix(in srgb, var(--accent-secondary) 40%, white);
   --blob-4: color-mix(in srgb, var(--accent-secondary) 50%, white);
   --blob-opacity: 0.35; /* discrète sur fond clair, sinon elle écrase le contenu */
   --grain-opacity: 0.06;
@@ -1204,6 +1205,17 @@ main {
   font-size: var(--text-2xl);
   line-height: 1;
   color: var(--ink);
+}
+.graph__stat-value--score {
+  margin: 0;
+  font-family: var(--font-number);
+  font-size: 48px;
+  font-style: italic;
+}
+.graph__stat-out {
+  font-size: var(--text-lg);
+  font-style: normal;
+  color: var(--ink-faint);
 }
 .graph__stat-label {
   margin-top: var(--space-1);

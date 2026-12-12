@@ -221,6 +221,7 @@ export function renderMoreCard (hiddenCount, hiddenDoneCount, isExpanded) {
 // ---- Effets visuels du redesign : chiffres clés, graphique de la semaine ----
 
 const statDoneToday = safeId("statDoneToday");
+const statTotalToday = safeId("statTotalToday");
 const statWeekTotal = safeId("statWeekTotal");
 const weeklyCanvas = safeId("dashboardWeeklyChart");
 
@@ -230,7 +231,9 @@ let weeklyChart = null;
 //AI made
 export function renderDashboardStats (doneCount, totalCount, weekTotal) {
 
-    countUp(statDoneToday, doneCount, { suffix: `/${totalCount}` });
+    // le chiffre fait aujourd'hui est animé ; le « /total », en petit à côté, est juste écrit
+    countUp(statDoneToday, doneCount);
+    if (statTotalToday) statTotalToday.textContent = `/${totalCount}`;
     countUp(statWeekTotal, weekTotal);
 
 }

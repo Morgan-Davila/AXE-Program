@@ -381,6 +381,19 @@
             font-size: var(--text-2xl);
             line-height: 1;
             color: var(--ink);
+
+            // même style que le score en haut du dashboard : gros chiffre en italique, « /total » petit et gris
+            &--score {
+                margin: 0;
+                font-family: var(--font-number);
+                font-size: 48px;
+                font-style: italic;
+            }
+        }
+        &-out {
+            font-size: var(--text-lg);
+            font-style: normal;
+            color: var(--ink-faint);
         }
         &-label {
             margin-top: var(--space-1);
