@@ -33,7 +33,7 @@ Toute valeur de design passe par une variable CSS, **jamais une couleur en dur**
 | Fonds | `--bg`, `--bg-soft`, `--bg-frame`, `--surface`, `--surface-2` |
 | Texte | `--ink`, `--ink-soft`, `--ink-faint`, `--on-brand` (texte sur fond de marque) |
 | Bordures | `--border`, `--border-strong` |
-| Accents | `--accent` (bleu), `--accent-violet`, `--success`, `--flame-cold/low/high` |
+| Accents | `--accent` (vert forêt), `--accent-secondary` (ocre), `--success`, `--flame-cold/low/high` |
 | Espacements | `--space-1` (4px) … `--space-8` (64px) |
 | Rayons | `--radius-sm`, `--radius-md`, `--radius-lg`, `--radius-xl`, `--radius-pill` |
 | Ombres | `--shadow-sm`, `--shadow-md`, `--shadow-lg` |
@@ -45,7 +45,7 @@ Toute valeur de design passe par une variable CSS, **jamais une couleur en dur**
 - Nuances dérivées (survol, halo de focus, fond teinté) : `color-mix()` plutôt qu'une variable dédiée ou `color.adjust()` (qui ne suit pas le thème) :
   ```scss
   &:hover { background: color-mix(in srgb, var(--accent) 85%, black); }
-  &:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-violet) 15%, transparent); }
+  &:focus { box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-secondary) 15%, transparent); }
   ```
 
 ## Structure BEM par nesting `&__`
@@ -77,7 +77,7 @@ Bloc racine en camelCase ou kebab-case, éléments enchaînés via `&__` imbriqu
 ```scss
 .habitManagerMenu__menu {
     cursor: pointer;
-    background: var(--brand-blue-ink);
+    background: var(--brand-primary-ink);
     height: 40px;
     padding: 0 var(--space-2) 0 var(--space-4);
     border-radius: var(--radius-pill);

@@ -54,14 +54,14 @@
         margin-top: 20px;
 
         &__saveButton {
-            background-color: var(--brand-blue);
+            background-color: var(--brand-primary);
             color: white;
             font-size: var(--text-md);
             padding: 8px 25px;
             border-radius: var(--radius-sm);
 
             &:hover {
-                background-color: var(--brand-blue-hover);
+                background-color: var(--brand-primary-hover);
             }
         }
     }
@@ -209,9 +209,9 @@
         border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
     }
 
-    // sur le verso, même violet que la bordure de la face arrière
+    // sur le verso, même ocre que la bordure de la face arrière
     &[aria-pressed="true"] {
-        color: var(--accent-violet);
+        color: var(--accent-secondary);
     }
 
     // info-bulle "Switch" au survol

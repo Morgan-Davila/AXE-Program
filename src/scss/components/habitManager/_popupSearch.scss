@@ -63,8 +63,8 @@
 
         &:focus {
             outline: none;
-            border-color: var(--accent-violet);
-            box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-violet) 15%, transparent);
+            border-color: var(--accent-secondary);
+            box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-secondary) 15%, transparent);
         }
     }
 }
@@ -100,8 +100,8 @@
 
     &:focus {
         outline: none;
-        border-color: var(--accent-violet);
-        box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-violet) 15%, transparent);
+        border-color: var(--accent-secondary);
+        box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-secondary) 15%, transparent);
     }
 
     option[disabled] {
@@ -174,7 +174,7 @@
     overflow-y: auto;
     padding: 6px;
     background: var(--surface);
-    border: 1px solid var(--accent-violet);
+    border: 1px solid var(--accent-secondary);
     border-radius: var(--radius-sm);
     box-shadow: var(--shadow-lg);
 }
@@ -189,7 +189,7 @@
 
     &:hover,
     &.searchTypeOptions__item--active {
-        background-color: var(--accent-violet);
+        background-color: var(--accent-secondary);
         color: var(--on-brand);
     }
 }
@@ -212,7 +212,7 @@
     transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 
     &:hover {
-        background-color: var(--accent-violet);
+        background-color: var(--accent-secondary);
         color: var(--on-brand);
     }
 }

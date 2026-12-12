@@ -32,12 +32,12 @@
     }
 
     &:hover {
-        background: color-mix(in srgb, var(--accent-violet) 12%, var(--bg-soft));
+        background: color-mix(in srgb, var(--accent-secondary) 12%, var(--bg-soft));
         color: var(--ink);
     }
 
     &.activeTabs {
-        background: var(--accent-violet);
+        background: var(--accent-secondary);
         color: var(--on-brand);
     }
 

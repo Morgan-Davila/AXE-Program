@@ -289,9 +289,9 @@ function getChartColors () {
     const read = (name, fallback) => rootStyles.getPropertyValue(name).trim() || fallback;
 
     return {
-        bar: read("--accent", "#0F52BA"),
-        grid: read("--border", "#E4E7F2"),
-        text: read("--ink-soft", "#5B6472")
+        bar: read("--accent", "#2D6A4F"),
+        grid: read("--border", "#E2E8E1"),
+        text: read("--ink-soft", "#56645B")
     };
 }
 

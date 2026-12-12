@@ -75,7 +75,7 @@ export function burstConfetti(origin) {
     const originX = rect.left + rect.width / 2;
     const originY = rect.top + rect.height / 2;
 
-    const palette = ["#0F52BA", "#4338CA", "#34A853", "#F59E0B"];
+    const palette = ["#2D6A4F", "#52B788", "#A0661A", "#F59E0B"];
     const pieceCount = 16;
 
     for (let i = 0; i < pieceCount; i++) {

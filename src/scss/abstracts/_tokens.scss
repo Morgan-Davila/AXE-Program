@@ -79,10 +79,10 @@
     --radius-xl: 30px;   //xl = tres large : gros bloc, section container
     --radius-pill: 999px;//pill = choses rondes, usage : bords entirement rond (ex : le bouton switch jour nuit)
 
-    /* ---- Ombres (teintées bleu marque, comme les cartes d'habitudes actuelles) ---- */
-    --shadow-sm: 0 1px 2px rgba(15, 82, 186, 0.06), 0 1px 1px rgba(11, 18, 32, 0.04);
-    --shadow-md: 0 8px 20px rgba(15, 82, 186, 0.10), 0 2px 6px rgba(11, 18, 32, 0.05);
-    --shadow-lg: 0 20px 45px rgba(15, 82, 186, 0.16), 0 6px 16px rgba(11, 18, 32, 0.08);
+    /* ---- Ombres (teintées vert forêt, la couleur de marque) ---- */
+    --shadow-sm: 0 1px 2px rgba(27, 67, 50, 0.06), 0 1px 1px rgba(10, 17, 13, 0.04);
+    --shadow-md: 0 8px 20px rgba(27, 67, 50, 0.10), 0 2px 6px rgba(10, 17, 13, 0.05);
+    --shadow-lg: 0 20px 45px rgba(27, 67, 50, 0.16), 0 6px 16px rgba(10, 17, 13, 0.08);
     --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
 
     /* ---- Mouvement ---- */
@@ -94,53 +94,55 @@
 
     /* ---- Couleurs de marque (reprises telles quelles) ---- */
     //AI made — valeurs de marque définies directement ici (source unique)
-    --brand-blue: #0F52BA;
-    --brand-blue-hover: color-mix(in srgb, var(--brand-blue), black 15%);
-    --brand-blue-ink: #000926;
-    --brand-violet: #4338ca;
+    // vert forêt (principal) et ocre (secondaire). Les noms décrivent le rôle,
+    // pas la couleur : on peut changer de palette sans renommer partout.
+    --brand-primary: #2D6A4F;
+    --brand-primary-hover: #1B4332;
+    --brand-primary-ink: #0F2A1D;
+    --brand-secondary: #A0661A;
     --brand-success: #34A853;
     --grey-500: #949494;
     --grey-300: #CBCBCB;
     --grey-100: #f3f3f3;
 
     /* ---- Thème clair (défaut) ---- */
-    --bg: #F6F7FC;
+    --bg: #F5F7F4;
     --bg-elevated: #FFFFFF;
-    --bg-soft: #EEF1FB;
-    --bg-frame: #F4F5FA;
+    --bg-soft: #EEF5F0;
+    --bg-frame: #F2F5F1;
     --surface: #FFFFFF;
-    --surface-2: #FBFBFE;
-    --border: #E4E7F2;
+    --surface-2: #FAFCFA;
+    --border: #E2E8E1;
     --border-strong: var(--grey-300);
 
-    --ink: #111827;
-    --ink-soft: #5B6472;
-    --ink-faint: #8A93A6;
+    --ink: #14211A;
+    --ink-soft: #56645B;
+    --ink-faint: #8A968D;
     --on-brand: #FFFFFF;
 
-    --accent: var(--brand-blue);
-    --accent-violet: var(--brand-violet);
+    --accent: var(--brand-primary);
+    --accent-secondary: var(--brand-secondary);
     --success: var(--brand-success);
     --danger: #DC2626;
 
     /* fond des pilules foncées (menu, date, footer) */
-    --pill-bg: var(--brand-blue-ink);
+    --pill-bg: var(--brand-primary-ink);
 
     /* case à cocher des habitudes du dashboard (_checkmark.scss) */
-    --checkmark-color: var(--brand-blue-ink);
+    --checkmark-color: var(--brand-primary-ink);
 
     --flame-cold: #94A3B8;
     --flame-low: #F59E0B;
     --flame-high: #FB5607;
 
     --header-bg: rgba(255, 255, 255, 0.72);
-    --scrollbar-thumb: rgba(15, 82, 186, 0.25);
+    --scrollbar-thumb: rgba(45, 106, 79, 0.25);
 
     /* tache de couleur du fond (.blob dans _base.scss), tirée des couleurs de marque */
     --blob-1: var(--accent);
-    --blob-2: var(--accent-violet);
+    --blob-2: var(--accent-secondary);
     --blob-3: color-mix(in srgb, var(--accent) 40%, white);
-    --blob-4: color-mix(in srgb, var(--accent-violet) 50%, white);
+    --blob-4: color-mix(in srgb, var(--accent-secondary) 50%, white);
     --blob-opacity: 0.35;   /* discrète sur fond clair, sinon elle écrase le contenu */
     --grain-opacity: 0.06;
 
@@ -163,39 +165,40 @@
 :root[data-theme="dark"] {
     color-scheme: dark;
 
-    --bg: #090C16;
-    --bg-elevated: #121729;
-    --bg-soft: #161C33;
-    --bg-frame: #10152680;
-    --surface: #121729;
-    --surface-2: #161C33;
-    --border: #232B45;
-    --border-strong: #2E3757;
+    --bg: #0A110D;
+    --bg-elevated: #111A15;
+    --bg-soft: #15201A;
+    --bg-frame: #0F181380;
+    --surface: #111A15;
+    --surface-2: #15201A;
+    --border: #213028;
+    --border-strong: #2C3E33;
 
-    --ink: #E5E7EB;
-    --ink-soft: #9AA3BC;
-    --ink-faint: #6B7593;
-    --on-brand: #FFFFFF;
+    --ink: #E4EBE6;
+    --ink-soft: #9AAA9F;
+    --ink-faint: #6A7A6F;
+    /* l'accent est clair en sombre : un texte blanc dessus serait illisible */
+    --on-brand: #0A110D;
 
-    --accent: #4C86E6;
-    --accent-violet: #6D63E8;
+    --accent: #52B788;
+    --accent-secondary: #E0A44A;
     --success: #3DDC84;
     --danger: #F87171;
 
     /* plus clair que le fond sombre, sinon les pilules disparaissent */
-    --pill-bg: #1E2A4D;
+    --pill-bg: #1E3A2C;
 
-    /* le bleu nuit de marque disparaîtrait sur fond sombre */
+    /* le vert très foncé de marque disparaîtrait sur fond sombre */
     --checkmark-color: var(--accent);
 
     --flame-cold: #4B5875;
     --flame-low: #F5A524;
     --flame-high: #FF6B4A;
 
-    --header-bg: rgba(18, 23, 41, 0.72);
-    --scrollbar-thumb: rgba(76, 134, 230, 0.35);
+    --header-bg: rgba(17, 26, 21, 0.72);
+    --scrollbar-thumb: rgba(82, 183, 136, 0.35);
 
-    /* --blob-1 à 4 suivent --accent / --accent-violet redéfinis ci-dessus ;
+    /* --blob-1 à 4 suivent --accent / --accent-secondary redéfinis ci-dessus ;
        sur fond sombre la tache peut être bien plus visible */
     --blob-opacity: 0.6;
 

@@ -67,7 +67,7 @@
     }
 
     &:hover &__face--back {
-        border-color: color-mix(in srgb, var(--accent-violet) 60%, white);
+        border-color: color-mix(in srgb, var(--accent-secondary) 60%, white);
     }
     //end AI made
 
@@ -113,9 +113,9 @@
         }
 
         &--back {
-            //AI made : verso sur fond neutre, seule la bordure est violette
+            //AI made : verso sur fond neutre, seule la bordure est ocre
             background-color: var(--surface);
-            border: 3px solid var(--brand-violet);
+            border: 3px solid var(--brand-secondary);
             color: var(--ink);
             transform: rotate3d(1, 1, 0, 180deg);
         }
@@ -142,9 +142,9 @@
             var(--shadow-md);
     }
 
-    // le verso garde sa bordure violette épaisse, seul l'anneau extérieur indique la sélection
+    // le verso garde sa bordure ocre épaisse, seul l'anneau extérieur indique la sélection
     .flashcard__face--back {
-        border-color: var(--brand-violet);
+        border-color: var(--brand-secondary);
     }
 
     // comme pour les dossiers, la sélection se renforce un peu au survol
@@ -231,9 +231,9 @@
         transform: translateX(0);
     }
 
-    // sur le verso, même violet que le Switch de l'éditeur (aria-pressed="true")
+    // sur le verso, même ocre que le Switch de l'éditeur (aria-pressed="true")
     &--flipped &__switch {
-        color: var(--accent-violet);
+        color: var(--accent-secondary);
     }
 
     // caché pendant le retournement, comme les commandes
