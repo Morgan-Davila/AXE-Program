@@ -14,7 +14,9 @@ import { loadTheme, saveTheme } from "./../../services/storage/storageTheme.js";
 import { getNextTheme } from "./theme.js";
 import { themeToggleButton, getCurrentTheme, applyTheme } from "./themeUI.js";
 import { updateWeeklyChartColors } from "./../dashboard/dashboardUI.js";
+//AI made
 import { updateBackgroundRaysTheme } from "./../background/backgroundUI.js";
+//end AI made
 
 
 
@@ -34,8 +36,9 @@ export function setupThemeToggle() {
 
         // Chart.js a lu les couleurs CSS à sa création : il faut les lui redonner
         updateWeeklyChartColors();
-        // pareil pour le shader des rayons du dashboard
+        //AI made — rayons du fond : créés en sombre, retirés en clair
         updateBackgroundRaysTheme();
+        //end AI made
     });
 
 }

@@ -1,4 +1,6 @@
-// Fond en rayons lumineux (Side Rays), sur toutes les pages (dans .fx).
+//AI made
+// Fond en rayons lumineux (Side Rays), sur toutes les pages (dans .fx), seulement en thème sombre :
+// des rayons de lumière ne se voient pas sur un fond clair (le thème clair garde un fond uni).
 
 import { createDebug } from "../../debug.js";
 import { safeId } from "./../../utils/dom.js";
@@ -29,31 +31,47 @@ const CALM_RAYS = {
 };
 
 
-// couleurs du thème courant. Le shader ne lit pas les variables CSS :
+function isDarkTheme () {
+    return document.documentElement.dataset.theme === "dark";
+}
+
+
+// couleurs du thème sombre. Le shader ne lit pas les variables CSS :
 // on les lui donne nous-mêmes, comme pour Chart.js (cf. getChartColors)
-function getThemeRayOptions () {
-    const isDark = document.documentElement.dataset.theme === "dark";
+function getRayColors () {
     const rootStyles = getComputedStyle(document.documentElement);
     const read = (name) => rootStyles.getPropertyValue(name).trim();
 
     return {
         rayColor1: read("--accent-secondary"),   // ocre
         rayColor2: read("--accent"),             // vert forêt
-        // en clair, les rayons sont dessinés comme de l'encre (plus foncés que le fond) au lieu de lumière
-        lightMode: !isDark,
-        opacity: isDark ? 0.8 : 0.55
+        opacity: 0.8
     };
 }
 
 
-export function setupBackgroundRays () {
+// crée ou retire les rayons selon le thème courant
+function syncRays () {
     if (!raysContainer) return;
 
-    rays = new SideRays(raysContainer, { ...CALM_RAYS, ...getThemeRayOptions() });
+    if (isDarkTheme() && !rays) {
+        // l'apparition se rejoue aussi quand on passe en sombre
+        rays = new SideRays(raysContainer, { ...CALM_RAYS, ...getRayColors() });
+    } else if (!isDarkTheme() && rays) {
+        // destroy() arrête tout et retire le canvas : rien ne tourne en thème clair
+        rays.destroy();
+        rays = null;
+    }
+}
+
+
+export function setupBackgroundRays () {
+    syncRays();
 }
 
 
 // à appeler après un changement de thème
 export function updateBackgroundRaysTheme () {
-    rays?.setOptions(getThemeRayOptions());
+    syncRays();
 }
+//end AI made

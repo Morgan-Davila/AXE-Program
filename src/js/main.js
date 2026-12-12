@@ -5,9 +5,10 @@ import  "./debug.js";
 import { setupThemeToggle } from "./components/theme/themeEvents.js";
 setupThemeToggle();
 
-// fond en rayons du dashboard (après le thème : il lit ses couleurs)
+//AI made — fond en rayons (après le thème : il lit ses couleurs)
 import { setupBackgroundRays } from "./components/background/backgroundUI.js";
 setupBackgroundRays();
+//end AI made
 
 //from utils/date.js
 
