@@ -1097,6 +1097,9 @@ main {
   line-height: 1;
   font-style: italic;
 }
+.habits__static__score--out {
+  color: var(--accent-secondary);
+}
 .habits__static {
   /* ---- Jauge en demi-cercle ---- */
 }
@@ -1199,7 +1202,7 @@ main {
 .graph__stat-out {
   font-size: var(--text-lg);
   font-style: normal;
-  color: var(--ink-faint);
+  color: var(--accent-secondary);
 }
 .graph__stat-label {
   margin-top: var(--space-1);

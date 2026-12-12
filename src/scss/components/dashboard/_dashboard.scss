@@ -271,6 +271,11 @@
             font-style: italic;   // seulement le chiffre, pas __score--out
         }
 
+        // touche d'ocre : le « /total » à côté du score
+        &__score--out {
+            color: var(--accent-secondary);
+        }
+
         /* ---- Jauge en demi-cercle ---- */
         &--gauge {
             justify-content: center;
@@ -393,7 +398,7 @@
         &-out {
             font-size: var(--text-lg);
             font-style: normal;
-            color: var(--ink-faint);
+            color: var(--accent-secondary);   // touche d'ocre, comme le score du haut
         }
         &-label {
             margin-top: var(--space-1);
