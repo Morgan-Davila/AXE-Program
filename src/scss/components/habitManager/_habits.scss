@@ -140,6 +140,19 @@ td:last-child { border-right: none; padding-right: var(--space-2); }
         transform: translateX(12px) scale(.98);
     }
 
+    // apparition : simple fondu, en cascade (--row-index posé par renderHabits).
+    // fill "backwards" et pas "both" : une fois finie, l'animation ne bloque plus l'opacité,
+    // sinon la transition de --removing ne marcherait plus
+    &--entering {
+        animation: habit-row-in 400ms var(--ease) backwards;
+        animation-delay: calc(var(--row-index, 0) * 40ms);
+
+        // mouvement réduit : base.scss raccourcit la durée mais pas le délai
+        @media (prefers-reduced-motion: reduce) {
+            animation: none;
+        }
+    }
+
     &:hover &__commands {
         opacity: 1;
         visibility: visible;
@@ -226,4 +239,9 @@ td:last-child { border-right: none; padding-right: var(--space-2); }
 @media (max-width: 700px) {
     .narrow { display: none; }
     thead .narrow { display: none; }
+}
+
+@keyframes habit-row-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
 }

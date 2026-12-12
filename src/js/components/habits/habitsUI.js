@@ -68,6 +68,13 @@ export function renderHabits (habits = habitArray) {
 
     if (!habitCellZone) return;
 
+    // lignes déjà affichées avant ce rendu : elles ne rejouent pas l'apparition
+    // (après une modification, seule la ligne créée apparaît en fondu, pas tout le tableau)
+    //AI made
+    const shownIds = new Set([...habitCellZone.querySelectorAll(".habitCell")].map(row => row.dataset.habitId));
+    //end AI made
+    let enterIndex = 0;
+
     habitCellZone.innerHTML = ""; // reset
 
     for (let habit of habits) {
@@ -76,6 +83,14 @@ export function renderHabits (habits = habitArray) {
         let habitCell = document.createElement("tr");
         habitCell.classList.add("habitCell");
         habitCell.dataset.habitId = habit.id
+
+        // nouvelle ligne : apparition en fondu, en cascade (--row-index donne le délai)
+        if (!shownIds.has(habit.id)) {
+            habitCell.classList.add("habitCell--entering");
+            // plafonné : sur une longue liste, les dernières lignes n'attendent pas trop
+            habitCell.style.setProperty("--row-index", Math.min(enterIndex, 12));
+            enterIndex++;
+        }
 
         let name = document.createElement("td");
         name.classList.add("habitCell__name");
