@@ -1,0 +1,17 @@
+//AI made
+// Tech Text (src/js/utils/techText.js) : le conteneur et son canvas.
+// La taille du conteneur est posée par le JS (option autoSize) : rien ici.
+
+.tech-text {
+    position: relative;
+    display: inline-block;
+    touch-action: pan-y;
+    user-select: none;
+}
+
+.tech-text-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+//end AI made

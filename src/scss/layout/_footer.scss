@@ -22,6 +22,9 @@
 
     &__version {
         justify-self: start;
+        // « AXE » est un canvas (Tech Text) : on aligne « App 2 » sur le bas, pas sur une ligne de base
+        display: flex;
+        align-items: flex-end;
         color: #fff;
         font-family: var(--font-number);   // Clash Grotesk, comme le score du dashboard
         font-style: italic;
@@ -34,7 +37,11 @@
         }
 
         &__product {
-            margin-left: var(--space-2);
+            // le canvas du « AXE » a déjà du vide à droite : la marge de 4px (OUTLINE_ROOM)
+            // et la place du haut penché du « E ». En bas, ce vide est libre : on le reprend
+            margin-left: -4px;
+            // le canvas a 4px de marge sous la lettre (OUTLINE_ROOM) ; 0.2em = le bas du « p » sous la ligne de base
+            margin-bottom: calc(4px - 0.2em);
             font-size: 32px;
             font-weight: 500;
         }

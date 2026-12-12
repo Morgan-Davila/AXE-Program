@@ -100,6 +100,7 @@
     --brand-primary-hover: #1B4332;
     --brand-primary-ink: #0F2A1D;
     --brand-secondary: #A0661A;
+    --brand-secondary-light: #E0A44A;   // ocre clair, pour les fonds foncés (thème sombre, footer)
     --brand-success: #34A853;
     --grey-500: #949494;
     --grey-300: #CBCBCB;
@@ -175,7 +176,7 @@
     --on-brand: #0A110D;
 
     --accent: #52B788;
-    --accent-secondary: #E0A44A;
+    --accent-secondary: var(--brand-secondary-light);
     --success: #3DDC84;
     --danger: #F87171;
 

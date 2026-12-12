@@ -79,6 +79,7 @@
   --brand-primary-hover: #1B4332;
   --brand-primary-ink: #0F2A1D;
   --brand-secondary: #A0661A;
+  --brand-secondary-light: #E0A44A;
   --brand-success: #34A853;
   --grey-500: #949494;
   --grey-300: #CBCBCB;
@@ -139,7 +140,7 @@
   /* l'accent est clair en sombre : un texte blanc dessus serait illisible */
   --on-brand: #0A110D;
   --accent: #52B788;
-  --accent-secondary: #E0A44A;
+  --accent-secondary: var(--brand-secondary-light);
   --success: #3DDC84;
   --danger: #F87171;
   /* plus clair que le fond sombre, sinon les pilules disparaissent */
@@ -632,6 +633,8 @@ main {
 }
 .footer__version {
   justify-self: start;
+  display: flex;
+  align-items: flex-end;
   color: #fff;
   font-family: var(--font-number);
   font-style: italic;
@@ -643,7 +646,8 @@ main {
   font-weight: 600;
 }
 .footer__version__product {
-  margin-left: var(--space-2);
+  margin-left: -4px;
+  margin-bottom: calc(4px - 0.2em);
   font-size: 32px;
   font-weight: 500;
 }
@@ -832,6 +836,19 @@ main {
 .side-rays__canvas {
   position: absolute;
   inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.tech-text {
+  position: relative;
+  display: inline-block;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.tech-text-canvas {
   display: block;
   width: 100%;
   height: 100%;

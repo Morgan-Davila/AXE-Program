@@ -16,6 +16,11 @@ import { updateFooter } from "./utils/date.js";
 
 updateFooter();
 
+//AI made — « AXE » du footer en Tech Text (après updateFooter, qui crée le texte)
+import { setupFooterLogo } from "./components/footer/footerUI.js";
+setupFooterLogo();
+//end AI made
+
 // bouton de sauvegarde des données, dans le footer
 import { setupBackupButton } from "./components/backup/backupEvents.js";
 setupBackupButton();
