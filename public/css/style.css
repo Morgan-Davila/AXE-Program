@@ -63,10 +63,10 @@
   --radius-lg: 22px;
   --radius-xl: 30px;
   --radius-pill: 999px;
-  /* ---- Ombres (teintées bleu marque, comme les cartes d'habitudes actuelles) ---- */
-  --shadow-sm: 0 1px 2px rgba(15, 82, 186, 0.06), 0 1px 1px rgba(11, 18, 32, 0.04);
-  --shadow-md: 0 8px 20px rgba(15, 82, 186, 0.10), 0 2px 6px rgba(11, 18, 32, 0.05);
-  --shadow-lg: 0 20px 45px rgba(15, 82, 186, 0.16), 0 6px 16px rgba(11, 18, 32, 0.08);
+  /* ---- Ombres (teintées vert forêt, la couleur de marque) ---- */
+  --shadow-sm: 0 1px 2px rgba(27, 67, 50, 0.06), 0 1px 1px rgba(10, 17, 13, 0.04);
+  --shadow-md: 0 8px 20px rgba(27, 67, 50, 0.10), 0 2px 6px rgba(10, 17, 13, 0.05);
+  --shadow-lg: 0 20px 45px rgba(27, 67, 50, 0.16), 0 6px 16px rgba(10, 17, 13, 0.08);
   --shadow-inset: inset 0 1px 0 rgba(255, 255, 255, 0.6);
   /* ---- Mouvement ---- */
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
@@ -75,45 +75,45 @@
   --dur-base: 280ms;
   --dur-slow: 520ms;
   /* ---- Couleurs de marque (reprises telles quelles) ---- */
-  --brand-blue: #0F52BA;
-  --brand-blue-hover: color-mix(in srgb, var(--brand-blue), black 15%);
-  --brand-blue-ink: #000926;
-  --brand-violet: #4338ca;
+  --brand-primary: #2D6A4F;
+  --brand-primary-hover: #1B4332;
+  --brand-primary-ink: #0F2A1D;
+  --brand-secondary: #A0661A;
   --brand-success: #34A853;
   --grey-500: #949494;
   --grey-300: #CBCBCB;
   --grey-100: #f3f3f3;
   /* ---- Thème clair (défaut) ---- */
-  --bg: #F6F7FC;
+  --bg: #F5F7F4;
   --bg-elevated: #FFFFFF;
-  --bg-soft: #EEF1FB;
-  --bg-frame: #F4F5FA;
+  --bg-soft: #EEF5F0;
+  --bg-frame: #F2F5F1;
   --surface: #FFFFFF;
-  --surface-2: #FBFBFE;
-  --border: #E4E7F2;
+  --surface-2: #FAFCFA;
+  --border: #E2E8E1;
   --border-strong: var(--grey-300);
-  --ink: #111827;
-  --ink-soft: #5B6472;
-  --ink-faint: #8A93A6;
+  --ink: #14211A;
+  --ink-soft: #56645B;
+  --ink-faint: #8A968D;
   --on-brand: #FFFFFF;
-  --accent: var(--brand-blue);
-  --accent-violet: var(--brand-violet);
+  --accent: var(--brand-primary);
+  --accent-secondary: var(--brand-secondary);
   --success: var(--brand-success);
   --danger: #DC2626;
   /* fond des pilules foncées (menu, date, footer) */
-  --pill-bg: var(--brand-blue-ink);
+  --pill-bg: var(--brand-primary-ink);
   /* case à cocher des habitudes du dashboard (_checkmark.scss) */
-  --checkmark-color: var(--brand-blue-ink);
+  --checkmark-color: var(--brand-primary-ink);
   --flame-cold: #94A3B8;
   --flame-low: #F59E0B;
   --flame-high: #FB5607;
   --header-bg: rgba(255, 255, 255, 0.72);
-  --scrollbar-thumb: rgba(15, 82, 186, 0.25);
+  --scrollbar-thumb: rgba(45, 106, 79, 0.25);
   /* tache de couleur du fond (.blob dans _base.scss), tirée des couleurs de marque */
   --blob-1: var(--accent);
-  --blob-2: var(--accent-violet);
+  --blob-2: var(--accent-secondary);
   --blob-3: color-mix(in srgb, var(--accent) 40%, white);
-  --blob-4: color-mix(in srgb, var(--accent-violet) 50%, white);
+  --blob-4: color-mix(in srgb, var(--accent-secondary) 50%, white);
   --blob-opacity: 0.35; /* discrète sur fond clair, sinon elle écrase le contenu */
   --grain-opacity: 0.06;
   --folder-back: #D97706;
@@ -131,32 +131,33 @@
 /* ---- ...ou suit le choix explicite de l'utilisateur (bouton thème) ---- */
 :root[data-theme=dark] {
   color-scheme: dark;
-  --bg: #090C16;
-  --bg-elevated: #121729;
-  --bg-soft: #161C33;
-  --bg-frame: #10152680;
-  --surface: #121729;
-  --surface-2: #161C33;
-  --border: #232B45;
-  --border-strong: #2E3757;
-  --ink: #E5E7EB;
-  --ink-soft: #9AA3BC;
-  --ink-faint: #6B7593;
-  --on-brand: #FFFFFF;
-  --accent: #4C86E6;
-  --accent-violet: #6D63E8;
+  --bg: #0A110D;
+  --bg-elevated: #111A15;
+  --bg-soft: #15201A;
+  --bg-frame: #0F181380;
+  --surface: #111A15;
+  --surface-2: #15201A;
+  --border: #213028;
+  --border-strong: #2C3E33;
+  --ink: #E4EBE6;
+  --ink-soft: #9AAA9F;
+  --ink-faint: #6A7A6F;
+  /* l'accent est clair en sombre : un texte blanc dessus serait illisible */
+  --on-brand: #0A110D;
+  --accent: #52B788;
+  --accent-secondary: #E0A44A;
   --success: #3DDC84;
   --danger: #F87171;
   /* plus clair que le fond sombre, sinon les pilules disparaissent */
-  --pill-bg: #1E2A4D;
-  /* le bleu nuit de marque disparaîtrait sur fond sombre */
+  --pill-bg: #1E3A2C;
+  /* le vert très foncé de marque disparaîtrait sur fond sombre */
   --checkmark-color: var(--accent);
   --flame-cold: #4B5875;
   --flame-low: #F5A524;
   --flame-high: #FF6B4A;
-  --header-bg: rgba(18, 23, 41, 0.72);
-  --scrollbar-thumb: rgba(76, 134, 230, 0.35);
-  /* --blob-1 à 4 suivent --accent / --accent-violet redéfinis ci-dessus ;
+  --header-bg: rgba(17, 26, 21, 0.72);
+  --scrollbar-thumb: rgba(82, 183, 136, 0.35);
+  /* --blob-1 à 4 suivent --accent / --accent-secondary redéfinis ci-dessus ;
      sur fond sombre la tache peut être bien plus visible */
   --blob-opacity: 0.6;
   --folder-back: #B45309;
@@ -780,6 +781,32 @@ main {
   display: none;
 }
 
+.text-roll__wrap {
+  display: inline-block;
+  height: 1.2em;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+}
+
+.text-roll__inner {
+  display: flex;
+  flex-direction: column;
+  transition: transform 350ms cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.text-roll__line {
+  display: block;
+  height: 1.2em;
+  line-height: 1.2;
+  text-align: center;
+}
+
+.text-roll:hover .text-roll__inner,
+.text-roll:focus-visible .text-roll__inner {
+  transform: translateY(-50%);
+}
+
 /* ==========================================================================
    AXE — Checkmark des habitudes du dashboard
    Markup généré par renderRecalls (dashboardUI.js) :
@@ -941,8 +968,8 @@ main {
   flex-direction: column;
   justify-content: space-between;
   transition: transform var(--dur-base) var(--ease-spring), box-shadow var(--dur-base) var(--ease), border-color var(--dur-base) var(--ease), background-color var(--dur-base) var(--ease);
-  animation: cell-in var(--dur-slow) var(--ease-spring) both;
-  animation-delay: calc(var(--cell-index, 0) * 55ms);
+  animation: cell-in 700ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  animation-delay: calc(var(--cell-index, 0) * 100ms);
   /* pas de soulèvement : seule la case à cocher est cliquable */
 }
 .habits__cell:hover {
@@ -1011,6 +1038,8 @@ main {
   /* ---- Carte « + N autres » / « Réduire » : dernière place de la grille ---- */
 }
 .habits__more {
+  animation: cell-in 700ms cubic-bezier(0.25, 0.1, 0.25, 1) both;
+  animation-delay: calc(var(--cell-index, 0) * 100ms);
   margin: 0;
   width: 100%;
   aspect-ratio: 3/2;
@@ -1128,14 +1157,25 @@ main {
   font-variant-numeric: tabular-nums;
 }
 
+.habits__cell--no-intro,
+.habits__more--no-intro {
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .habits__cell,
+  .habits__more {
+    animation: none;
+  }
+}
 @keyframes cell-in {
   from {
     opacity: 0;
-    transform: translateY(10px) scale(0.98);
+    transform: translateY(4px);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translateY(0);
   }
 }
 /* ---------------------------------------------------------------------- */
@@ -1263,8 +1303,8 @@ main {
 .habitPopup form select:focus,
 .habitPopup form textarea:focus {
   outline: none;
-  border-color: var(--accent-violet);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-violet) 15%, transparent);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-secondary) 15%, transparent);
 }
 .habitPopup form input[type=range] {
   padding: 0;
@@ -1275,7 +1315,7 @@ main {
   padding: 15px;
   border: none;
   border-radius: var(--radius-sm);
-  background: var(--accent-violet);
+  background: var(--accent-secondary);
   color: var(--on-brand);
   font-size: 1rem;
   font-weight: 600;
@@ -1298,7 +1338,7 @@ main {
   height: 48px;
   top: calc(100% + var(--space-2));
   background: var(--surface);
-  border: 1px solid var(--accent-violet);
+  border: 1px solid var(--accent-secondary);
   border-radius: var(--radius-sm);
   display: flex;
   justify-content: space-evenly;
@@ -1311,9 +1351,9 @@ main {
 }
 
 .propositionCell {
-  border: 1px solid var(--accent-violet);
+  border: 1px solid var(--accent-secondary);
   border-radius: 6px;
-  background-color: var(--accent-violet);
+  background-color: var(--accent-secondary);
   color: var(--on-brand);
   padding: 8px;
   transition: transform var(--dur-fast) var(--ease), background-color var(--dur-base) var(--ease), color var(--dur-base) var(--ease);
@@ -1392,8 +1432,8 @@ main {
 }
 .searchBar__input:focus {
   outline: none;
-  border-color: var(--accent-violet);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-violet) 15%, transparent);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-secondary) 15%, transparent);
 }
 
 .searchFilters {
@@ -1426,8 +1466,8 @@ main {
 }
 .searchFilters__select:focus {
   outline: none;
-  border-color: var(--accent-violet);
-  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-violet) 15%, transparent);
+  border-color: var(--accent-secondary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--accent-secondary) 15%, transparent);
 }
 .searchFilters__select option[disabled] {
   color: var(--ink-faint);
@@ -1495,7 +1535,7 @@ main {
   overflow-y: auto;
   padding: 6px;
   background: var(--surface);
-  border: 1px solid var(--accent-violet);
+  border: 1px solid var(--accent-secondary);
   border-radius: var(--radius-sm);
   box-shadow: var(--shadow-lg);
 }
@@ -1509,7 +1549,7 @@ main {
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 .searchTypeOptions__item:hover, .searchTypeOptions__item.searchTypeOptions__item--active {
-  background-color: var(--accent-violet);
+  background-color: var(--accent-secondary);
   color: var(--on-brand);
 }
 
@@ -1531,7 +1571,7 @@ main {
   transition: background-color var(--dur-fast) var(--ease), color var(--dur-fast) var(--ease);
 }
 .searchTypeOptions__reset:hover {
-  background-color: var(--accent-violet);
+  background-color: var(--accent-secondary);
   color: var(--on-brand);
 }
 
@@ -1702,7 +1742,7 @@ main {
   border-color: color-mix(in srgb, var(--accent) 55%, var(--surface));
 }
 .habitDetail__day--today {
-  outline: 2px solid var(--accent-violet);
+  outline: 2px solid var(--accent-secondary);
   outline-offset: 1px;
 }
 .habitDetail__day--future {
@@ -1747,11 +1787,11 @@ main {
   justify-content: space-evenly;
 }
 .tab:hover {
-  background: color-mix(in srgb, var(--accent-violet) 12%, var(--bg-soft));
+  background: color-mix(in srgb, var(--accent-secondary) 12%, var(--bg-soft));
   color: var(--ink);
 }
 .tab.activeTabs {
-  background: var(--accent-violet);
+  background: var(--accent-secondary);
   color: var(--on-brand);
 }
 .tab-content {
@@ -2073,7 +2113,7 @@ td:last-child {
   color: var(--ink);
 }
 .habitCell__type {
-  color: var(--accent-violet);
+  color: var(--accent-secondary);
   font-size: var(--text-sm);
   font-weight: 600;
 }
@@ -2184,7 +2224,7 @@ td:last-child {
   border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
 }
 .flashcard:hover .flashcard__face--back, .flashcard:hover .editableFlashcard__face--back, .editableFlashcard:hover .flashcard__face--back, .editableFlashcard:hover .editableFlashcard__face--back {
-  border-color: color-mix(in srgb, var(--accent-violet) 60%, white);
+  border-color: color-mix(in srgb, var(--accent-secondary) 60%, white);
 }
 .flashcard__inner, .editableFlashcard__inner {
   position: relative;
@@ -2221,7 +2261,7 @@ td:last-child {
 }
 .flashcard__face--back, .editableFlashcard__face--back {
   background-color: var(--surface);
-  border: 3px solid var(--brand-violet);
+  border: 3px solid var(--brand-secondary);
   color: var(--ink);
   transform: rotate3d(1, 1, 0, 180deg);
 }
@@ -2239,7 +2279,7 @@ td:last-child {
   box-shadow: 0 0 0 3px var(--flashcard-selection-ring), var(--shadow-md);
 }
 .flashcard.flashcard--selected .flashcard__face--back {
-  border-color: var(--brand-violet);
+  border-color: var(--brand-secondary);
 }
 .flashcard.flashcard--selected:hover {
   --flashcard-selection-ring: color-mix(in srgb, var(--accent) 50%, transparent);
@@ -2299,7 +2339,7 @@ td:last-child {
   transform: translateX(0);
 }
 .flashcard--flipped .flashcard__switch {
-  color: var(--accent-violet);
+  color: var(--accent-secondary);
 }
 .flashcard--flipping .flashcard__switch, .flashcard--flipping:hover .flashcard__switch {
   opacity: 0;
@@ -2552,14 +2592,14 @@ td:last-child {
   margin-top: 20px;
 }
 .popupFlashcardLab .flashcardLab__saveButton {
-  background-color: var(--brand-blue);
+  background-color: var(--brand-primary);
   color: white;
   font-size: var(--text-md);
   padding: 8px 25px;
   border-radius: var(--radius-sm);
 }
 .popupFlashcardLab .flashcardLab__saveButton:hover {
-  background-color: var(--brand-blue-hover);
+  background-color: var(--brand-primary-hover);
 }
 .popupFlashcardLab .flashcardLab__controls {
   display: flex;
@@ -2693,7 +2733,7 @@ td:last-child {
   border-color: color-mix(in srgb, var(--accent) 35%, var(--border));
 }
 .flashcardSwitch[aria-pressed=true] {
-  color: var(--accent-violet);
+  color: var(--accent-secondary);
 }
 .flashcardSwitch::after {
   content: attr(data-tooltip);

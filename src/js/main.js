@@ -11,6 +11,10 @@ import { updateFooter } from "./utils/date.js";
 
 updateFooter();
 
+// text roll au survol des pastilles du header
+import { setupTextRoll } from "./utils/textRoll.js";
+setupTextRoll(".header__menu__link", "Ouvrir");
+
 import {
     getFrequency,
     setupTypePropositionSelection

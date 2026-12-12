@@ -1,0 +1,32 @@
+// Text roll (src/js/utils/textRoll.js) : une fenêtre d'une ligne de haut,
+// derrière laquelle deux lignes (texte actuel, texte du survol) glissent vers le haut.
+
+.text-roll__wrap {
+    display: inline-block;
+    height: 1.2em;
+    overflow: hidden;   // on ne voit qu'une ligne à la fois
+    vertical-align: bottom;
+    white-space: nowrap;
+}
+
+.text-roll__inner {
+    display: flex;
+    flex-direction: column;
+
+    // proche du power4.out de GSAP : départ rapide, arrivée très douce.
+    // une transition (et pas une animation) : si la souris repart en plein milieu, ça repart d'où ça en est
+    transition: transform 350ms cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+.text-roll__line {
+    display: block;
+    height: 1.2em;
+    line-height: 1.2;
+    text-align: center;   // le texte le plus court reste centré dans la pastille
+}
+
+// survol (ou focus au clavier) : la pile monte de la moitié de sa hauteur, soit d'une ligne sur deux
+.text-roll:hover .text-roll__inner,
+.text-roll:focus-visible .text-roll__inner {
+    transform: translateY(-50%);
+}
