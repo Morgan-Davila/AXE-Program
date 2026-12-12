@@ -1,5 +1,5 @@
 // Side Rays (src/js/utils/sideRays.js) : le conteneur et le canvas WebGL des rayons.
-// Sur le dashboard, le conteneur est dans .fx (fond fixe, derrière tout le contenu).
+// Le conteneur est dans .fx (fond fixe, derrière tout le contenu), sur chaque page.
 
 .side-rays {
     position: relative;

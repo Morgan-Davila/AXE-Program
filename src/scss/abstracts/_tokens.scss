@@ -138,13 +138,6 @@
     --header-bg: rgba(255, 255, 255, 0.72);
     --scrollbar-thumb: rgba(45, 106, 79, 0.25);
 
-    /* tache de couleur du fond (.blob dans _base.scss), tirée des couleurs de marque */
-    /* essai : tache entièrement ocre (avant : --accent, --accent-secondary et leurs versions claires) */
-    --blob-1: var(--accent-secondary);
-    --blob-2: color-mix(in srgb, var(--accent-secondary) 70%, #F59E0B);
-    --blob-3: color-mix(in srgb, var(--accent-secondary) 40%, white);
-    --blob-4: color-mix(in srgb, var(--accent-secondary) 50%, white);
-    --blob-opacity: 0.35;   /* discrète sur fond clair, sinon elle écrase le contenu */
     --grain-opacity: 0.06;
 
     //AI made : dossiers de flashcards (couche arrière, couche avant, feuilles du fond vers l'avant)
@@ -198,10 +191,6 @@
 
     --header-bg: rgba(17, 26, 21, 0.72);
     --scrollbar-thumb: rgba(82, 183, 136, 0.35);
-
-    /* --blob-1 à 4 suivent --accent / --accent-secondary redéfinis ci-dessus ;
-       sur fond sombre la tache peut être bien plus visible */
-    --blob-opacity: 0.6;
 
     //AI made : dossiers un peu plus sombres pour ne pas éblouir sur fond sombre
     --folder-back: #B45309;

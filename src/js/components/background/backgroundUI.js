@@ -1,5 +1,4 @@
-// Fond en rayons lumineux (Side Rays), uniquement sur le dashboard :
-// les autres pages gardent la tache floue (.blob).
+// Fond en rayons lumineux (Side Rays), sur toutes les pages (dans .fx).
 
 import { createDebug } from "../../debug.js";
 import { safeId } from "./../../utils/dom.js";
@@ -10,8 +9,7 @@ const debug = createDebug(LOCAL_DEBUG);
 
 debug("Chargement backgroundUI.js");
 
-// conteneur des rayons : n'existe que dans index.html
-const raysContainer = safeId("dashboardRays");
+const raysContainer = safeId("backgroundRays");
 let rays = null;
 
 // rayons fixes : une apparition au chargement (~1,6 s), puis plus aucun dessin
@@ -24,7 +22,8 @@ const CALM_RAYS = {
     intensity: 1.4,
     spread: 2,
     density: 5,
-    glow: 0.8,
+    blend: 0.3,         // part du vert (rayColor2) face à l'ocre (rayColor1) : 0.6 par défaut, plus bas = plus d'ocre
+    glow: 2.5,          // halo au point de départ des rayons (le « core »), 1 par défaut
     dust: 0,
     followMouse: false
 };

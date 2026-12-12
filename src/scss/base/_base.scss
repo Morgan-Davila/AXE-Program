@@ -26,33 +26,6 @@ html, body {
   pointer-events: none;
 }
 
-/* La tache : 4 dégradés radiaux superposés, puis floutés.
-   Forme et position déclarées ici (propres à .blob), couleurs et opacité
-   dans _tokens.scss pour suivre le thème. */
-.blob {
-  --blob-blur: 100px;    /* plus c'est grand, plus c'est diffus */
-  --blob-size: 590px;
-  --blob-x: 52%;         /* position du centre de la tache */
-  --blob-y: 40%;
-  --blob-saturate: 1.1;
-
-  position: absolute;
-  left: var(--blob-x);
-  top: var(--blob-y);
-  width: var(--blob-size);
-  aspect-ratio: 1;
-  translate: -50% -50%;     /* centre la tache sur (x, y) */
-  border-radius: 50%;
-  background:
-    radial-gradient(circle at 35% 35%, var(--blob-1), transparent 62%),
-    radial-gradient(circle at 68% 58%, var(--blob-2), transparent 60%),
-    radial-gradient(circle at 42% 80%, var(--blob-3), transparent 58%),
-    radial-gradient(circle at 78% 24%, var(--blob-4), transparent 52%);
-  filter: blur(var(--blob-blur)) saturate(var(--blob-saturate));
-  opacity: var(--blob-opacity);
-  transition: opacity var(--dur-base) var(--ease);
-}
-
 /* Grain : léger bruit par-dessus le dégradé, évite l'effet « bandes » */
 .grain {
   position: fixed;
