@@ -808,6 +808,22 @@ main {
   transform: translateY(-50%);
 }
 
+.side-rays {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.side-rays__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
 /* ==========================================================================
    AXE — Checkmark des habitudes du dashboard
    Markup généré par renderRecalls (dashboardUI.js) :
